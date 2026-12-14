@@ -15,11 +15,11 @@ final class ShowPrivacyControllerTest extends FeatureTestCase
         $expected = 'public/Privacy';
 
         // Act
-        $actual = $this->get('/privacy');
+        $actual = $this->getInertiaPage('/privacy');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testItCallsTheExpectedComponentForASignedInUser(): void
@@ -29,10 +29,10 @@ final class ShowPrivacyControllerTest extends FeatureTestCase
         $expected = 'public/Privacy';
 
         // Act
-        $actual = $this->actingAs($user)->get('/privacy');
+        $actual = $this->actingAs($user)->getInertiaPage('/privacy');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 }

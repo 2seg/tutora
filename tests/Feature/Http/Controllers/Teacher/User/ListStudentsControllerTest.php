@@ -17,7 +17,7 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testGuestIsRedirectedToLogin(): void
     {
         /// Act
-        $actual = $this->get('/teacher/students');
+        $actual = $this->getInertiaPage('/teacher/students');
 
         // Assert
         $actual->assertRedirect('/login');
@@ -30,11 +30,11 @@ final class ListStudentsControllerTest extends FeatureTestCase
         $expected = 'teacher/students/Index';
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/students');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testItSendsExpectedPropsToInertia(): void
@@ -45,11 +45,11 @@ final class ListStudentsControllerTest extends FeatureTestCase
         $newestStudent = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/students');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
 
         // Assert
-        $this->assertCount(2, $actual->inertiaProps('students'));
-        $this->assertSame($newestStudent->id, $actual->inertiaProps('students.0.id'));
+        $actual->assertJsonCount(2, 'props.students');
+        $actual->assertJsonPath('props.students.0.id', $newestStudent->id);
     }
 
     public function testItSendsTheTimezonesAcceptedByValidation(): void
@@ -58,10 +58,10 @@ final class ListStudentsControllerTest extends FeatureTestCase
         $user = User::factory()->create();
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/students');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
 
         // Assert
-        $this->assertSame(DateTimeZone::listIdentifiers(), $actual->inertiaProps('timezones'));
+        $actual->assertJsonPath('props.timezones', DateTimeZone::listIdentifiers());
     }
 
     public function testItSendsTheNextLessonOfEachStudent(): void
@@ -77,10 +77,10 @@ final class ListStudentsControllerTest extends FeatureTestCase
         Lesson::factory()->create(['event_id' => $event->id, 'student_id' => $student->id, 'status' => LessonStatus::Planned]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/students');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
 
         // Assert
-        $this->assertSame($event->id, $actual->inertiaProps('students.0.nextLesson.id'));
+        $actual->assertJsonPath('props.students.0.nextLesson.id', $event->id);
     }
 
     public function testItSendsSelectedStudentIdFromQuery(): void
@@ -90,10 +90,10 @@ final class ListStudentsControllerTest extends FeatureTestCase
         $student = Student::factory()->create(['user_id' => $user->id]);
 
         // Act
-        $actual = $this->actingAs($user)->get("/teacher/students?student={$student->id}");
+        $actual = $this->actingAs($user)->getInertiaPage("/teacher/students?student={$student->id}");
 
         // Assert
-        $this->assertSame($student->id, $actual->inertiaProps('selectedStudentId'));
+        $actual->assertJsonPath('props.selectedStudentId', $student->id);
     }
 
     public function testSelectedStudentIdIsNullWithoutQuery(): void
@@ -102,9 +102,9 @@ final class ListStudentsControllerTest extends FeatureTestCase
         $user = User::factory()->create();
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/students');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
 
         // Assert
-        $this->assertNull($actual->inertiaProps('selectedStudentId'));
+        $actual->assertJsonPath('props.selectedStudentId', null);
     }
 }

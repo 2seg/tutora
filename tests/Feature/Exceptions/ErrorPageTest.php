@@ -22,12 +22,12 @@ final class ErrorPageTest extends FeatureTestCase
     public function testUnknownUrlRendersErrorPageWith404(): void
     {
         // Act
-        $actual = $this->get('/does-not-exist');
+        $actual = $this->getInertiaPage('/does-not-exist');
 
         // Assert
         $actual->assertNotFound();
-        $this->assertSame('Error', $actual->inertiaPage()['component']);
-        $this->assertSame(Response::HTTP_NOT_FOUND, $actual->inertiaProps('statusCode'));
+        $actual->assertJsonPath('component', 'Error');
+        $actual->assertJsonPath('props.statusCode', Response::HTTP_NOT_FOUND);
     }
 
     public function testUnhandledExceptionRendersErrorPageWith500AndIsLogged(): void
@@ -37,12 +37,12 @@ final class ErrorPageTest extends FeatureTestCase
         Route::middleware('web')->get('/failing-route', fn() => throw new RuntimeException('Unexpected failure'));
 
         // Act
-        $actual = $this->get('/failing-route');
+        $actual = $this->getInertiaPage('/failing-route');
 
         // Assert
         $actual->assertInternalServerError();
-        $this->assertSame('Error', $actual->inertiaPage()['component']);
-        $this->assertSame(Response::HTTP_INTERNAL_SERVER_ERROR, $actual->inertiaProps('statusCode'));
+        $actual->assertJsonPath('component', 'Error');
+        $actual->assertJsonPath('props.statusCode', Response::HTTP_INTERNAL_SERVER_ERROR);
         $logger->shouldHaveReceived('error')->once();
     }
 
@@ -52,7 +52,7 @@ final class ErrorPageTest extends FeatureTestCase
         $logger = Log::spy();
 
         // Act
-        $this->get('/does-not-exist');
+        $this->getInertiaPage('/does-not-exist');
 
         // Assert
         $logger->shouldNotHaveReceived('error');
@@ -61,7 +61,7 @@ final class ErrorPageTest extends FeatureTestCase
     public function testGuestIsStillRedirectedToLogin(): void
     {
         // Act
-        $actual = $this->get('/teacher/calendar');
+        $actual = $this->getInertiaPage('/teacher/calendar');
 
         // Assert
         $actual->assertRedirect('/login');

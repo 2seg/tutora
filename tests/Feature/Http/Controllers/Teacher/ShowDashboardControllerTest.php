@@ -14,7 +14,7 @@ final class ShowDashboardControllerTest extends FeatureTestCase
     public function testGuestIsRedirectedToLogin(): void
     {
         // Act
-        $actual = $this->get('/teacher');
+        $actual = $this->getInertiaPage('/teacher');
 
         // Assert
         $actual->assertRedirect('/login');
@@ -27,11 +27,11 @@ final class ShowDashboardControllerTest extends FeatureTestCase
         $expected = 'teacher/Dashboard';
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testItSendsTodayLessonsToInertia(): void
@@ -51,10 +51,10 @@ final class ShowDashboardControllerTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher');
 
         // Assert
-        $this->assertCount(1, $actual->inertiaProps('todayLessons'));
-        $this->assertSame($today->id, $actual->inertiaProps('todayLessons.0.id'));
+        $actual->assertJsonCount(1, 'props.todayLessons');
+        $actual->assertJsonPath('props.todayLessons.0.id', $today->id);
     }
 }

@@ -15,11 +15,11 @@ final class ShowLoginControllerTest extends FeatureTestCase
         $expected = 'auth/Login';
 
         // Act
-        $actual = $this->get('/login');
+        $actual = $this->getInertiaPage('/login');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testSignedInUserIsRedirectedToDashboard(): void
@@ -28,7 +28,7 @@ final class ShowLoginControllerTest extends FeatureTestCase
         $user = User::factory()->create();
 
         // Act
-        $actual = $this->actingAs($user)->get('/login');
+        $actual = $this->actingAs($user)->getInertiaPage('/login');
 
         // Assert
         $actual->assertRedirect('/teacher');

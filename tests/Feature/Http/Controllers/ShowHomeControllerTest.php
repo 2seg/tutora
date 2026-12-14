@@ -15,11 +15,11 @@ final class ShowHomeControllerTest extends FeatureTestCase
         $expected = 'public/Home';
 
         // Act
-        $actual = $this->get('/');
+        $actual = $this->getInertiaPage('/');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testItCallsTheExpectedComponentForASignedInUser(): void
@@ -29,10 +29,10 @@ final class ShowHomeControllerTest extends FeatureTestCase
         $expected = 'public/Home';
 
         // Act
-        $actual = $this->actingAs($user)->get('/');
+        $actual = $this->actingAs($user)->getInertiaPage('/');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 }
