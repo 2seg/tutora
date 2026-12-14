@@ -1,0 +1,9 @@
+parameters:
+    level: 0
+    paths:
+        - app/
+        - database/
+        - routes/
+        - tests/
+    additionalConstructors:
+        - PHPUnit\Framework\TestCase::setUp

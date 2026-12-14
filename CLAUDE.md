@@ -17,6 +17,10 @@ Laravel 13 + Inertia/Vue 3 app, run locally with Laravel Sail.
 - Frontend (Vitest): `./vendor/bin/sail npm test`
 - Single frontend test file: `./vendor/bin/sail npx vitest run <path>`
 
+## Static analysis
+- PHPStan: `./vendor/bin/sail composer analyse`
+- A feature is done only when PHPStan analysis passes in addition to the tests.
+
 ## App
 - URL: http://localhost
 - Seeded login: `dev@tutora.test` / `password`
