@@ -10,7 +10,7 @@ use App\Models\Event;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 
-final class UpdateEventRequest extends FormRequest
+final class UpdateEventRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

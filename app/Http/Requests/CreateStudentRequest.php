@@ -7,7 +7,7 @@ namespace App\Http\Requests;
 use App\Data\Student\StudentData;
 use Illuminate\Foundation\Http\FormRequest;
 
-final class CreateStudentRequest extends FormRequest
+final class CreateStudentRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

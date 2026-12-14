@@ -8,7 +8,7 @@ use App\Data\Availability\AvailabilitiesData;
 use App\Data\Availability\AvailabilityData;
 use Illuminate\Foundation\Http\FormRequest;
 
-final class UpdateAvailabilitiesRequest extends FormRequest
+final class UpdateAvailabilitiesRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

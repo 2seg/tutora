@@ -6,7 +6,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-final class LoginRequest extends FormRequest
+final class LoginRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

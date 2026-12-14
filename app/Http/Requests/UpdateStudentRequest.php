@@ -9,7 +9,7 @@ use App\Models\Student;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-final class UpdateStudentRequest extends FormRequest
+final class UpdateStudentRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

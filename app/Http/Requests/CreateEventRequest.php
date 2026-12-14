@@ -12,7 +12,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-final class CreateEventRequest extends FormRequest
+final class CreateEventRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {

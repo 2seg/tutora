@@ -6,7 +6,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-final class ShowCalendarRequest extends FormRequest
+final class ShowCalendarRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {
