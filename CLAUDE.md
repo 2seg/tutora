@@ -19,6 +19,7 @@ Laravel 13 + Inertia/Vue 3 app, run locally with Laravel Sail.
 
 ## Static analysis
 - PHPStan: `./vendor/bin/sail composer analyse`
+- A feature is done only when PHPStan analysis passes in addition to the tests.
 
 ## App
 - URL: http://localhost
