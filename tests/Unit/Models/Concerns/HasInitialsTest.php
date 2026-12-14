@@ -30,7 +30,7 @@ final class HasInitialsTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->initials;
+        $actual = $this->model->getAttribute('initials');
 
         // Assert
         $this->assertSame('JD', $actual);
@@ -45,7 +45,7 @@ final class HasInitialsTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->initials;
+        $actual = $this->model->getAttribute('initials');
 
         // Assert
         $this->assertSame('D', $actual);
@@ -60,7 +60,7 @@ final class HasInitialsTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->initials;
+        $actual = $this->model->getAttribute('initials');
 
         // Assert
         $this->assertSame('J', $actual);

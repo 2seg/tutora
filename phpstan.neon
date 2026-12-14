@@ -1,9 +1,19 @@
 parameters:
-    level: 1
+    level: 2
     paths:
         - app/
         - database/
         - routes/
         - tests/
+    ignoreErrors:
+        -
+            message: '#^Call to an undefined method Illuminate\\Routing\\Router::inertia\(\)\.$#'
+            path: routes/web.php
+        -
+            message: '#^Call to an undefined method Illuminate\\Testing\\TestResponse::(inertiaPage|inertiaProps|assertInertia)\(\)\.$#'
+            path: tests/*
+        -
+            message: '#^Call to an undefined method Illuminate\\Foundation\\Http\\FormRequest::rules\(\)\.$#'
+            path: tests/Concerns/HasRequestValidator.php
     additionalConstructors:
         - PHPUnit\Framework\TestCase::setUp

@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 final readonly class EloquentStudentRepository implements StudentRepository
 {
+    /** @return Collection<int, Student> */
     public function getAllFromUser(User $user): Collection
     {
         return $user->students()->with('nextLesson')->withCount('pastLessons')->latest('updated_at')->get();

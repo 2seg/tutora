@@ -44,6 +44,11 @@ final class EventFactory extends Factory
         ]);
     }
 
+    public function hasLesson(array $attributes = []): static
+    {
+        return $this->has(Lesson::factory()->state($attributes), 'lesson');
+    }
+
     private function getStartsAt(): CarbonImmutable
     {
         $randomDay = CarbonImmutable::instance(

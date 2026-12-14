@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Http\Requests;
 
 use App\Http\Requests\CreateStudentRequest;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\PresenceVerifierInterface;
+use Illuminate\Validation\Validator;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\HasRequestValidator;

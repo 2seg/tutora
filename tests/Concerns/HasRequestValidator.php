@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Concerns;
 
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Routing\Route;
 use Illuminate\Translation\ArrayLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory;
+use Illuminate\Validation\Validator;
 
 trait HasRequestValidator
 {
