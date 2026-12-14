@@ -14,12 +14,7 @@ final class HasFullNameTest extends UnitTestCase
 
     protected function setUp(): void
     {
-        $this->model = new
-        /**
-         * @property string $first_name
-         * @property string $last_name
-         */
-        class extends Model {
+        $this->model = new class extends Model {
             use HasFullName;
 
             protected $guarded = [];
