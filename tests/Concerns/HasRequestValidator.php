@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Concerns;
 
-use Illuminate\Contracts\Validation\Validator;
+use App\Http\Requests\HasValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Routing\Route;
 use Illuminate\Translation\ArrayLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory;
+use Illuminate\Validation\Validator;
 
 trait HasRequestValidator
 {
-    protected function makeRequestValidator(FormRequest $formRequest, array $data): Validator
+    protected function makeRequestValidator(FormRequest&HasValidationRules $formRequest, array $data): Validator
     {
         $factory = new Factory(new Translator(new ArrayLoader(), 'en'));
 

@@ -12,7 +12,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-final class CreateEventRequest extends FormRequest
+final class CreateEventRequest extends FormRequest implements HasValidationRules
 {
     public function rules(): array
     {
@@ -37,9 +37,20 @@ final class CreateEventRequest extends FormRequest
             EventType::from($attributes['type']),
             CarbonImmutable::parse($attributes['starts_at']),
             CarbonImmutable::parse($attributes['ends_at']),
-            $attributes['type'] === EventType::Lesson->value
-                ? new CreateLessonData((int) $attributes['student_id'], LessonStatus::from($attributes['status']), $attributes['title'])
-                : null,
+            $this->toLessonData($attributes),
+        );
+    }
+
+    private function toLessonData(array $attributes): ?CreateLessonData
+    {
+        if ($attributes['type'] !== EventType::Lesson->value) {
+            return null;
+        }
+
+        return new CreateLessonData(
+            (int) $attributes['student_id'],
+            LessonStatus::from($attributes['status']),
+            $attributes['title']
         );
     }
 }

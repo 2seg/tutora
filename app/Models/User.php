@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Concerns\HasFullName;
 use App\Models\Concerns\HasInitials;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,11 +24,15 @@ use Illuminate\Support\Carbon;
  * @property string $phone
  * @property string|null $avatar_img
  * @property string|null $bio
+ * @property string|null $remember_token
  * @property string $timezone
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read string $full_name
  * @property-read string $initials
+ * @property-read Collection<int, Student> $students
+ * @property-read Collection<int, Event> $events
+ * @property-read Collection<int, Availability> $availabilities
  */
 final class User extends Authenticatable
 {
@@ -45,16 +50,19 @@ final class User extends Authenticatable
         'remember_token',
     ];
 
+    /** @return HasMany<Student, $this> */
     public function students(): HasMany
     {
         return $this->hasMany(Student::class);
     }
 
+    /** @return HasMany<Event, $this> */
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);
     }
 
+    /** @return HasMany<Availability, $this> */
     public function availabilities(): HasMany
     {
         return $this->hasMany(Availability::class);

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
 /**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @see \App\Http\Controllers\Auth\ShowLoginController::__invoke
+* @see app/Http/Controllers/Auth/ShowLoginController.php:14
 * @route '/login'
 */
 export const show = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ show.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @see \App\Http\Controllers\Auth\ShowLoginController::__invoke
+* @see app/Http/Controllers/Auth/ShowLoginController.php:14
 * @route '/login'
 */
 show.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ show.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @see \App\Http\Controllers\Auth\ShowLoginController::__invoke
+* @see app/Http/Controllers/Auth/ShowLoginController.php:14
 * @route '/login'
 */
 show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,8 +34,8 @@ show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see \Inertia\Controller::__invoke
-* @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
+* @see \App\Http\Controllers\Auth\ShowLoginController::__invoke
+* @see app/Http/Controllers/Auth/ShowLoginController.php:14
 * @route '/login'
 */
 show.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

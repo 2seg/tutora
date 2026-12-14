@@ -11,6 +11,7 @@ use Illuminate\Support\Collection;
 
 interface StudentRepository
 {
+    /** @return Collection<int, Student> */
     public function getAllFromUser(User $user): Collection;
 
     public function belongsToUser(int $studentId, User $user): bool;

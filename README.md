@@ -3,7 +3,7 @@
 <p align="center">
 <a href="https://github.com/2seg/tutora/actions/workflows/tests.yml"><img src="https://github.com/2seg/tutora/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
 <a href="https://github.com/2seg/tutora/actions/workflows/static-analysis.yml"><img src="https://github.com/2seg/tutora/actions/workflows/static-analysis.yml/badge.svg?branch=main" alt="Static analysis"></a>
-<a href="https://github.com/2seg/tutora/blob/main/phpstan.neon"><img src="https://img.shields.io/badge/PHPStan-level%200-blue" alt="PHPStan level 0"></a>
+<a href="https://github.com/2seg/tutora/blob/main/phpstan.neon"><img src="https://img.shields.io/badge/PHPStan-level%202-blue" alt="PHPStan level 2"></a>
 </p>
 
 ## About Tutora

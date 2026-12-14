@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\LessonStatus;
 use App\Models\Concerns\HasFullName;
 use App\Models\Concerns\HasInitials;
+use Database\Factories\StudentFactory;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,9 +29,11 @@ use Illuminate\Support\Carbon;
  * @property-read string $full_name
  * @property-read string $initials
  * @property-read Event|null $nextLesson
+ * @property int $past_lessons_count
  */
 final class Student extends Model
 {
+    /** @use HasFactory<StudentFactory> */
     use HasFactory, HasFullName, HasInitials, HasTimestamps;
 
     protected $fillable = [
@@ -41,11 +44,13 @@ final class Student extends Model
         'timezone',
     ];
 
+    /** @return HasMany<Event, $this> */
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);
     }
 
+    /** @return HasOneThrough<Event, Lesson, $this> */
     public function nextLesson(): HasOneThrough
     {
         return $this->hasOneThrough(Event::class, Lesson::class, 'student_id', 'id', 'id', 'event_id')
@@ -54,6 +59,7 @@ final class Student extends Model
             ->oldest('events.starts_at');
     }
 
+    /** @return HasMany<Lesson, $this> */
     public function pastLessons(): HasMany
     {
         return $this->hasMany(Lesson::class)

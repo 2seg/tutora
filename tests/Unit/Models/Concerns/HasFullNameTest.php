@@ -30,7 +30,7 @@ final class HasFullNameTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->full_name;
+        $actual = $this->model->getAttribute('full_name');
 
         // Assert
         $this->assertSame('John Doe', $actual);
@@ -45,7 +45,7 @@ final class HasFullNameTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->full_name;
+        $actual = $this->model->getAttribute('full_name');
 
         // Assert
         $this->assertSame('Doe', $actual);
@@ -60,7 +60,7 @@ final class HasFullNameTest extends UnitTestCase
         ]);
 
         // Act
-        $actual = $this->model->full_name;
+        $actual = $this->model->getAttribute('full_name');
 
         // Assert
         $this->assertSame('John', $actual);

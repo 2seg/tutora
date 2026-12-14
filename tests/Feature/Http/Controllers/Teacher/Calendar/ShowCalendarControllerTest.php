@@ -9,7 +9,6 @@ use App\Models\Event;
 use App\Models\Student;
 use App\Models\User;
 use Carbon\CarbonImmutable;
-use Inertia\Testing\AssertableInertia;
 use Tests\Feature\FeatureTestCase;
 
 final class ShowCalendarControllerTest extends FeatureTestCase
@@ -17,7 +16,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testGuestIsRedirectedToLogin(): void
     {
         /// Act
-        $actual = $this->get('/teacher/calendar');
+        $actual = $this->getInertiaPage('/teacher/calendar');
 
         // Assert
         $actual->assertRedirect('/login');
@@ -30,11 +29,11 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $expected = 'teacher/Calendar';
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
         $actual->assertOk();
-        $this->assertSame($expected, $actual->inertiaPage()['component']);
+        $actual->assertJsonPath('component', $expected);
     }
 
     public function testItSendsEventsOfTheCurrentWeekToInertia(): void
@@ -54,11 +53,11 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
-        $this->assertCount(1, $actual->inertiaProps('events'));
-        $this->assertSame($event->id, $actual->inertiaProps('events.0.id'));
+        $actual->assertJsonCount(1, 'props.events');
+        $actual->assertJsonPath('props.events.0.id', $event->id);
     }
 
     public function testItSendsEventsOverflowingOnTheWeek(): void
@@ -78,12 +77,12 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
         $this->assertEqualsCanonicalizing(
             [$startingBefore->id, $endingAfter->id],
-            array_column($actual->inertiaProps('events'), 'id'),
+            array_column($actual->json('props.events'), 'id'),
         );
     }
 
@@ -94,10 +93,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $user = User::factory()->create(['timezone' => 'Pacific/Auckland']);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
-        $this->assertSame('2026-11-23', $actual->inertiaProps('weekStart'));
+        $actual->assertJsonPath('props.weekStart', '2026-11-23');
     }
 
     public function testItSendsEventsOfTheRequestedWeek(): void
@@ -117,12 +116,12 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar?week=2026-11-16');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar?week=2026-11-16');
 
         // Assert
-        $this->assertSame('2026-11-16', $actual->inertiaProps('weekStart'));
-        $this->assertCount(1, $actual->inertiaProps('events'));
-        $this->assertSame($event->id, $actual->inertiaProps('events.0.id'));
+        $actual->assertJsonPath('props.weekStart', '2026-11-16');
+        $actual->assertJsonCount(1, 'props.events');
+        $actual->assertJsonPath('props.events.0.id', $event->id);
     }
 
     public function testItNormalisesRequestedWeekToItsMonday(): void
@@ -131,10 +130,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $user = User::factory()->create(['timezone' => 'UTC']);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar?week=2026-11-19');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar?week=2026-11-19');
 
         // Assert
-        $this->assertSame('2026-11-16', $actual->inertiaProps('weekStart'));
+        $actual->assertJsonPath('props.weekStart', '2026-11-16');
     }
 
     public function testItRejectsInvalidWeek(): void
@@ -143,7 +142,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $user = User::factory()->create();
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar?week=foo');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar?week=foo');
 
         // Assert
         $actual->assertSessionHasErrors('week');
@@ -158,11 +157,11 @@ final class ShowCalendarControllerTest extends FeatureTestCase
             ->create(['user_id' => $user->id]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
-        $this->assertCount(2, $actual->inertiaProps('availabilities'));
-        $this->assertSame($availabilities->first()->id, $actual->inertiaProps('availabilities.0.id'));
+        $actual->assertJsonCount(2, 'props.availabilities');
+        $actual->assertJsonPath('props.availabilities.0.id', $availabilities->first()->id);
     }
 
     public function testItSendsSelectedEventIdFromQuery(): void
@@ -172,10 +171,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $event = Event::factory()->create(['user_id' => $user->id]);
 
         // Act
-        $actual = $this->actingAs($user)->get("/teacher/calendar?event={$event->id}");
+        $actual = $this->actingAs($user)->getInertiaPage("/teacher/calendar?event=$event->id");
 
         // Assert
-        $this->assertSame($event->id, $actual->inertiaProps('selectedEventId'));
+        $actual->assertJsonPath('props.selectedEventId', $event->id);
     }
 
     public function testSelectedEventIdIsNullWithoutQuery(): void
@@ -184,10 +183,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         $user = User::factory()->create();
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
-        $this->assertNull($actual->inertiaProps('selectedEventId'));
+        $actual->assertJsonPath('props.selectedEventId', null);
     }
 
     public function testItDoesNotSendStudentsOnInitialLoad(): void
@@ -197,10 +196,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
         Student::factory()->create(['user_id' => $user->id]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
 
         // Assert
-        $actual->assertInertia(fn(AssertableInertia $page) => $page->missing('students'));
+        $actual->assertJsonMissingPath('props.students');
     }
 
     public function testItSendsStudentsAsDeferredProp(): void
@@ -212,15 +211,13 @@ final class ShowCalendarControllerTest extends FeatureTestCase
             ->create(['user_id' => $user->id]);
 
         // Act
-        $actual = $this->actingAs($user)->get('/teacher/calendar');
+        $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar', [
+            'X-Inertia-Partial-Component' => 'teacher/Calendar',
+            'X-Inertia-Partial-Data' => 'students',
+        ]);
 
         // Assert
-        $actual->assertInertia(
-            fn(AssertableInertia $page) => $page->loadDeferredProps(
-                fn(AssertableInertia $deferred) => $deferred
-                    ->has('students', 2)
-                    ->where('students.0.id', $students->first()->id)
-            )
-        );
+        $actual->assertJsonCount(2, 'props.students');
+        $actual->assertJsonPath('props.students.0.id', $students->first()->id);
     }
 }

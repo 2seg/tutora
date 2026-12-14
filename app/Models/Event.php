@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\EventType;
 use App\Enums\LessonStatus;
+use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +26,7 @@ use Illuminate\Support\Carbon;
  */
 final class Event extends Model
 {
+    /** @use HasFactory<EventFactory> */
     use HasTimestamps, HasFactory;
 
     protected $with = ['lesson'];
@@ -42,6 +44,7 @@ final class Event extends Model
         'deleted_at' => 'datetime',
     ];
 
+    /** @return HasOne<Lesson, $this> */
     public function lesson(): HasOne
     {
         return $this->hasOne(Lesson::class);

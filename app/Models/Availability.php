@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Database\Factories\AvailabilityFactory;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,7 @@ use Illuminate\Support\Carbon;
  */
 final class Availability extends Model
 {
+    /** @use HasFactory<AvailabilityFactory> */
     use HasTimestamps, HasFactory;
 
     protected $fillable = ['day_of_week', 'start_time', 'end_time'];
