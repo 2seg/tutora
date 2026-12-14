@@ -5,6 +5,12 @@ Laravel 13 + Inertia/Vue 3 app, run locally with Laravel Sail.
 ## Running commands
 - All PHP and Node commands run inside the Sail containers through `./vendor/bin/sail`. Never run `npm` or `php` on the host: `node_modules` is built for Linux.
 
+## Coding Guidelines
+- Follow existing project conventions.
+- Write clean, reusable, and maintainable code.
+- Avoid unnecessary dependencies.
+- Write tests for new features.
+
 ## Tests
 - Backend (PHPUnit): `./vendor/bin/sail artisan test`
 - Single backend test: `./vendor/bin/sail artisan test --filter=<TestName>`
