@@ -33,16 +33,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REF: ${{ inputs.ref }}
     steps:
-      - name: Require a green Tests run on this commit
+      - name: Require green Tests and Static analysis runs on this commit
         id: green
         run: |
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$REF" --jq .sha)
-          green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$sha&event=push&status=success" --jq .total_count)
-          if [ "$green" -eq 0 ]; then
-            echo "::error::No successful Tests run on main for $sha. Wait for it to finish or fix the tests, then deploy again."
-            exit 1
-          fi
-          echo "Tests passed on $sha"
+          for workflow in tests.yml static-analysis.yml; do
+            green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$sha&event=push&status=success" --jq .total_count)
+            if [ "$green" -eq 0 ]; then
+              echo "::error::No successful $workflow run on main for $sha. Wait for it to finish or fix it, then deploy again."
+              exit 1
+            fi
+            echo "$workflow passed on $sha"
+          done
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
   deploy:
