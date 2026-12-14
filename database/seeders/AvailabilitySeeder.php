@@ -19,15 +19,13 @@ final class AvailabilitySeeder extends Seeder
         [6, '08:00', '12:00'],
     ];
 
-    private readonly User $user;
-
     public function run(): void
     {
-        $this->user = User::query()->firstOrFail();
+        $user = User::query()->firstOrFail();
 
         foreach (self::AVAILABILITIES as $availability) {
             Availability::factory()->create([
-                'user_id' => $this->user->id,
+                'user_id' => $user->id,
                 'day_of_week' => $availability[0],
                 'start_time' => $availability[1],
                 'end_time' => $availability[2],

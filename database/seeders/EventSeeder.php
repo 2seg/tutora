@@ -46,10 +46,13 @@ final class EventSeeder extends Seeder
     /** @var array<string, Student> */
     private array $students = [];
 
-    public function run(): void
+    public function __construct()
     {
         $this->user = User::query()->firstOrFail();
+    }
 
+    public function run(): void
+    {
         $thisMonday = CarbonImmutable::now()->startOfWeek();
         $nextMonday = $thisMonday->addWeek();
 
