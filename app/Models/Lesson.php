@@ -9,6 +9,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $event_id
+ * @property int $student_id
+ * @property LessonStatus $status
+ * @property string $title
+ * @property string|null $meeting_url
+ * @property-read Student $student
+ */
 final class Lesson extends Model
 {
     use HasFactory;

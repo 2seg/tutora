@@ -12,7 +12,23 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string|null $email
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $phone
+ * @property string|null $avatar_img
+ * @property string $timezone
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read string $full_name
+ * @property-read string $initials
+ * @property-read Event|null $nextLesson
+ */
 final class Student extends Model
 {
     use HasFactory, HasFullName, HasInitials, HasTimestamps;

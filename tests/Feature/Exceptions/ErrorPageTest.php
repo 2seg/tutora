@@ -33,7 +33,7 @@ final class ErrorPageTest extends FeatureTestCase
     public function testUnhandledExceptionRendersErrorPageWith500AndIsLogged(): void
     {
         // Arrange
-        Log::spy();
+        $logger = Log::spy();
         Route::middleware('web')->get('/failing-route', fn() => throw new RuntimeException('Unexpected failure'));
 
         // Act
@@ -43,19 +43,19 @@ final class ErrorPageTest extends FeatureTestCase
         $actual->assertInternalServerError();
         $this->assertSame('Error', $actual->inertiaPage()['component']);
         $this->assertSame(Response::HTTP_INTERNAL_SERVER_ERROR, $actual->inertiaProps('statusCode'));
-        Log::shouldHaveReceived('error')->once();
+        $logger->shouldHaveReceived('error')->once();
     }
 
     public function testNotFoundIsNotLogged(): void
     {
         // Arrange
-        Log::spy();
+        $logger = Log::spy();
 
         // Act
         $this->get('/does-not-exist');
 
         // Assert
-        Log::shouldNotHaveReceived('error');
+        $logger->shouldNotHaveReceived('error');
     }
 
     public function testGuestIsStillRedirectedToLogin(): void

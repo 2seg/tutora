@@ -6,6 +6,10 @@ namespace App\Models\Concerns;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
+/**
+ * @property string $first_name
+ * @property string $last_name
+ */
 trait HasFullName
 {
     protected function fullName(): Attribute
