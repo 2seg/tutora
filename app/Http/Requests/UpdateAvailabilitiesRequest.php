@@ -25,7 +25,7 @@ final class UpdateAvailabilitiesRequest extends FormRequest implements HasValida
         return new AvailabilitiesData(
             ...array_map(
                 fn(array $data) => new AvailabilityData(
-                    (int)$data['day_of_week'],
+                    (int) $data['day_of_week'],
                     $data['start_time'],
                     $data['end_time']
                 ),
