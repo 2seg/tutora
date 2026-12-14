@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\ShowLoginController;
+use App\Http\Controllers\ShowHomeController;
+use App\Http\Controllers\ShowPrivacyController;
 use App\Http\Controllers\Teacher\Calendar\Events\CancelEventController;
 use App\Http\Controllers\Teacher\Calendar\Events\CreateEventController;
 use App\Http\Controllers\Teacher\Calendar\Events\DeleteEventController;
@@ -19,11 +22,11 @@ use Illuminate\Routing\Router;
 
 /** @var Router $router */
 
-$router->inertia('/', 'public/Home')->name('home');
-$router->inertia('/privacy', 'public/Privacy')->name('privacy');
+$router->get('/', ShowHomeController::class)->name('home');
+$router->get('/privacy', ShowPrivacyController::class)->name('privacy');
 
 $router->middleware('guest')->name('auth.')->group(function (Router $router) {
-    $router->inertia('/login', 'auth/Login')->name('show');
+    $router->get('/login', ShowLoginController::class)->name('show');
     $router->post('/login', LoginController::class)->name('login');
 });
 

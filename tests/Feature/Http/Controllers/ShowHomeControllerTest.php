@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Http\Pages;
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
 use Tests\Feature\FeatureTestCase;
 
-final class PrivacyPageTest extends FeatureTestCase
+final class ShowHomeControllerTest extends FeatureTestCase
 {
-    public function testItRendersThePrivacyPageForAGuest(): void
+    public function testItCallsTheExpectedComponentForAGuest(): void
     {
         // Arrange
-        $expected = 'public/Privacy';
+        $expected = 'public/Home';
 
         // Act
-        $actual = $this->get('/privacy');
+        $actual = $this->get('/');
 
         // Assert
         $actual->assertOk();
         $this->assertSame($expected, $actual->inertiaPage()['component']);
     }
 
-    public function testItRendersThePrivacyPageForASignedInUser(): void
+    public function testItCallsTheExpectedComponentForASignedInUser(): void
     {
         // Arrange
         $user = User::factory()->create();
-        $expected = 'public/Privacy';
+        $expected = 'public/Home';
 
         // Act
-        $actual = $this->actingAs($user)->get('/privacy');
+        $actual = $this->actingAs($user)->get('/');
 
         // Assert
         $actual->assertOk();
