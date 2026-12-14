@@ -38,7 +38,11 @@ final class CreateEventRequest extends FormRequest implements HasValidationRules
             CarbonImmutable::parse($attributes['starts_at']),
             CarbonImmutable::parse($attributes['ends_at']),
             $attributes['type'] === EventType::Lesson->value
-                ? new CreateLessonData((int) $attributes['student_id'], LessonStatus::from($attributes['status']), $attributes['title'])
+                ? new CreateLessonData(
+                (int)$attributes['student_id'],
+                LessonStatus::from($attributes['status']),
+                $attributes['title']
+            )
                 : null,
         );
     }

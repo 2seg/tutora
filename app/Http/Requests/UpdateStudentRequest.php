@@ -14,7 +14,13 @@ final class UpdateStudentRequest extends FormRequest implements HasValidationRul
     public function rules(): array
     {
         return [
-            'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('students', 'email')->ignore($this->getStudent())],
+            'email' => [
+                'nullable',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('students', 'email')->ignore($this->getStudent()),
+            ],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'regex:/^\+[1-9](?: ?\d){7,14}$/'],
