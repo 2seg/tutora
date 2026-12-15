@@ -25,4 +25,13 @@ enum LessonStatus: string
             self::Cancelled, self::Planned => false,
         };
     }
+
+    public function calendarEventColor(): ?CalendarEventColor
+    {
+        return match ($this) {
+            self::Requested => CalendarEventColor::Grape,
+            self::Planned => CalendarEventColor::Flamingo,
+            self::Cancelled => null,
+        };
+    }
 }

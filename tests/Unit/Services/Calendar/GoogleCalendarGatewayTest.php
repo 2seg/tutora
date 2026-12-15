@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Services\Calendar;
 
 use App\Data\Calendar\CalendarData;
+use App\Data\Calendar\CalendarEventData;
+use App\Data\Calendar\CreatedCalendarEventData;
+use App\Enums\CalendarEventColor;
 use App\Exceptions\CalendarConnectionFailed;
 use App\Models\GoogleAccount;
 use App\Services\Calendar\GoogleCalendarGateway;
+use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Handler\MockHandler;
@@ -158,6 +162,96 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->gateway->getOwnedCalendars($this->makeGoogleAccount());
     }
 
+    public function testItCreatesAnEventWithoutMeeting(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id']);
+        $calendarEvent = $this->makeCalendarEvent(attendeeEmail: 'student@example.com', withMeeting: false);
+        $expected = [
+            'summary' => 'English lesson',
+            'description' => 'Lesson details',
+            'colorId' => '3',
+            'start' => ['dateTime' => '2026-12-16T09:00:00+00:00'],
+            'end' => ['dateTime' => '2026-12-16T10:00:00+00:00'],
+            'attendees' => [['email' => 'student@example.com']],
+        ];
+
+        // Act
+        $actual = $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $calendarEvent);
+
+        // Assert
+        $this->assertEquals(new CreatedCalendarEventData('google-event-id', null), $actual);
+        $this->assertSame('POST', $this->lastRequest()->getMethod());
+        $this->assertSame('/calendar/v3/calendars/lessons-calendar/events', $this->lastRequest()->getUri()->getPath());
+        $this->assertEquals($expected, $this->lastRequestBody());
+    }
+
+    public function testItCreatesAnEventWithoutNotifyingAttendees(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id']);
+
+        // Act
+        $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $this->makeCalendarEvent());
+
+        // Assert
+        parse_str($this->lastRequest()->getUri()->getQuery(), $query);
+        $this->assertSame('none', $query['sendUpdates']);
+        $this->assertSame('1', $query['conferenceDataVersion']);
+    }
+
+    public function testItCreatesAnEventWithoutAttendeeWhenThereIsNoEmail(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id']);
+
+        // Act
+        $this->gateway->createEvent(
+            $this->makeGoogleAccount(),
+            'lessons-calendar',
+            $this->makeCalendarEvent(attendeeEmail: null),
+        );
+
+        // Assert
+        $this->assertSame([], $this->lastRequestBody()['attendees'] ?? []);
+    }
+
+    public function testItCreatesAnEventWithAMeeting(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id', 'hangoutLink' => 'https://meet.google.com/abc-defg-hij']);
+
+        // Act
+        $actual = $this->gateway->createEvent(
+            $this->makeGoogleAccount(),
+            'lessons-calendar',
+            $this->makeCalendarEvent(withMeeting: true),
+        );
+
+        // Assert
+        $expected = new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij');
+        $conferenceRequest = $this->lastRequestBody()['conferenceData']['createRequest'];
+        $this->assertEquals($expected, $actual);
+        $this->assertSame(['type' => 'hangoutsMeet'], $conferenceRequest['conferenceSolutionKey']);
+        $this->assertNotEmpty($conferenceRequest['requestId']);
+    }
+
+    public function testItFailsToCreateAnEventWhenTheAccessHasExpired(): void
+    {
+        // Assert
+        $this->expectException(CalendarConnectionFailed::class);
+
+        // Arrange
+        $this->willRespond(['error' => 'invalid_grant'], 400);
+
+        // Act
+        $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $this->makeCalendarEvent());
+    }
+
     public function testItRevokesTheRefreshToken(): void
     {
         // Arrange
@@ -187,6 +281,27 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         return new GoogleAccount()->setRawAttributes([
             'refresh_token' => $encrypter->encryptString('refresh-token'),
         ]);
+    }
+
+    private function makeCalendarEvent(
+        ?string $attendeeEmail = 'student@example.com',
+        bool $withMeeting = false,
+    ): CalendarEventData {
+        return new CalendarEventData(
+            title: 'English lesson',
+            startsAt: CarbonImmutable::parse('2026-12-16 10:00:00', 'Europe/Paris'),
+            endsAt: CarbonImmutable::parse('2026-12-16 11:00:00', 'Europe/Paris'),
+            description: 'Lesson details',
+            attendeeEmail: $attendeeEmail,
+            color: CalendarEventColor::Grape,
+            withMeeting: $withMeeting,
+        );
+    }
+
+    /** @return array<string, mixed> */
+    private function lastRequestBody(): array
+    {
+        return json_decode((string) $this->lastRequest()->getBody(), true, flags: JSON_THROW_ON_ERROR);
     }
 
     private function lastRequest(): RequestInterface
