@@ -43,9 +43,8 @@ final class UpdateStudentRequest extends FormRequest implements HasValidationRul
 
     private function getStudent(): Student
     {
+        /** @var Student $student */
         $student = $this->route('student');
-
-        assert($student instanceof Student);
 
         return $student;
     }

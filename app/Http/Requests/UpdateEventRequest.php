@@ -40,9 +40,8 @@ final class UpdateEventRequest extends FormRequest implements HasValidationRules
 
     private function getEvent(): Event
     {
+        /** @var Event $event */
         $event = $this->route('event');
-
-        assert($event instanceof Event);
 
         return $event;
     }
