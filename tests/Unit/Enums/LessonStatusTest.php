@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Enums;
 
-use App\Enums\CalendarEventColor;
+use App\Enums\GoogleCalendarEventColor;
 use App\Enums\LessonStatus;
 use Tests\Unit\UnitTestCase;
 
@@ -49,13 +49,13 @@ final class LessonStatusTest extends UnitTestCase
     public function testRequestedIsShownInGrapeInTheCalendar(): void
     {
         // Act & Assert
-        $this->assertSame(CalendarEventColor::Grape, LessonStatus::Requested->calendarEventColor());
+        $this->assertSame(GoogleCalendarEventColor::Grape, LessonStatus::Requested->calendarEventColor());
     }
 
     public function testPlannedIsShownInFlamingoInTheCalendar(): void
     {
         // Act & Assert
-        $this->assertSame(CalendarEventColor::Flamingo, LessonStatus::Planned->calendarEventColor());
+        $this->assertSame(GoogleCalendarEventColor::Flamingo, LessonStatus::Planned->calendarEventColor());
     }
 
     public function testCancelledHasNoCalendarColor(): void

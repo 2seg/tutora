@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Services\Calendar;
 
 use App\Data\Calendar\CalendarData;
-use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
-use App\Enums\CalendarEventColor;
+use App\Data\Calendar\GoogleCalendarEventData;
+use App\Enums\GoogleCalendarEventColor;
 use App\Exceptions\CalendarConnectionFailed;
 use App\Services\Calendar\GoogleCalendarGateway;
 use Carbon\CarbonImmutable;
@@ -267,14 +267,14 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     private function makeCalendarEvent(
         ?string $attendeeEmail = 'student@example.com',
         bool $withMeeting = false,
-    ): CalendarEventData {
-        return new CalendarEventData(
+    ): GoogleCalendarEventData {
+        return new GoogleCalendarEventData(
             title: 'English lesson',
             startsAt: CarbonImmutable::parse('2026-12-16 10:00:00', 'Europe/Paris'),
             endsAt: CarbonImmutable::parse('2026-12-16 11:00:00', 'Europe/Paris'),
             description: 'Lesson details',
             attendeeEmail: $attendeeEmail,
-            color: CalendarEventColor::Grape,
+            color: GoogleCalendarEventColor::Grape,
             withMeeting: $withMeeting,
         );
     }

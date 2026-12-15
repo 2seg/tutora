@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Services\Calendar;
 
-use App\Enums\CalendarEventColor;
+use App\Enums\GoogleCalendarEventColor;
 use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Models\Student;
@@ -29,13 +29,13 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['title' => 'Conversation practice']);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertSame('Conversation practice', $actual->title);
         $this->assertTrue($actual->startsAt->equalTo('2026-12-16 09:00:00'));
         $this->assertTrue($actual->endsAt->equalTo('2026-12-16 10:00:00'));
-        $this->assertSame(CalendarEventColor::Grape, $actual->color);
+        $this->assertSame(GoogleCalendarEventColor::Grape, $actual->color);
     }
 
     public function testItInvitesTheStudentEmail(): void
@@ -44,7 +44,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: 'student@example.com');
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertSame('student@example.com', $actual->attendeeEmail);
@@ -56,7 +56,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: null);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertNull($actual->attendeeEmail);
@@ -77,7 +77,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertSame($expected, $actual->description);
@@ -93,7 +93,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         );
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertStringContainsString('week=2026-12-17', $actual->description);
@@ -105,7 +105,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Planned]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Flamingo);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Flamingo);
 
         // Assert
         $this->assertTrue($actual->withMeeting);
@@ -117,7 +117,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Requested]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, CalendarEventColor::Grape);
+        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson, GoogleCalendarEventColor::Grape);
 
         // Assert
         $this->assertFalse($actual->withMeeting);

@@ -11,6 +11,7 @@ use App\Exceptions\CalendarConnectionFailed;
 use Google\Client as GoogleClient;
 use Google\Service\Calendar as GoogleCalendar;
 use Google\Service\Calendar\CalendarListEntry;
+use Google\Service\Calendar\Event as GoogleEvent;
 use Illuminate\Support\Collection;
 
 final readonly class GoogleCalendarGateway implements CalendarGateway
@@ -60,7 +61,7 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
     ): CreatedCalendarEventData {
         $createdEvent = $this->getCalendarServiceFor($refreshToken)->events->insert(
             $calendarId,
-            $calendarEvent->toGoogleEvent(),
+            new GoogleEvent($calendarEvent->toArray()),
             ['conferenceDataVersion' => 1, 'sendUpdates' => 'none'],
         );
 

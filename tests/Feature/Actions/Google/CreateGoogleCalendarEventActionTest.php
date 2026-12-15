@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Tests\Feature\Actions\Google;
 
 use App\Actions\Google\CreateGoogleCalendarEventAction;
-use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
-use App\Enums\CalendarEventColor;
+use App\Data\Calendar\GoogleCalendarEventData;
+use App\Enums\GoogleCalendarEventColor;
 use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Models\GoogleAccount;
@@ -38,7 +38,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
             ->with(
                 $googleAccount->refresh_token,
                 'lessons-calendar',
-                Mockery::on(fn(CalendarEventData $actual) => $actual->color === CalendarEventColor::Grape),
+                Mockery::on(fn(GoogleCalendarEventData $actual) => $actual->color === GoogleCalendarEventColor::Grape),
             )
             ->andReturn(new CreatedCalendarEventData('google-event-id', null));
 
@@ -62,7 +62,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
             ->with(
                 Mockery::any(),
                 Mockery::any(),
-                Mockery::on(fn(CalendarEventData $actual) => $actual->color === CalendarEventColor::Flamingo),
+                Mockery::on(fn(GoogleCalendarEventData $actual) => $actual->color === GoogleCalendarEventColor::Flamingo),
             )
             ->andReturn(new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij'));
 

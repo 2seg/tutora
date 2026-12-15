@@ -26,11 +26,11 @@ enum LessonStatus: string
         };
     }
 
-    public function calendarEventColor(): ?CalendarEventColor
+    public function calendarEventColor(): ?GoogleCalendarEventColor
     {
         return match ($this) {
-            self::Requested => CalendarEventColor::Grape,
-            self::Planned => CalendarEventColor::Flamingo,
+            self::Requested => GoogleCalendarEventColor::Grape,
+            self::Planned => GoogleCalendarEventColor::Flamingo,
             self::Cancelled => null,
         };
     }
