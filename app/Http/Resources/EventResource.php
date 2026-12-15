@@ -16,8 +16,8 @@ final class EventResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'startsAt' => $this->starts_at?->toIso8601String(),
-            'endsAt' => $this->ends_at?->toIso8601String(),
+            'startsAt' => $this->starts_at->toIso8601String(),
+            'endsAt' => $this->ends_at->toIso8601String(),
             'type' => $this->type,
             'createdAt' => $this->created_at?->toIso8601String(),
             'updatedAt' => $this->updated_at?->toIso8601String(),
