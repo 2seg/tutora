@@ -33,8 +33,6 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         // Arrange
         $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Requested);
-
-        // Assert
         $this->calendarGateway->shouldReceive('createEvent')
             ->once()
             ->with(
