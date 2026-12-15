@@ -23,6 +23,7 @@ use Illuminate\Support\ServiceProvider;
 
 final class AppServiceProvider extends ServiceProvider
 {
+    /** @var array<class-string, class-string> */
     public array $bindings = [
         StudentRepository::class => EloquentStudentRepository::class,
         EventRepository::class => EloquentEventRepository::class,

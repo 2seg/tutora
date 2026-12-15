@@ -57,6 +57,7 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         $this->client->revokeToken($googleAccount->refresh_token);
     }
 
+    /** @param array<string, mixed> $token */
     private function hasGrantedEveryScope(array $token): bool
     {
         return array_diff(self::SCOPES, explode(' ', $token['scope'] ?? '')) === [];

@@ -15,6 +15,7 @@ final readonly class AuthenticateUserAction
         private Session $session,
     ) {}
 
+    /** @param array<string, mixed> $credentials */
     public function handle(array $credentials, bool $remember = false): void
     {
         if (!$this->guard->attempt($credentials, $remember)) {

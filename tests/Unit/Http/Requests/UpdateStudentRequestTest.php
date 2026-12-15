@@ -174,6 +174,7 @@ final class UpdateStudentRequestTest extends UnitTestCase
         $this->assertArrayHasKey('String', $validator->failed()['phone']);
     }
 
+    /** @return iterable<string, array{string}> */
     public static function invalidPhoneProvider(): iterable
     {
         yield 'national format' => ['0612345678'];
@@ -345,6 +346,7 @@ final class UpdateStudentRequestTest extends UnitTestCase
         $this->assertNull($actual->email);
     }
 
+    /** @param array<string, mixed> $data */
     private function makeValidator(array $data, int $existingEmailCount = 0): Validator
     {
         $presenceVerifier = Mockery::mock(PresenceVerifierInterface::class);

@@ -29,6 +29,7 @@ final class Lesson extends Model
 
     protected $primaryKey = 'event_id';
 
+    /** @var list<string> */
     protected $touches = ['event'];
 
     protected $fillable = [
@@ -37,6 +38,7 @@ final class Lesson extends Model
         'title',
     ];
 
+    /** @var array<string, string> */
     protected $casts = [
         'status' => LessonStatus::class,
     ];

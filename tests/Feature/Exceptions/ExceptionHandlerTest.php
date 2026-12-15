@@ -38,12 +38,14 @@ final class ExceptionHandlerTest extends FeatureTestCase
         $this->handler = $this->app->make(ExceptionHandler::class);
     }
 
+    /** @return iterable<string, array{Closure(): Throwable}> */
     public static function notFoundExceptions(): iterable
     {
         yield 'not found http' => [fn(): Throwable => new NotFoundHttpException()];
         yield 'model not found' => [fn(): Throwable => new ModelNotFoundException()];
     }
 
+    /** @return iterable<string, array{Closure(): Throwable}> */
     public static function exceptionsHandledByLaravel(): iterable
     {
         yield 'validation' => [fn(): Throwable => ValidationException::withMessages(['email' => 'invalid'])];
@@ -52,6 +54,7 @@ final class ExceptionHandlerTest extends FeatureTestCase
         yield 'token mismatch' => [fn(): Throwable => new TokenMismatchException()];
     }
 
+    /** @return iterable<string, array{int}> */
     public static function httpStatusCodes(): iterable
     {
         yield 'forbidden' => [Response::HTTP_FORBIDDEN];
@@ -61,6 +64,7 @@ final class ExceptionHandlerTest extends FeatureTestCase
         yield 'service unavailable' => [Response::HTTP_SERVICE_UNAVAILABLE];
     }
 
+    /** @return iterable<string, array{Closure(): Throwable, string}> */
     public static function calendarExceptions(): iterable
     {
         yield 'connection failed' => [

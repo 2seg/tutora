@@ -12,6 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /** @mixin Event */
 final class EventResource extends JsonResource
 {
+    /** @return array<int|string, mixed> */
     public function toArray(Request $request): array
     {
         return [

@@ -60,6 +60,10 @@ final class EventSeeder extends Seeder
         $this->seedWeek($nextMonday, self::NEXT_WEEK_LESSONS, self::NEXT_WEEK_TIME_OFF);
     }
 
+    /**
+     * @param list<array{int, string, string, string, LessonStatus}> $lessons
+     * @param list<array{int, string, string}> $timeOff
+     */
     private function seedWeek(CarbonImmutable $monday, array $lessons, array $timeOff): void
     {
         foreach ($timeOff as [$day, $from, $to]) {

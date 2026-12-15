@@ -14,6 +14,7 @@ use Illuminate\Validation\Validator;
 
 trait HasRequestValidator
 {
+    /** @param array<string, mixed> $data */
     protected function makeRequestValidator(FormRequest&HasValidationRules $formRequest, array $data): Validator
     {
         $factory = new Factory(new Translator(new ArrayLoader(), 'en'));
@@ -26,6 +27,7 @@ trait HasRequestValidator
         );
     }
 
+    /** @param array<string, mixed> $routeParameters */
     protected function bindRequestContext(FormRequest $formRequest, array $routeParameters = []): FormRequest
     {
         $route = new Route('GET', '/', []);

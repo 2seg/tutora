@@ -41,6 +41,7 @@ final class CreateEventRequest extends FormRequest implements HasValidationRules
         );
     }
 
+    /** @param array<string, mixed> $attributes */
     private function toLessonData(array $attributes): ?CreateLessonData
     {
         if ($attributes['type'] !== EventType::Lesson->value) {

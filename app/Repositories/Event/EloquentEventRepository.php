@@ -31,7 +31,7 @@ final class EloquentEventRepository implements EventRepository
             ->where('type', EventType::Lesson)
             ->where('starts_at', '<', $today->addDay()->utc())
             ->where('ends_at', '>', $today->utc())
-            ->orderBy('starts_at')
+            ->oldest('starts_at')
             ->get();
     }
 
