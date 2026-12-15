@@ -24,6 +24,9 @@ final class EventResourceTest extends UnitTestCase
     {
         $this->request = new Request();
         $this->event = new Event();
+        $this->event->setDateFormat('Y-m-d H:i:s');
+        $this->event->starts_at = Carbon::parse('2026-01-01T09:00:00+00:00');
+        $this->event->ends_at = Carbon::parse('2026-01-01T09:50:00+00:00');
     }
 
     public function testItSerializesEventId(): void
@@ -41,7 +44,6 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesStartsAt(): void
     {
         // Arrange
-        $this->event->setDateFormat('Y-m-d H:i:s');
         $this->event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
@@ -54,7 +56,6 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesEndsAt(): void
     {
         // Arrange
-        $this->event->setDateFormat('Y-m-d H:i:s');
         $this->event->ends_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
@@ -79,7 +80,6 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesCreatedAt(): void
     {
         // Arrange
-        $this->event->setDateFormat('Y-m-d H:i:s');
         $this->event->created_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
@@ -92,7 +92,6 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesUpdatedAt(): void
     {
         // Arrange
-        $this->event->setDateFormat('Y-m-d H:i:s');
         $this->event->updated_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
@@ -105,7 +104,6 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesDeletedAt(): void
     {
         // Arrange
-        $this->event->setDateFormat('Y-m-d H:i:s');
         $this->event->deleted_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act

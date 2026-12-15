@@ -16,8 +16,7 @@ final class AvailabilitiesDataTest extends UnitTestCase
         $actual = (new AvailabilitiesData())->toRows();
 
         // Assert
-        $this->assertEmpty($actual);
-        $this->assertIsArray($actual);
+        $this->assertSame([], $actual);
     }
 
     public function testItReturnsAnArrayWithSpecificFields(): void
@@ -33,7 +32,6 @@ final class AvailabilitiesDataTest extends UnitTestCase
 
         // Assert
         $this->assertNotEmpty($actual);
-        $this->assertIsArray($actual);
         $this->assertSame(['day_of_week', 'start_time', 'end_time'], array_keys($actual[0]));
     }
 }
