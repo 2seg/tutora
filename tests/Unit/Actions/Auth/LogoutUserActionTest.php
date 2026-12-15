@@ -8,13 +8,13 @@ use App\Actions\Auth\LogoutUserAction;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Session\Session;
 use Mockery;
-use Mockery\Mock;
+use Mockery\MockInterface;
 use Tests\Unit\UnitTestCase;
 
 final class LogoutUserActionTest extends UnitTestCase
 {
-    private readonly StatefulGuard|Mock $guard;
-    private readonly Session|Mock $session;
+    private readonly StatefulGuard|MockInterface $guard;
+    private readonly Session|MockInterface $session;
     private readonly LogoutUserAction $logoutUser;
 
     protected function setUp(): void

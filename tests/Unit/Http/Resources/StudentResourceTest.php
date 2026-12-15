@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\Lesson;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Tests\Unit\UnitTestCase;
 
 final class StudentResourceTest extends UnitTestCase
@@ -161,7 +162,7 @@ final class StudentResourceTest extends UnitTestCase
     {
         // Arrange
         $this->student->setDateFormat('Y-m-d H:i:s');
-        $this->student->created_at = '2000-01-01T00:00:00+00:00';
+        $this->student->created_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new StudentResource($this->student))->resolve($this->request);
@@ -174,7 +175,7 @@ final class StudentResourceTest extends UnitTestCase
     {
         // Arrange
         $this->student->setDateFormat('Y-m-d H:i:s');
-        $this->student->updated_at = '2000-01-01T00:00:00+00:00';
+        $this->student->updated_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new StudentResource($this->student))->resolve($this->request);
@@ -226,8 +227,8 @@ final class StudentResourceTest extends UnitTestCase
         $event = new Event();
         $event->setDateFormat('Y-m-d H:i:s');
         $event->id = 7;
-        $event->starts_at = '2000-01-01T10:00:00+00:00';
-        $event->ends_at = '2000-01-01T11:00:00+00:00';
+        $event->starts_at = Carbon::parse('2000-01-01T10:00:00+00:00');
+        $event->ends_at = Carbon::parse('2000-01-01T11:00:00+00:00');
         $event->setRelation('lesson', new Lesson(['title' => 'French', 'status' => LessonStatus::Planned]));
         $this->student->setRelation('nextLesson', $event);
         $expected = [

@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Inertia\Response as InertiaResponse;
 use Inertia\ResponseFactory;
 use Mockery;
-use Mockery\Mock;
+use Mockery\MockInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Unit\UnitTestCase;
 
@@ -18,7 +18,7 @@ final class InertiaExceptionTest extends UnitTestCase
 {
     private const int STATUS_CODE = Response::HTTP_I_AM_A_TEAPOT;
 
-    private readonly ResponseFactory|Mock $inertia;
+    private readonly ResponseFactory|MockInterface $inertia;
 
     protected function setUp(): void
     {

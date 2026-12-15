@@ -23,11 +23,14 @@ final class AppServiceProvider extends ServiceProvider
         AvailabilityRepository::class => EloquentAvailabilityRepository::class,
     ];
 
-    public function register()
+    public function register(): void
     {
         $this->app->bind(
             StatefulGuard::class,
-            fn(Application $app): StatefulGuard => $app->make(AuthManager::class)->guard('web'),
+            function (Application $app): StatefulGuard {
+                /** @var StatefulGuard */
+                return $app->make(AuthManager::class)->guard('web');
+            }
         );
     }
 }

@@ -8,14 +8,14 @@ use App\Exceptions\InertiaHttpException;
 use Exception;
 use Inertia\ResponseFactory;
 use Mockery;
-use Mockery\Mock;
+use Mockery\MockInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Unit\UnitTestCase;
 
 final class InertiaHttpExceptionTest extends UnitTestCase
 {
-    private readonly ResponseFactory|Mock $inertia;
+    private readonly ResponseFactory|MockInterface $inertia;
 
     protected function setUp(): void
     {

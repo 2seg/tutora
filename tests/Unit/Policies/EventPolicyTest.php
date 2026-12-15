@@ -14,13 +14,14 @@ use App\Models\User;
 use App\Policies\EventPolicy;
 use App\Repositories\Student\StudentRepository;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Mockery;
-use Mockery\Mock;
+use Mockery\MockInterface;
 use Tests\Unit\UnitTestCase;
 
 final class EventPolicyTest extends UnitTestCase
 {
-    private readonly StudentRepository|Mock $studentRepository;
+    private readonly StudentRepository|MockInterface $studentRepository;
     private readonly EventPolicy $eventPolicy;
 
     protected function setUp(): void
@@ -118,7 +119,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = $user->id;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '2000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act & Assert
         $this->assertFalse($this->eventPolicy->update($user, $event));
@@ -133,7 +134,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = $user->id;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '5000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('5000-01-01T00:00:00+00:00');
 
         // Act & Assert
         $this->assertTrue($this->eventPolicy->update($user, $event));
@@ -171,7 +172,7 @@ final class EventPolicyTest extends UnitTestCase
         $event = new Event();
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '2000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act & Assert
         $this->assertFalse($this->eventPolicy->cancel($user, $event));
@@ -188,7 +189,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
@@ -206,7 +207,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
@@ -224,7 +225,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
@@ -263,7 +264,7 @@ final class EventPolicyTest extends UnitTestCase
         $event = new Event();
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '2000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act & Assert
         $this->assertFalse($this->eventPolicy->plan($user, $event));
@@ -280,7 +281,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
@@ -298,7 +299,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
@@ -316,7 +317,7 @@ final class EventPolicyTest extends UnitTestCase
         $event->user_id = 1;
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
-        $event->starts_at = '3000-01-01T00:00:00+00:00';
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
         $event->setRelation('lesson', $lesson);
 
         // Act & Assert
