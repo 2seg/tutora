@@ -30,7 +30,7 @@ final readonly class CreateGoogleCalendarEventAction
         }
 
         $createdEvent = $this->calendarGateway->createEvent(
-            $googleAccount,
+            $googleAccount->refresh_token,
             $googleAccount->calendar_id,
             $this->lessonCalendarEventBuilder->build($event, $lesson, $color),
         );

@@ -25,7 +25,7 @@ final class ChooseGoogleCalendarActionTest extends UnitTestCase
     protected function setUp(): void
     {
         $this->calendarGateway = Mockery::mock(CalendarGateway::class);
-        $this->googleAccountRepository = Mockery::mock(GoogleAccountRepository::class);
+        $this->googleAccountRepository = Mockery::spy(GoogleAccountRepository::class);
         $this->chooseGoogleCalendar = new ChooseGoogleCalendarAction(
             $this->calendarGateway,
             $this->googleAccountRepository,
@@ -36,19 +36,19 @@ final class ChooseGoogleCalendarActionTest extends UnitTestCase
     {
         // Arrange
         $user = new User();
-        $googleAccount = new GoogleAccount();
+        $googleAccount = $this->makeGoogleAccount();
         $this->googleAccountRepository->shouldReceive('getFromUser')->with($user)->andReturn($googleAccount);
         $this->calendarGateway->shouldReceive('getOwnedCalendars')
-            ->with($googleAccount)
+            ->with('refresh-token')
             ->andReturn(new Collection([new CalendarData('lessons-calendar', 'Lessons')]));
-
-        // Assert
-        $this->googleAccountRepository->shouldReceive('updateCalendar')
-            ->once()
-            ->with($googleAccount, 'lessons-calendar');
 
         // Act
         $this->chooseGoogleCalendar->handle($user, 'lessons-calendar');
+
+        // Assert
+        $this->googleAccountRepository->shouldHaveReceived('updateCalendar')
+            ->once()
+            ->with($googleAccount, 'lessons-calendar');
     }
 
     public function testItRejectsACalendarTheUserDoesNotOwn(): void
@@ -58,10 +58,17 @@ final class ChooseGoogleCalendarActionTest extends UnitTestCase
         $this->googleAccountRepository->shouldNotReceive('updateCalendar');
 
         // Arrange
-        $this->googleAccountRepository->shouldReceive('getFromUser')->andReturn(new GoogleAccount());
+        $this->googleAccountRepository->shouldReceive('getFromUser')->andReturn($this->makeGoogleAccount());
         $this->calendarGateway->shouldReceive('getOwnedCalendars')->andReturn(new Collection());
 
         // Act
         $this->chooseGoogleCalendar->handle(new User(), 'someone-else-calendar');
+    }
+
+    private function makeGoogleAccount(): GoogleAccount
+    {
+        return new GoogleAccount()
+            ->mergeCasts(['refresh_token' => 'string'])
+            ->fill(['refresh_token' => 'refresh-token']);
     }
 }

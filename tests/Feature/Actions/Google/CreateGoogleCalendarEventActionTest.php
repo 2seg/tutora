@@ -36,7 +36,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         $this->calendarGateway->shouldReceive('createEvent')
             ->once()
             ->with(
-                Mockery::on(fn(GoogleAccount $actual) => $actual->is($googleAccount)),
+                $googleAccount->refresh_token,
                 'lessons-calendar',
                 Mockery::on(fn(CalendarEventData $actual) => $actual->color === CalendarEventColor::Grape),
             )

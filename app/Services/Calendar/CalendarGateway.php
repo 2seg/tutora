@@ -7,7 +7,6 @@ namespace App\Services\Calendar;
 use App\Data\Calendar\CalendarData;
 use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
-use App\Models\GoogleAccount;
 use Illuminate\Support\Collection;
 
 interface CalendarGateway
@@ -17,13 +16,13 @@ interface CalendarGateway
     public function exchangeCodeForRefreshToken(string $authorizationCode): string;
 
     /** @return Collection<int, CalendarData> */
-    public function getOwnedCalendars(GoogleAccount $googleAccount): Collection;
+    public function getOwnedCalendars(string $refreshToken): Collection;
 
     public function createEvent(
-        GoogleAccount $googleAccount,
+        string $refreshToken,
         string $calendarId,
         CalendarEventData $calendarEvent,
     ): CreatedCalendarEventData;
 
-    public function revokeAccess(GoogleAccount $googleAccount): void;
+    public function revokeAccess(string $refreshToken): void;
 }

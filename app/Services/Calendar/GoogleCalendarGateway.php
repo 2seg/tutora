@@ -8,7 +8,6 @@ use App\Data\Calendar\CalendarData;
 use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
 use App\Exceptions\CalendarConnectionFailed;
-use App\Models\GoogleAccount;
 use Google\Client as GoogleClient;
 use Google\Service\Calendar as GoogleCalendar;
 use Google\Service\Calendar\CalendarListEntry;
@@ -43,9 +42,9 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         return $token['refresh_token'];
     }
 
-    public function getOwnedCalendars(GoogleAccount $googleAccount): Collection
+    public function getOwnedCalendars(string $refreshToken): Collection
     {
-        $calendarList = $this->getCalendarServiceFor($googleAccount)
+        $calendarList = $this->getCalendarServiceFor($refreshToken)
             ->calendarList
             ->listCalendarList(['minAccessRole' => 'owner', 'maxResults' => 250]);
 
@@ -55,11 +54,11 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
     }
 
     public function createEvent(
-        GoogleAccount $googleAccount,
+        string $refreshToken,
         string $calendarId,
         CalendarEventData $calendarEvent,
     ): CreatedCalendarEventData {
-        $createdEvent = $this->getCalendarServiceFor($googleAccount)->events->insert(
+        $createdEvent = $this->getCalendarServiceFor($refreshToken)->events->insert(
             $calendarId,
             $calendarEvent->toGoogleEvent(),
             ['conferenceDataVersion' => 1, 'sendUpdates' => 'none'],
@@ -68,9 +67,9 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         return new CreatedCalendarEventData($createdEvent->getId(), $createdEvent->getHangoutLink());
     }
 
-    public function revokeAccess(GoogleAccount $googleAccount): void
+    public function revokeAccess(string $refreshToken): void
     {
-        $this->client->revokeToken($googleAccount->refresh_token);
+        $this->client->revokeToken($refreshToken);
     }
 
     /** @param array<string, mixed> $token */
@@ -79,9 +78,9 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         return array_diff(self::SCOPES, explode(' ', $token['scope'] ?? '')) === [];
     }
 
-    private function getCalendarServiceFor(GoogleAccount $googleAccount): GoogleCalendar
+    private function getCalendarServiceFor(string $refreshToken): GoogleCalendar
     {
-        $token = $this->client->fetchAccessTokenWithRefreshToken($googleAccount->refresh_token);
+        $token = $this->client->fetchAccessTokenWithRefreshToken($refreshToken);
 
         if (!isset($token['access_token'])) {
             throw new CalendarConnectionFailed();

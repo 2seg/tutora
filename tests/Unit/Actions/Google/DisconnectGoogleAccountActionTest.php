@@ -33,14 +33,19 @@ final class DisconnectGoogleAccountActionTest extends UnitTestCase
     {
         // Arrange
         $user = new User();
-        $googleAccount = new GoogleAccount();
+        $googleAccount = $this->makeGoogleAccount();
         $this->googleAccountRepository->shouldReceive('getFromUser')->with($user)->andReturn($googleAccount);
-
-        // Assert
-        $this->calendarGateway->shouldReceive('revokeAccess')->once()->with($googleAccount)->globally()->ordered();
+        $this->calendarGateway->shouldReceive('revokeAccess')->once()->with('refresh-token')->globally()->ordered();
         $this->googleAccountRepository->shouldReceive('delete')->once()->with($googleAccount)->globally()->ordered();
 
         // Act
         $this->disconnectGoogleAccount->handle($user);
+    }
+
+    private function makeGoogleAccount(): GoogleAccount
+    {
+        return new GoogleAccount()
+            ->mergeCasts(['refresh_token' => 'string'])
+            ->fill(['refresh_token' => 'refresh-token']);
     }
 }

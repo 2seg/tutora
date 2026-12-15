@@ -9,7 +9,6 @@ use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
 use App\Enums\CalendarEventColor;
 use App\Exceptions\CalendarConnectionFailed;
-use App\Models\GoogleAccount;
 use App\Services\Calendar\GoogleCalendarGateway;
 use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
@@ -18,7 +17,6 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Encryption\Encrypter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -49,13 +47,6 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $client->setHttpClient(new HttpClient(['handler' => $handlerStack, 'http_errors' => false]));
 
         $this->gateway = new GoogleCalendarGateway($client);
-    }
-
-    protected function tearDown(): void
-    {
-        GoogleAccount::encryptUsing(null);
-
-        parent::tearDown();
     }
 
     /** @return iterable<string, array{array<string, string>}> */
@@ -143,7 +134,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         ];
 
         // Act
-        $actual = $this->gateway->getOwnedCalendars($this->makeGoogleAccount());
+        $actual = $this->gateway->getOwnedCalendars('refresh-token');
 
         // Assert
         $this->assertEquals($expected, $actual->all());
@@ -159,7 +150,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->willRespond(['error' => 'invalid_grant'], 400);
 
         // Act
-        $this->gateway->getOwnedCalendars($this->makeGoogleAccount());
+        $this->gateway->getOwnedCalendars('refresh-token');
     }
 
     public function testItCreatesAnEventWithoutMeeting(): void
@@ -178,7 +169,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         ];
 
         // Act
-        $actual = $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $calendarEvent);
+        $actual = $this->gateway->createEvent('refresh-token', 'lessons-calendar', $calendarEvent);
 
         // Assert
         $this->assertEquals(new CreatedCalendarEventData('google-event-id', null), $actual);
@@ -194,7 +185,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->willRespond(['id' => 'google-event-id']);
 
         // Act
-        $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $this->makeCalendarEvent());
+        $this->gateway->createEvent('refresh-token', 'lessons-calendar', $this->makeCalendarEvent());
 
         // Assert
         parse_str($this->lastRequest()->getUri()->getQuery(), $query);
@@ -210,7 +201,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
 
         // Act
         $this->gateway->createEvent(
-            $this->makeGoogleAccount(),
+            'refresh-token',
             'lessons-calendar',
             $this->makeCalendarEvent(attendeeEmail: null),
         );
@@ -227,7 +218,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
 
         // Act
         $actual = $this->gateway->createEvent(
-            $this->makeGoogleAccount(),
+            'refresh-token',
             'lessons-calendar',
             $this->makeCalendarEvent(withMeeting: true),
         );
@@ -249,7 +240,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->willRespond(['error' => 'invalid_grant'], 400);
 
         // Act
-        $this->gateway->createEvent($this->makeGoogleAccount(), 'lessons-calendar', $this->makeCalendarEvent());
+        $this->gateway->createEvent('refresh-token', 'lessons-calendar', $this->makeCalendarEvent());
     }
 
     public function testItRevokesTheRefreshToken(): void
@@ -258,7 +249,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->willRespond([]);
 
         // Act
-        $this->gateway->revokeAccess($this->makeGoogleAccount());
+        $this->gateway->revokeAccess('refresh-token');
 
         // Assert
         $this->assertSame('https://oauth2.googleapis.com/revoke', (string) $this->lastRequest()->getUri());
@@ -271,16 +262,6 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->googleResponses->append(
             new Response($status, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR)),
         );
-    }
-
-    private function makeGoogleAccount(): GoogleAccount
-    {
-        $encrypter = new Encrypter(str_repeat('a', 16));
-        GoogleAccount::encryptUsing($encrypter);
-
-        return new GoogleAccount()->setRawAttributes([
-            'refresh_token' => $encrypter->encryptString('refresh-token'),
-        ]);
     }
 
     private function makeCalendarEvent(
