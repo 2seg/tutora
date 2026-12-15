@@ -4,6 +4,7 @@ Laravel 13 + Inertia/Vue 3 app, run locally with Laravel Sail.
 
 ## Running commands
 - All PHP and Node commands run inside the Sail containers through `./vendor/bin/sail`. Never run `npm` or `php` on the host: `node_modules` is built for Linux.
+- The `queue` service runs a worker with `queue:listen`; follow it with `./vendor/bin/sail logs -f queue`.
 
 ## Coding Guidelines
 - Follow existing project conventions.

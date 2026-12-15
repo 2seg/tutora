@@ -69,6 +69,27 @@ services:
         depends_on:
             - laravel.test
         restart: unless-stopped
+    queue:
+        build:
+            context: ./vendor/laravel/sail/runtimes/8.5
+            dockerfile: Dockerfile
+            args:
+                WWWGROUP: '${WWWGROUP}'
+        image: sail-8.5/app
+        entrypoint: [ ]
+        command: php artisan queue:listen --tries=1
+        working_dir: /var/www/html
+        user: '${WWWUSER:-1000}:${WWWGROUP:-1000}'
+        environment:
+            HOME: /tmp
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
+            - mysql
+        restart: unless-stopped
 networks:
     sail:
         driver: bridge
