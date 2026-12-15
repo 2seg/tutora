@@ -47,17 +47,23 @@ final class Student extends Model
     /** @return HasOneThrough<Event, Lesson, $this> */
     public function nextLesson(): HasOneThrough
     {
-        return $this->hasOneThrough(Event::class, Lesson::class, 'student_id', 'id', 'id', 'event_id')
-            ->where('events.starts_at', '>', now())
+        $nextLesson = $this->hasOneThrough(Event::class, Lesson::class, 'student_id', 'id', 'id', 'event_id');
+
+        $nextLesson->where('events.starts_at', '>', now())
             ->whereNot('lessons.status', LessonStatus::Cancelled)
             ->oldest('events.starts_at');
+
+        return $nextLesson;
     }
 
     /** @return HasMany<Lesson, $this> */
     public function pastLessons(): HasMany
     {
-        return $this->hasMany(Lesson::class)
-            ->where('status', LessonStatus::Planned)
+        $pastLessons = $this->hasMany(Lesson::class);
+
+        $pastLessons->where('status', LessonStatus::Planned)
             ->whereRelation('event', 'ends_at', '<', now());
+
+        return $pastLessons;
     }
 }
