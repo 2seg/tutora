@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Repositories\Event;
 
+use App\Data\Calendar\CreatedCalendarEventData;
 use App\Data\Event\CreateEventData;
 use App\Data\Event\CreateLessonData;
 use App\Data\Event\UpdateEventData;
@@ -299,11 +300,12 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
         );
 
         // Act
-        $this->eventRepository->storeForUser($user, $createEventData);
+        $actual = $this->eventRepository->storeForUser($user, $createEventData);
 
         // Assert
         $storedEvent = $user->events()->sole();
 
+        $this->assertTrue($actual->is($storedEvent));
         $this->assertSame(EventType::Lesson, $storedEvent->type);
         $this->assertTrue($storedEvent->starts_at->equalTo('2000-01-01 00:00:00'));
         $this->assertTrue($storedEvent->ends_at->equalTo('2000-01-02 00:00:00'));
@@ -387,6 +389,25 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
         $this->assertDatabaseHas('lessons', [
             'event_id' => $event->id,
             'status' => LessonStatus::Planned,
+        ]);
+    }
+
+    public function testItLinksALessonToItsCalendarEvent(): void
+    {
+        // Arrange
+        $event = Event::factory()->hasLesson(['meeting_url' => null])->create();
+
+        // Act
+        $this->eventRepository->linkToCalendarEvent(
+            $event,
+            new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij'),
+        );
+
+        // Assert
+        $this->assertDatabaseHas('lessons', [
+            'event_id' => $event->id,
+            'google_event_id' => 'google-event-id',
+            'meeting_url' => 'https://meet.google.com/abc-defg-hij',
         ]);
     }
 

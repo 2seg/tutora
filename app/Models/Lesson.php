@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property LessonStatus $status
  * @property string $title
  * @property string|null $meeting_url
+ * @property string|null $google_event_id
  * @property-read Student $student
  */
 final class Lesson extends Model
@@ -36,6 +37,8 @@ final class Lesson extends Model
         'student_id',
         'status',
         'title',
+        'meeting_url',
+        'google_event_id',
     ];
 
     /** @var array<string, string> */

@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Http\Controllers\Teacher\Calendar\Events;
 
+use App\Data\Calendar\CreatedCalendarEventData;
+use App\Models\GoogleAccount;
 use App\Models\Student;
 use App\Models\User;
+use App\Services\Calendar\CalendarGateway;
+use Mockery\MockInterface;
 use Tests\Feature\FeatureTestCase;
 
 final class CreateEventControllerTest extends FeatureTestCase
@@ -61,6 +65,35 @@ final class CreateEventControllerTest extends FeatureTestCase
         $actual->assertRedirect('/teacher/calendar');
         $this->assertCount(1, $user->events);
         $this->assertNotNull($user->events->first()->lesson);
+    }
+
+    public function testItAddsANewLessonToTheGoogleCalendar(): void
+    {
+        // Arrange
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $student = Student::factory()->create(['user_id' => $googleAccount->user_id]);
+        $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
+            ->shouldReceive('createEvent')
+            ->once()
+            ->andReturn(new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij')));
+        $data = [
+            'type' => 'lesson',
+            'starts_at' => '2000-01-01 00:00:00',
+            'ends_at' => '2000-01-01 01:00:00',
+            'status' => 'planned',
+            'student_id' => $student->id,
+            'title' => $student->full_name,
+        ];
+
+        // Act
+        $this->actingAs(User::query()->findOrFail($googleAccount->user_id))->post('/teacher/calendar/events', $data);
+
+        // Assert
+        $this->assertDatabaseHas('lessons', [
+            'student_id' => $student->id,
+            'google_event_id' => 'google-event-id',
+            'meeting_url' => 'https://meet.google.com/abc-defg-hij',
+        ]);
     }
 
     public function testItForbidsALessonForAnotherUsersStudent(): void
