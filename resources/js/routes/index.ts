@@ -87,3 +87,47 @@ privacy.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+/**
+* @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @route '/settings'
+*/
+export const settings = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: settings.url(options),
+    method: 'get',
+})
+
+settings.definition = {
+    methods: ["get","head"],
+    url: '/settings',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @route '/settings'
+*/
+settings.url = (options?: RouteQueryOptions) => {
+    return settings.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @route '/settings'
+*/
+settings.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: settings.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @route '/settings'
+*/
+settings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: settings.url(options),
+    method: 'head',
+})
+

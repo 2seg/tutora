@@ -5,7 +5,11 @@ declare(strict_types=1);
 return [
 
     'profile' => ['label' => 'Profile'],
-    'settings' => ['label' => 'Settings'],
+    'settings' => [
+        'label' => 'Settings',
+        'title' => 'Your settings',
+        'subtitle' => 'Connect the tools you use with Tutora.',
+    ],
     'logout' => ['label' => 'Logout'],
 
     'home' => [
