@@ -44,12 +44,6 @@ final class Student extends Model
         'timezone',
     ];
 
-    /** @return HasMany<Event, $this> */
-    public function events(): HasMany
-    {
-        return $this->hasMany(Event::class);
-    }
-
     /** @return HasOneThrough<Event, Lesson, $this> */
     public function nextLesson(): HasOneThrough
     {
