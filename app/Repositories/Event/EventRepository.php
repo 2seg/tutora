@@ -13,8 +13,10 @@ use Illuminate\Support\Collection;
 
 interface EventRepository
 {
+    /** @return Collection<int, Event> */
     public function getFromUserBetween(User $user, CarbonImmutable $from, CarbonImmutable $to): Collection;
 
+    /** @return Collection<int, Event> */
     public function getTodayLessonsFromUser(User $user): Collection;
 
     public function storeForUser(User $user, CreateEventData $createEventData): void;

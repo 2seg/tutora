@@ -44,6 +44,7 @@ final class EventFactory extends Factory
         ]);
     }
 
+    /** @param array<string, mixed> $attributes */
     public function hasLesson(array $attributes = []): static
     {
         return $this->has(Lesson::factory()->state($attributes), 'lesson');

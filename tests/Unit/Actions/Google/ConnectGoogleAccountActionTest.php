@@ -36,6 +36,7 @@ final class ConnectGoogleAccountActionTest extends UnitTestCase
         );
     }
 
+    /** @return iterable<string, array{string, string, string, string}> */
     public static function failingCallbacks(): iterable
     {
         $connectionFailed = 'settings.google.errors.connection_failed';

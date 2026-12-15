@@ -29,6 +29,7 @@ final class Event extends Model
     /** @use HasFactory<EventFactory> */
     use HasTimestamps, HasFactory;
 
+    /** @var list<string> */
     protected $with = ['lesson'];
 
     protected $fillable = [
@@ -37,6 +38,7 @@ final class Event extends Model
         'ends_at',
     ];
 
+    /** @var array<string, string> */
     protected $casts = [
         'type' => EventType::class,
         'starts_at' => 'datetime',

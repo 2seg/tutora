@@ -31,6 +31,7 @@ final class GoogleAccount extends Model
         'refresh_token',
     ];
 
+    /** @var array<string, string> */
     protected $casts = [
         'refresh_token' => 'encrypted',
     ];

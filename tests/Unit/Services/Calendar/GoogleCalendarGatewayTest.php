@@ -17,6 +17,7 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Encryption\Encrypter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use Tests\Unit\UnitTestCase;
 
 final class GoogleCalendarGatewayTest extends UnitTestCase
@@ -27,6 +28,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     private readonly MockHandler $googleResponses;
     private readonly GoogleCalendarGateway $gateway;
 
+    /** @var array<int, array{request: RequestInterface, response: ResponseInterface|null, error: mixed, options: array<array-key, mixed>}> */
     private array $sentRequests = [];
 
     protected function setUp(): void
@@ -52,6 +54,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         parent::tearDown();
     }
 
+    /** @return iterable<string, array{array<string, string>}> */
     public static function incompleteTokens(): iterable
     {
         yield 'error from Google' => [['error' => 'invalid_grant']];
@@ -108,6 +111,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->assertSame('refresh-token', $actual);
     }
 
+    /** @param array<string, string> $token */
     #[DataProvider('incompleteTokens')]
     public function testItFailsToExchangeTheCodeWhenTheTokenIsIncomplete(array $token): void
     {
@@ -167,6 +171,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->assertSame('token=refresh-token', (string) $this->lastRequest()->getBody());
     }
 
+    /** @param array<string, mixed> $body */
     private function willRespond(array $body, int $status = 200): void
     {
         $this->googleResponses->append(

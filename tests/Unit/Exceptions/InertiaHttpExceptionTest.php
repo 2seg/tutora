@@ -22,6 +22,7 @@ final class InertiaHttpExceptionTest extends UnitTestCase
         $this->inertia = Mockery::mock(ResponseFactory::class);
     }
 
+    /** @return iterable<string, array{int}> */
     public static function statusCodeProvider(): iterable
     {
         yield '403' => [403];

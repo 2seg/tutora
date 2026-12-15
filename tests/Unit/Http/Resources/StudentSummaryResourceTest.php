@@ -20,7 +20,7 @@ final class StudentSummaryResourceTest extends UnitTestCase
         $this->student = new Student();
     }
 
-    public function testItSerializesStudentId()
+    public function testItSerializesStudentId(): void
     {
         // Arrange
         $this->student->id = 1;

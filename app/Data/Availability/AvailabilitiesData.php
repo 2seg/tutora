@@ -6,6 +6,7 @@ namespace App\Data\Availability;
 
 final readonly class AvailabilitiesData
 {
+    /** @var array<AvailabilityData> */
     private array $availabilities;
 
     public function __construct(AvailabilityData ...$availabilities)
@@ -13,6 +14,7 @@ final readonly class AvailabilitiesData
         $this->availabilities = $availabilities;
     }
 
+    /** @return array<array{day_of_week: int, start_time: string, end_time: string}> */
     public function toRows(): array
     {
         return array_map(
