@@ -25,7 +25,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     {
         parent::setUp();
 
-        $this->calendarGateway = $this->mock(CalendarGateway::class);
+        $this->calendarGateway = $this->spy(CalendarGateway::class);
     }
 
     public function testItCreatesTheEventInTheChosenCalendar(): void
@@ -82,11 +82,11 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         // Arrange
         $event = $this->makeLessonEventFor(User::factory()->create()->id, LessonStatus::Planned);
 
-        // Assert
-        $this->calendarGateway->shouldNotReceive('createEvent');
-
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
+
+        // Assert
+        $this->calendarGateway->shouldNotHaveReceived('createEvent');
     }
 
     public function testItDoesNothingWhenNoCalendarIsChosen(): void
@@ -95,11 +95,11 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         $googleAccount = GoogleAccount::factory()->create(['calendar_id' => null]);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Planned);
 
-        // Assert
-        $this->calendarGateway->shouldNotReceive('createEvent');
-
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
+
+        // Assert
+        $this->calendarGateway->shouldNotHaveReceived('createEvent');
     }
 
     public function testItDoesNothingForACancelledLesson(): void
@@ -108,11 +108,11 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Cancelled);
 
-        // Assert
-        $this->calendarGateway->shouldNotReceive('createEvent');
-
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
+
+        // Assert
+        $this->calendarGateway->shouldNotHaveReceived('createEvent');
     }
 
     public function testItDoesNothingForATimeOff(): void
@@ -121,11 +121,11 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
         $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
         $event = Event::factory()->timeOff()->create(['user_id' => $googleAccount->user_id]);
 
-        // Assert
-        $this->calendarGateway->shouldNotReceive('createEvent');
-
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
+
+        // Assert
+        $this->calendarGateway->shouldNotHaveReceived('createEvent');
     }
 
     private function makeLessonEventFor(int $userId, LessonStatus $status): Event

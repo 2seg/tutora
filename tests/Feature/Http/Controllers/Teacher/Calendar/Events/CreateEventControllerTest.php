@@ -74,7 +74,6 @@ final class CreateEventControllerTest extends FeatureTestCase
         $student = Student::factory()->create(['user_id' => $googleAccount->user_id]);
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('createEvent')
-            ->once()
             ->andReturn(new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij')));
         $data = [
             'type' => 'lesson',

@@ -25,8 +25,8 @@ final class CreateEventActionTest extends UnitTestCase
 
     protected function setUp(): void
     {
-        $this->eventRepository = Mockery::mock(EventRepository::class);
-        $this->dispatcher = Mockery::mock(Dispatcher::class);
+        $this->eventRepository = Mockery::spy(EventRepository::class);
+        $this->dispatcher = Mockery::spy(Dispatcher::class);
         $this->createEvent = new CreateEventAction($this->eventRepository, $this->dispatcher);
     }
 
@@ -35,8 +35,6 @@ final class CreateEventActionTest extends UnitTestCase
         // Arrange
         $user = new User();
         $createEventData = $this->makeCreateEventData(EventType::TimeOff);
-
-        // Assert
         $this->eventRepository->shouldReceive('storeForUser')
             ->once()
             ->with($user, $createEventData)
@@ -52,15 +50,15 @@ final class CreateEventActionTest extends UnitTestCase
         $event = $this->makeEvent(EventType::Lesson);
         $this->eventRepository->shouldReceive('storeForUser')->andReturn($event);
 
+        // Act
+        $this->createEvent->handle(new User(), $this->makeCreateEventData(EventType::Lesson));
+
         // Assert
-        $this->dispatcher->shouldReceive('dispatch')
+        $this->dispatcher->shouldHaveReceived('dispatch')
             ->once()
             ->with(Mockery::on(
                 fn(mixed $job) => $job instanceof CreateGoogleCalendarEventJob && $job->event === $event,
             ));
-
-        // Act
-        $this->createEvent->handle(new User(), $this->makeCreateEventData(EventType::Lesson));
     }
 
     public function testItDoesNotSyncATimeOffToTheGoogleCalendar(): void
@@ -68,11 +66,11 @@ final class CreateEventActionTest extends UnitTestCase
         // Arrange
         $this->eventRepository->shouldReceive('storeForUser')->andReturn($this->makeEvent(EventType::TimeOff));
 
-        // Assert
-        $this->dispatcher->shouldNotReceive('dispatch');
-
         // Act
         $this->createEvent->handle(new User(), $this->makeCreateEventData(EventType::TimeOff));
+
+        // Assert
+        $this->dispatcher->shouldNotHaveReceived('dispatch');
     }
 
     private function makeEvent(EventType $type): Event
