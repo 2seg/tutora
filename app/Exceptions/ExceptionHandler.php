@@ -33,6 +33,10 @@ final readonly class ExceptionHandler
             $exception instanceof InvalidCredentials => ValidationException::withMessages([
                 'failed' => $this->translator->get($exception->translationKey),
             ]),
+            $exception instanceof CalendarConnectionFailed,
+            $exception instanceof UnknownCalendar => ValidationException::withMessages([
+                'google' => $this->translator->get($exception->translationKey),
+            ]),
             $this->config->get('app.debug') => $exception,
             $this->isNotFound($exception) => new InertiaNotFoundException($this->inertia, $exception),
             $this->isHandledByLaravel($exception) => $exception,

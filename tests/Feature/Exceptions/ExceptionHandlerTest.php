@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Exceptions;
 
+use App\Exceptions\CalendarConnectionFailed;
 use App\Exceptions\ExceptionHandler;
 use App\Exceptions\InertiaHttpException;
 use App\Exceptions\InertiaNotFoundException;
 use App\Exceptions\InvalidCredentials;
+use App\Exceptions\UnknownCalendar;
 use Closure;
 use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -57,6 +59,29 @@ final class ExceptionHandlerTest extends FeatureTestCase
         yield 'too many requests' => [Response::HTTP_TOO_MANY_REQUESTS];
         yield 'internal server error' => [Response::HTTP_INTERNAL_SERVER_ERROR];
         yield 'service unavailable' => [Response::HTTP_SERVICE_UNAVAILABLE];
+    }
+
+    public static function calendarExceptions(): iterable
+    {
+        yield 'connection failed' => [
+            fn(): Throwable => new CalendarConnectionFailed(),
+            'The connection to Google Calendar failed. Please try again and accept all the permissions.',
+        ];
+        yield 'unknown calendar' => [
+            fn(): Throwable => new UnknownCalendar(),
+            'This calendar isn\'t available in your Google account.',
+        ];
+    }
+
+    #[DataProvider('calendarExceptions')]
+    public function testItConvertsCalendarExceptionsIntoValidationExceptions(Closure $exception, string $expected): void
+    {
+        // Act
+        $actual = ($this->handler)($exception());
+
+        // Assert
+        $this->assertInstanceOf(ValidationException::class, $actual);
+        $this->assertSame(['google' => [$expected]], $actual->errors());
     }
 
     public function testItConvertsInvalidCredentialsExceptionIntoValidationException(): void

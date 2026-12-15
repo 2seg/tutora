@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -33,6 +34,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Student> $students
  * @property-read Collection<int, Event> $events
  * @property-read Collection<int, Availability> $availabilities
+ * @property-read GoogleAccount|null $googleAccount
  */
 final class User extends Authenticatable
 {
@@ -66,6 +68,12 @@ final class User extends Authenticatable
     public function availabilities(): HasMany
     {
         return $this->hasMany(Availability::class);
+    }
+
+    /** @return HasOne<GoogleAccount, $this> */
+    public function googleAccount(): HasOne
+    {
+        return $this->hasOne(GoogleAccount::class);
     }
 
     protected function casts(): array
