@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../wayfinder'
+import calendar from './calendar'
 /**
 * @see \App\Http\Controllers\Google\ConnectGoogleController::__invoke
 * @see app/Http/Controllers/Google/ConnectGoogleController.php:21
@@ -90,6 +91,7 @@ callback.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 const google = {
     connect: Object.assign(connect, connect),
     callback: Object.assign(callback, callback),
+    calendar: Object.assign(calendar, calendar),
 }
 
 export default google

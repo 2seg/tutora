@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ShowLoginController;
+use App\Http\Controllers\Google\ChooseGoogleCalendarController;
 use App\Http\Controllers\Google\ConnectGoogleController;
 use App\Http\Controllers\Google\GoogleCallbackController;
 use App\Http\Controllers\ShowHomeController;
@@ -41,6 +42,7 @@ $router->middleware('auth')->group(function (Router $router) {
     $router->prefix('auth/google')->name('google.')->group(function (Router $router) {
         $router->get('/', ConnectGoogleController::class)->name('connect');
         $router->get('/callback', GoogleCallbackController::class)->name('callback');
+        $router->patch('/calendar', ChooseGoogleCalendarController::class)->name('calendar.update');
     });
 
     $router->prefix('teacher')->name('teacher.')->group(function (Router $router) {

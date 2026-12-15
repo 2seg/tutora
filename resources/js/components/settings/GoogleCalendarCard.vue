@@ -1,14 +1,34 @@
 <script lang="ts" setup>
-import { usePage } from '@inertiajs/vue3';
+import { Deferred, router, usePage } from '@inertiajs/vue3';
+import { trans } from 'laravel-vue-i18n';
+import { ref } from 'vue';
+import { toast } from 'vue-sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { connect } from '@/routes/google';
+import { update as updateCalendar } from '@/routes/google/calendar';
+import type { GoogleCalendar } from '@/types/google';
 
 defineProps<{
     isConnected: boolean;
+    selectedCalendarId?: string | null;
+    calendars?: GoogleCalendar[];
 }>();
 
 const page = usePage();
+const isSavingCalendar = ref(false);
+
+function chooseCalendar(calendarId: string) {
+    router.visit(updateCalendar(), {
+        data: { calendar_id: calendarId },
+        preserveScroll: true,
+        onStart: () => (isSavingCalendar.value = true),
+        onSuccess: () => toast.success(trans('settings.google.toast.calendar_updated')),
+        onFinish: () => (isSavingCalendar.value = false),
+    });
+}
 </script>
 
 <template>
@@ -27,9 +47,38 @@ const page = usePage();
                 <a :href="connect.url()">{{ $t('settings.google.connect') }}</a>
             </Button>
 
-            <Button v-else as-child>
-                <a :href="connect.url()">{{ $t('settings.google.reconnect') }}</a>
-            </Button>
+            <Deferred v-else data="calendars">
+                <template #fallback>
+                    <p class="text-sm text-muted-foreground">{{ $t('settings.google.calendar.loading') }}</p>
+                </template>
+
+                <template #rescue>
+                    <p class="text-sm text-destructive" role="alert">{{ $t('settings.google.connection_lost') }}</p>
+                    <Button as-child>
+                        <a :href="connect.url()">{{ $t('settings.google.reconnect') }}</a>
+                    </Button>
+                </template>
+
+                <div class="flex w-full max-w-sm flex-col gap-2">
+                    <Label for="google-calendar">{{ $t('settings.google.calendar.label') }}</Label>
+                    <Select
+                        :disabled="isSavingCalendar"
+                        :model-value="selectedCalendarId"
+                        @update:model-value="chooseCalendar(String($event))"
+                    >
+                        <SelectTrigger id="google-calendar" class="w-full">
+                            <SelectValue :placeholder="$t('settings.google.calendar.placeholder')" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectGroup>
+                                <SelectItem v-for="calendar in calendars" :key="calendar.id" :value="calendar.id">
+                                    {{ calendar.name }}
+                                </SelectItem>
+                            </SelectGroup>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </Deferred>
         </CardContent>
     </Card>
 </template>

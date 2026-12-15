@@ -89,7 +89,7 @@ privacy.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
-* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:21
 * @route '/settings'
 */
 export const settings = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -104,7 +104,7 @@ settings.definition = {
 
 /**
 * @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
-* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:21
 * @route '/settings'
 */
 settings.url = (options?: RouteQueryOptions) => {
@@ -113,7 +113,7 @@ settings.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
-* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:21
 * @route '/settings'
 */
 settings.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -123,7 +123,7 @@ settings.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Teacher\ShowSettingsController::__invoke
-* @see app/Http/Controllers/Teacher/ShowSettingsController.php:19
+* @see app/Http/Controllers/Teacher/ShowSettingsController.php:21
 * @route '/settings'
 */
 settings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
