@@ -6,9 +6,9 @@ namespace App\Http\Controllers\Google;
 
 use App\Actions\Google\ConnectGoogleAccountAction;
 use App\Exceptions\CalendarConnectionFailed;
-use App\Http\Requests\GoogleCallbackRequest;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 
 final readonly class GoogleCallbackController
@@ -19,12 +19,14 @@ final readonly class GoogleCallbackController
         private Translator $translator,
     ) {}
 
-    public function __invoke(GoogleCallbackRequest $googleCallbackRequest): RedirectResponse
+    public function __invoke(Request $request): RedirectResponse
     {
         try {
             $this->connectGoogleAccount->handle(
-                $googleCallbackRequest->user(),
-                $googleCallbackRequest->getAuthorizationCode(),
+                $request->user(),
+                $request->string('state')->toString(),
+                $request->string('code')->toString(),
+                $request->string('error')->toString(),
             );
         } catch (CalendarConnectionFailed $exception) {
             return $this->redirector->route('settings')->withErrors([
