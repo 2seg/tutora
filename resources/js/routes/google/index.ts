@@ -88,10 +88,45 @@ callback.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+/**
+* @see \App\Http\Controllers\Google\DisconnectGoogleController::__invoke
+* @see app/Http/Controllers/Google/DisconnectGoogleController.php:19
+* @route '/auth/google'
+*/
+export const disconnect = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: disconnect.url(options),
+    method: 'delete',
+})
+
+disconnect.definition = {
+    methods: ["delete"],
+    url: '/auth/google',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\Google\DisconnectGoogleController::__invoke
+* @see app/Http/Controllers/Google/DisconnectGoogleController.php:19
+* @route '/auth/google'
+*/
+disconnect.url = (options?: RouteQueryOptions) => {
+    return disconnect.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Google\DisconnectGoogleController::__invoke
+* @see app/Http/Controllers/Google/DisconnectGoogleController.php:19
+* @route '/auth/google'
+*/
+disconnect.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: disconnect.url(options),
+    method: 'delete',
+})
+
 const google = {
     connect: Object.assign(connect, connect),
     callback: Object.assign(callback, callback),
     calendar: Object.assign(calendar, calendar),
+    disconnect: Object.assign(disconnect, disconnect),
 }
 
 export default google
