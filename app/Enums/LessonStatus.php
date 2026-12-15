@@ -26,7 +26,7 @@ enum LessonStatus: string
         };
     }
 
-    public function calendarEventColor(): ?GoogleCalendarEventColor
+    public function googleCalendarEventColor(): ?GoogleCalendarEventColor
     {
         return match ($this) {
             self::Requested => GoogleCalendarEventColor::Grape,

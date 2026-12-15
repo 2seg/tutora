@@ -22,7 +22,7 @@ final readonly class CreateGoogleCalendarEventAction
     public function handle(Event $event): void
     {
         $lesson = $event->lesson;
-        $color = $lesson?->status->calendarEventColor();
+        $color = $lesson?->status->googleCalendarEventColor();
         $googleAccount = $this->googleAccountRepository->findFromUser($event->user);
 
         if ($lesson === null || $color === null || $googleAccount?->calendar_id === null) {

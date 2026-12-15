@@ -49,18 +49,18 @@ final class LessonStatusTest extends UnitTestCase
     public function testRequestedIsShownInGrapeInTheCalendar(): void
     {
         // Act & Assert
-        $this->assertSame(GoogleCalendarEventColor::Grape, LessonStatus::Requested->calendarEventColor());
+        $this->assertSame(GoogleCalendarEventColor::Grape, LessonStatus::Requested->googleCalendarEventColor());
     }
 
     public function testPlannedIsShownInFlamingoInTheCalendar(): void
     {
         // Act & Assert
-        $this->assertSame(GoogleCalendarEventColor::Flamingo, LessonStatus::Planned->calendarEventColor());
+        $this->assertSame(GoogleCalendarEventColor::Flamingo, LessonStatus::Planned->googleCalendarEventColor());
     }
 
     public function testCancelledHasNoCalendarColor(): void
     {
         // Act & Assert
-        $this->assertNull(LessonStatus::Cancelled->calendarEventColor());
+        $this->assertNull(LessonStatus::Cancelled->googleCalendarEventColor());
     }
 }
