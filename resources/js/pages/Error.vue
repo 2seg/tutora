@@ -33,11 +33,11 @@ function goBack(): void {
             <CardHeader class="flex items-center justify-center">
                 <AppLogo />
             </CardHeader>
-            <CardHeader>
+            <CardHeader class="flex flex-col items-center justify-center">
                 <CardTitle>
                     <h1>{{ $t('error.default.title') }}</h1>
                 </CardTitle>
-                <CardDescription class="text-primary">
+                <CardDescription class="text-muted-foreground">
                     {{ translatedErrorDescription }}
                 </CardDescription>
             </CardHeader>
