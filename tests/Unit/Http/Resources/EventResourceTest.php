@@ -12,6 +12,7 @@ use App\Models\Event;
 use App\Models\Lesson;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Tests\Unit\UnitTestCase;
 
 final class EventResourceTest extends UnitTestCase
@@ -41,7 +42,7 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $this->event->setDateFormat('Y-m-d H:i:s');
-        $this->event->starts_at = '2000-01-01T00:00:00+00:00';
+        $this->event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -54,7 +55,7 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $this->event->setDateFormat('Y-m-d H:i:s');
-        $this->event->ends_at = '2000-01-01T00:00:00+00:00';
+        $this->event->ends_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -66,7 +67,7 @@ final class EventResourceTest extends UnitTestCase
     public function testItSerializesType(): void
     {
         // Arrange
-        $this->event->type = 'time_off';
+        $this->event->type = EventType::TimeOff;
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -79,7 +80,7 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $this->event->setDateFormat('Y-m-d H:i:s');
-        $this->event->created_at = '2000-01-01T00:00:00+00:00';
+        $this->event->created_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -92,7 +93,7 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $this->event->setDateFormat('Y-m-d H:i:s');
-        $this->event->updated_at = '2000-01-01T00:00:00+00:00';
+        $this->event->updated_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -105,7 +106,7 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $this->event->setDateFormat('Y-m-d H:i:s');
-        $this->event->deleted_at = '2000-01-01T00:00:00+00:00';
+        $this->event->deleted_at = Carbon::parse('2000-01-01T00:00:00+00:00');
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -120,7 +121,7 @@ final class EventResourceTest extends UnitTestCase
         $lesson = new Lesson();
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
         $this->event->lesson->status = 'planned';
 
         // Act
@@ -136,7 +137,7 @@ final class EventResourceTest extends UnitTestCase
         $lesson = new Lesson();
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
         $this->event->lesson->title = 'Title';
 
         // Act
@@ -152,7 +153,7 @@ final class EventResourceTest extends UnitTestCase
         $lesson = new Lesson();
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
         $this->event->lesson->meeting_url = 'https://test.test';
 
         // Act
@@ -169,7 +170,7 @@ final class EventResourceTest extends UnitTestCase
         $lesson = new Lesson();
         $lesson->setRelation('student', $student);
         $this->event->setRelation('lesson', $lesson);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -197,7 +198,7 @@ final class EventResourceTest extends UnitTestCase
         $lesson = new Lesson();
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -219,7 +220,7 @@ final class EventResourceTest extends UnitTestCase
             'deletedAt',
         ];
         $this->event->setRelation('lesson', null);
-        $this->event->type = 'lesson';
+        $this->event->type = EventType::Lesson;
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -240,7 +241,7 @@ final class EventResourceTest extends UnitTestCase
             'updatedAt',
             'deletedAt',
         ];
-        $this->event->type = 'time_off';
+        $this->event->type = EventType::TimeOff;
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
