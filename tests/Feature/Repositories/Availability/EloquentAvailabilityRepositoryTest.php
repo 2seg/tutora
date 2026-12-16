@@ -26,9 +26,9 @@ final class EloquentAvailabilityRepositoryTest extends FeatureTestCase
     public function testItDoesNotRetrieveAvailabilitiesFromAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $user2 = User::factory()->create();
-        $availability = Availability::factory()->create(['user_id' => $user2->id]);
+        $user = User::factory()->createOne();
+        $user2 = User::factory()->createOne();
+        $availability = Availability::factory()->createOne(['user_id' => $user2->id]);
 
         // Act
         $actual = $this->availabilityRepository->getAllFromUser($user);
@@ -41,8 +41,8 @@ final class EloquentAvailabilityRepositoryTest extends FeatureTestCase
     public function testItRetrievesEventsFromUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $availability = Availability::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $availability = Availability::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->availabilityRepository->getAllFromUser($user);
@@ -55,8 +55,8 @@ final class EloquentAvailabilityRepositoryTest extends FeatureTestCase
     public function testItDeletesAllAvailabilitiesWhenAvailabilitiesDataIsEmpty(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $user->availabilities()->saveMany(Availability::factory()->count(2)->make());
+        $user = User::factory()->createOne();
+        $user->availabilities()->saveMany(Availability::factory()->makeMany(2));
 
         // Act
         $this->availabilityRepository->updateForUser($user, new AvailabilitiesData());
@@ -68,9 +68,9 @@ final class EloquentAvailabilityRepositoryTest extends FeatureTestCase
     public function testItReplacesOnlyUserAvailabilities(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $oldAvailability = Availability::factory()->create(['user_id' => $user->id]);
-        $otherUserAvailability = Availability::factory()->create();
+        $user = User::factory()->createOne();
+        $oldAvailability = Availability::factory()->createOne(['user_id' => $user->id]);
+        $otherUserAvailability = Availability::factory()->createOne();
         $availabilitiesData = new AvailabilitiesData(
             new AvailabilityData(1, '09:00', '09:50'),
             new AvailabilityData(2, '09:00', '09:50'),
@@ -97,8 +97,8 @@ final class EloquentAvailabilityRepositoryTest extends FeatureTestCase
     public function testItKeepsTheOldAvailabilitiesWhenCreatingOneFails(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $oldAvailability = Availability::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $oldAvailability = Availability::factory()->createOne(['user_id' => $user->id]);
         $availabilitiesData = new AvailabilitiesData(
             new AvailabilityData(1, '09:00', '09:50'),
             new AvailabilityData(2, '09:00', '09:50'),

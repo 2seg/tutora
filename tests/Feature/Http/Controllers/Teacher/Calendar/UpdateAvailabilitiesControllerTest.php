@@ -22,8 +22,8 @@ final class UpdateAvailabilitiesControllerTest extends FeatureTestCase
     public function testItDeletesUserAvailabilities(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $availability = Availability::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $availability = Availability::factory()->createOne(['user_id' => $user->id]);
         $data = ['availabilities' => []];
 
         // Act
@@ -37,8 +37,8 @@ final class UpdateAvailabilitiesControllerTest extends FeatureTestCase
     public function testItUpdatesUserAvailabilities(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $availability = Availability::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $availability = Availability::factory()->createOne(['user_id' => $user->id]);
         $data = ['availabilities' => [
             [
                 'day_of_week' => 1,
@@ -64,7 +64,7 @@ final class UpdateAvailabilitiesControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)

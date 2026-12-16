@@ -24,8 +24,8 @@ final class DisconnectGoogleControllerTest extends FeatureTestCase
     public function testItRevokesTheAccessAndDeletesOnlyTheAccountOfTheUser(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
-        $otherGoogleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
+        $otherGoogleAccount = GoogleAccount::factory()->createOne();
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('revokeAccess')
             ->once());
@@ -42,7 +42,7 @@ final class DisconnectGoogleControllerTest extends FeatureTestCase
     public function testItReturnsNotFoundWhenGoogleIsNotConnected(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->delete('/auth/google');

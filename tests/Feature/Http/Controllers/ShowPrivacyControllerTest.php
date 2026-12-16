@@ -25,7 +25,7 @@ final class ShowPrivacyControllerTest extends FeatureTestCase
     public function testItCallsTheExpectedComponentForASignedInUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $expected = 'public/Privacy';
 
         // Act

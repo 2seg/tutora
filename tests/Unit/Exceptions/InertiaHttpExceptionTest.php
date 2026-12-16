@@ -15,7 +15,7 @@ use Tests\Unit\UnitTestCase;
 
 final class InertiaHttpExceptionTest extends UnitTestCase
 {
-    private readonly ResponseFactory|MockInterface $inertia;
+    private readonly ResponseFactory&MockInterface $inertia;
 
     protected function setUp(): void
     {

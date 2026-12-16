@@ -76,7 +76,7 @@ final class EventSeeder extends Seeder
             Lesson::factory()
                 ->for($event)
                 ->for($this->student($name))
-                ->create(['status' => $status]);
+                ->createOne(['status' => $status]);
         }
     }
 
@@ -84,7 +84,7 @@ final class EventSeeder extends Seeder
     {
         return Event::factory()
             ->withoutAfterCreating()
-            ->create([
+            ->createOne([
                 'user_id' => $this->user->id,
                 'type' => $type,
                 'starts_at' => $startsAt,

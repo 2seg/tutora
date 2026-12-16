@@ -30,7 +30,7 @@ final class EventFactory extends Factory
     {
         return $this->afterCreating(function (Event $event) {
             if ($event->type !== EventType::TimeOff && $event->lesson()->doesntExist()) {
-                Lesson::factory()->create(['event_id' => $event->id]);
+                Lesson::factory()->createOne(['event_id' => $event->id]);
             }
         });
     }

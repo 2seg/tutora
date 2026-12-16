@@ -22,9 +22,9 @@ final class DeleteEventControllerTest extends FeatureTestCase
     public function testItForbidsDeletingTimeOffOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $otherUser->id]);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $otherUser->id]);
 
         // Act
         $actual = $this->actingAs($user)->delete('/teacher/calendar/events/' . $event->id);
@@ -37,8 +37,8 @@ final class DeleteEventControllerTest extends FeatureTestCase
     public function testItForbidsDeletingLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->delete('/teacher/calendar/events/' . $event->id);
@@ -51,8 +51,8 @@ final class DeleteEventControllerTest extends FeatureTestCase
     public function testItAllowsDeletingLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->delete('/teacher/calendar/events/' . $event->id);
@@ -65,8 +65,8 @@ final class DeleteEventControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)

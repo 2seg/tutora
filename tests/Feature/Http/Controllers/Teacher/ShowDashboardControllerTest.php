@@ -23,7 +23,7 @@ final class ShowDashboardControllerTest extends FeatureTestCase
     public function testItCallsTheExpectedComponent(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $expected = 'teacher/Dashboard';
 
         // Act
@@ -38,13 +38,13 @@ final class ShowDashboardControllerTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $today = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $today = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 10:00:00',
             'ends_at' => '2026-11-25 11:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-26 10:00:00',
             'ends_at' => '2026-11-26 11:00:00',

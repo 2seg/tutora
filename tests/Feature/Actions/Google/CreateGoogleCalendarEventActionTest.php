@@ -18,7 +18,7 @@ use Tests\Feature\FeatureTestCase;
 
 final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
 
     protected function setUp(): void
     {
@@ -30,7 +30,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItCreatesTheEventInTheChosenCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Requested);
         $this->calendarGateway->shouldReceive('createEvent')
             ->once()
@@ -55,7 +55,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItSavesTheMeetingUrlOfAPlannedLesson(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Planned);
         $this->calendarGateway->shouldReceive('createEvent')
             ->with(
@@ -79,7 +79,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingWhenGoogleIsNotConnected(): void
     {
         // Arrange
-        $event = $this->makeLessonEventFor(User::factory()->create()->id, LessonStatus::Planned);
+        $event = $this->makeLessonEventFor(User::factory()->createOne()->id, LessonStatus::Planned);
 
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
@@ -91,7 +91,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingWhenNoCalendarIsChosen(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => null]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => null]);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Planned);
 
         // Act
@@ -104,7 +104,7 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingForACancelledLesson(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, LessonStatus::Cancelled);
 
         // Act
@@ -117,8 +117,8 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingForATimeOff(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
-        $event = Event::factory()->timeOff()->create(['user_id' => $googleAccount->user_id]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $googleAccount->user_id]);
 
         // Act
         $this->app->make(CreateGoogleCalendarEventAction::class)->handle($event);
@@ -131,6 +131,6 @@ final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
     {
         return Event::factory()
             ->hasLesson(['status' => $status, 'meeting_url' => null])
-            ->create(['user_id' => $userId]);
+            ->createOne(['user_id' => $userId]);
     }
 }

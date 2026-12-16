@@ -32,9 +32,9 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItDoesNotRetrieveEventsFromAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $user2 = User::factory()->create();
-        $event = Event::factory()->create([
+        $user = User::factory()->createOne();
+        $user2 = User::factory()->createOne();
+        $event = Event::factory()->createOne([
             'user_id' => $user2->id,
             'starts_at' => '2026-11-24 10:00:00',
             'ends_at' => '2026-11-24 11:00:00',
@@ -55,18 +55,18 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItRetrievesEventsFromUserOverlappingTheRange(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $inside = Event::factory()->create([
+        $user = User::factory()->createOne();
+        $inside = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-24 10:00:00',
             'ends_at' => '2026-11-24 11:00:00',
         ]);
-        $startingBefore = Event::factory()->timeOff()->create([
+        $startingBefore = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-22 22:00:00',
             'ends_at' => '2026-11-23 02:00:00',
         ]);
-        $endingAfter = Event::factory()->timeOff()->create([
+        $endingAfter = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-29 22:00:00',
             'ends_at' => '2026-11-30 02:00:00',
@@ -89,13 +89,13 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItDoesNotRetrieveEventsTouchingTheRangeBounds(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        Event::factory()->timeOff()->create([
+        $user = User::factory()->createOne();
+        Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-22 22:00:00',
             'ends_at' => '2026-11-23 00:00:00',
         ]);
-        Event::factory()->timeOff()->create([
+        Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-30 00:00:00',
             'ends_at' => '2026-11-30 02:00:00',
@@ -115,8 +115,8 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItComparesRangeInUtc(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-22 12:00:00',
             'ends_at' => '2026-11-22 13:00:00',
@@ -137,18 +137,18 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $today = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $today = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 10:00:00',
             'ends_at' => '2026-11-25 11:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-24 10:00:00',
             'ends_at' => '2026-11-24 11:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-26 10:00:00',
             'ends_at' => '2026-11-26 11:00:00',
@@ -165,13 +165,13 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'Europe/Paris']);
-        $earlyParisMorning = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'Europe/Paris']);
+        $earlyParisMorning = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-24 23:30:00',
             'ends_at' => '2026-11-25 00:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 23:30:00',
             'ends_at' => '2026-11-26 00:00:00',
@@ -188,8 +188,8 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        Event::factory()->timeOff()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 10:00:00',
             'ends_at' => '2026-11-25 11:00:00',
@@ -206,8 +206,8 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        Event::factory()->createOne([
             'starts_at' => '2026-11-25 10:00:00',
             'ends_at' => '2026-11-25 11:00:00',
         ]);
@@ -223,13 +223,13 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $afternoon = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $afternoon = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 15:00:00',
             'ends_at' => '2026-11-25 16:00:00',
         ]);
-        $morning = Event::factory()->create([
+        $morning = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-25 08:00:00',
             'ends_at' => '2026-11-25 09:00:00',
@@ -245,7 +245,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItStoresTimeOffEventWithoutALesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $createEventData = new CreateEventData(
             EventType::TimeOff,
             CarbonImmutable::parse('2000-01-01 00:00:00'),
@@ -267,7 +267,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItDoesNotStoreALessonEventIfStoringItsLessonFails(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $nonExistingStudentId = 999999999;
         $createEventData = new CreateEventData(
             EventType::Lesson,
@@ -290,8 +290,8 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItStoresALessonEventWithItsLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create();
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne();
         $createEventData = new CreateEventData(
             EventType::Lesson,
             CarbonImmutable::parse('2000-01-01 00:00:00'),
@@ -320,8 +320,8 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItUpdatesTimeOffEventWithoutTouchingLessons(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $user->id]);
         $updateEventData = UpdateEventData::forTimeOff(
             CarbonImmutable::parse('2000-01-01 00:00:00'),
             CarbonImmutable::parse('2000-01-02 00:00:00')
@@ -343,9 +343,9 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItUpdatesALessonEventWithItsLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $event = Event::factory()->hasLesson(['title' => 'Event Title'])
-            ->create([
+            ->createOne([
                 'user_id' => $user->id,
                 'type' => EventType::Lesson,
                 'starts_at' => '2000-01-01 00:00:00',
@@ -376,7 +376,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItPlansAnEvent(): void
     {
         // Arrange
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->create();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->createOne();
 
         // Act
         $this->eventRepository->plan($event);
@@ -395,7 +395,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItLinksALessonToItsCalendarEvent(): void
     {
         // Arrange
-        $event = Event::factory()->hasLesson(['meeting_url' => null])->create();
+        $event = Event::factory()->hasLesson(['meeting_url' => null])->createOne();
 
         // Act
         $this->eventRepository->linkToCalendarEvent(
@@ -414,7 +414,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItUnlinksALessonFromItsCalendarEvent(): void
     {
         // Arrange
-        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->create();
+        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->createOne();
 
         // Act
         $this->eventRepository->unlinkFromCalendarEvent($event);
@@ -426,7 +426,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItUpdatesTheMeetingUrlOfALesson(): void
     {
         // Arrange
-        $event = Event::factory()->hasLesson(['meeting_url' => null])->create();
+        $event = Event::factory()->hasLesson(['meeting_url' => null])->createOne();
 
         // Act
         $this->eventRepository->updateMeetingUrl($event, 'https://meet.google.com/abc-defg-hij');
@@ -441,7 +441,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItCancelsAnEvent(): void
     {
         // Arrange
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne();
 
         // Act
         $this->eventRepository->cancel($event);
@@ -460,7 +460,7 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
     public function testItDeletesAnEvent(): void
     {
         // Arrange
-        $event = Event::factory()->create();
+        $event = Event::factory()->createOne();
 
         // Act
         $this->eventRepository->delete($event);

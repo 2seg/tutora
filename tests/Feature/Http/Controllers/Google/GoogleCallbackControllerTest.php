@@ -24,7 +24,7 @@ final class GoogleCallbackControllerTest extends FeatureTestCase
     public function testItConnectsTheGoogleAccount(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('exchangeCodeForRefreshToken')
             ->once()
@@ -45,7 +45,7 @@ final class GoogleCallbackControllerTest extends FeatureTestCase
     public function testItRejectsAStateThatDoesNotMatchTheSession(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $this->mock(CalendarGateway::class)->shouldNotReceive('exchangeCodeForRefreshToken');
 
         // Act
@@ -62,7 +62,7 @@ final class GoogleCallbackControllerTest extends FeatureTestCase
     public function testItExplainsThatTheAccessWasDenied(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)
@@ -79,7 +79,7 @@ final class GoogleCallbackControllerTest extends FeatureTestCase
     public function testItReturnsToTheSettingsWhenGoogleRefusesTheCode(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('exchangeCodeForRefreshToken')
             ->andThrow(new CalendarConnectionFailed()));

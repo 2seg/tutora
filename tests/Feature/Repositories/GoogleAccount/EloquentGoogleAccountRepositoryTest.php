@@ -24,7 +24,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItFindsTheGoogleAccountOfTheUser(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $user = User::query()->findOrFail($googleAccount->user_id);
 
         // Act
@@ -37,8 +37,8 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItDoesNotFindTheGoogleAccountOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        GoogleAccount::factory()->create();
+        $user = User::factory()->createOne();
+        GoogleAccount::factory()->createOne();
 
         // Act
         $actual = $this->googleAccountRepository->findFromUser($user);
@@ -50,7 +50,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItFindsTheGoogleAccountWithAChosenCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $user = User::query()->findOrFail($googleAccount->user_id);
 
         // Act
@@ -63,7 +63,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItDoesNotFindAGoogleAccountWithoutAChosenCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => null]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => null]);
         $user = User::query()->findOrFail($googleAccount->user_id);
 
         // Act
@@ -76,8 +76,8 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItDoesNotFindTheChosenCalendarOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $user = User::factory()->createOne();
+        GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
 
         // Act
         $actual = $this->googleAccountRepository->findWithChosenCalendarFromUser($user);
@@ -89,7 +89,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItGetsTheGoogleAccountOfTheUser(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $user = User::query()->findOrFail($googleAccount->user_id);
 
         // Act
@@ -105,7 +105,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
         $this->expectException(ModelNotFoundException::class);
 
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $this->googleAccountRepository->getFromUser($user);
@@ -114,7 +114,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItStoresTheGoogleAccount(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $this->googleAccountRepository->storeForUser($user, 'refresh-token');
@@ -127,7 +127,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItStoresTheRefreshTokenEncrypted(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $this->googleAccountRepository->storeForUser($user, 'refresh-token');
@@ -139,7 +139,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItReplacesTheAccountAndForgetsTheCalendarWhenReconnecting(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'old-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'old-calendar']);
         $user = User::query()->findOrFail($googleAccount->user_id);
 
         // Act
@@ -155,7 +155,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItUpdatesTheCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
 
         // Act
         $this->googleAccountRepository->updateCalendar($googleAccount, 'lessons-calendar');
@@ -167,7 +167,7 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
     public function testItDeletesTheGoogleAccount(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
 
         // Act
         $this->googleAccountRepository->delete($googleAccount);

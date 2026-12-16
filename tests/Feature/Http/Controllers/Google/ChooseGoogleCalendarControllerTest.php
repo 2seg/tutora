@@ -26,7 +26,7 @@ final class ChooseGoogleCalendarControllerTest extends FeatureTestCase
     public function testItSavesTheCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $this->fakeOwnedCalendars();
 
         // Act
@@ -41,7 +41,7 @@ final class ChooseGoogleCalendarControllerTest extends FeatureTestCase
     public function testItRejectsACalendarTheUserDoesNotOwn(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $this->fakeOwnedCalendars();
 
         // Act
@@ -58,7 +58,7 @@ final class ChooseGoogleCalendarControllerTest extends FeatureTestCase
     public function testItReturnsNotFoundWhenGoogleIsNotConnected(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->patch('/auth/google/calendar', ['calendar_id' => 'lessons-calendar']);

@@ -15,8 +15,8 @@ use Tests\Unit\UnitTestCase;
 
 final class CancelEventActionTest extends UnitTestCase
 {
-    private readonly EventRepository|MockInterface $eventRepository;
-    private readonly Dispatcher|MockInterface $dispatcher;
+    private readonly EventRepository&MockInterface $eventRepository;
+    private readonly Dispatcher&MockInterface $dispatcher;
     private readonly CancelEventAction $cancelEvent;
 
     protected function setUp(): void

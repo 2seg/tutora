@@ -28,8 +28,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItRetrievesStudentsFromUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->studentRepository->getAllFromUser($user);
@@ -41,10 +41,10 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItRetrievesStudentsOrderedByUpdatedAtDesc(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $oldest = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()->subDays(2)]);
-        $newest = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()]);
-        $middle = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
+        $user = User::factory()->createOne();
+        $oldest = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()->subDays(2)]);
+        $newest = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()]);
+        $middle = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
 
         // Act
         $actual = $this->studentRepository->getAllFromUser($user);
@@ -56,9 +56,9 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItDoesNotRetrieveStudentsFromAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $user2 = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user2->id]);
+        $user = User::factory()->createOne();
+        $user2 = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user2->id]);
 
         // Act
         $actual = $this->studentRepository->getAllFromUser($user);
@@ -70,9 +70,9 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItReturnsFalseIfStudentDoesNotBelongToUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $anotherUser = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $anotherUser->id]);
+        $user = User::factory()->createOne();
+        $anotherUser = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $anotherUser->id]);
 
 
         // Act
@@ -85,8 +85,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItReturnsTrueIfStudentBelongsToUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
 
 
         // Act
@@ -99,7 +99,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItStoresStudentForUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $studentData = new StudentData('john@doe.com', 'John', 'Doe', '+33612345678', 'Europe/Paris');
 
         // Act
@@ -119,7 +119,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItStoresStudentWithoutEmail(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $studentData = new StudentData(null, 'John', 'Doe', '+33612345678', 'Europe/Paris');
 
         // Act
@@ -136,7 +136,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItUpdatesStudent(): void
     {
         // Arrange
-        $student = Student::factory()->create();
+        $student = Student::factory()->createOne();
         $studentData = new StudentData('jane@doe.com', 'Jane', 'Smith', '+447700900123', 'Europe/London');
 
         // Act
@@ -157,7 +157,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItUpdatesStudentWithoutEmail(): void
     {
         // Arrange
-        $student = Student::factory()->create(['email' => 'john@doe.com']);
+        $student = Student::factory()->createOne(['email' => 'john@doe.com']);
         $studentData = new StudentData(null, 'John', 'Doe', '+33612345678', 'Europe/Paris');
 
         // Act
@@ -173,8 +173,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItLoadsTheEarliestUpcomingLessonAsNextLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->addDays(3), LessonStatus::Planned);
         $expected = $this->createLesson($user, $student, now()->addDay(), LessonStatus::Requested);
 
@@ -188,8 +188,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresPastLessonsForNextLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->subDay(), LessonStatus::Planned);
 
         // Act
@@ -202,8 +202,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresCancelledLessonsForNextLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->addDay(), LessonStatus::Cancelled);
         $expected = $this->createLesson($user, $student, now()->addDays(2), LessonStatus::Planned);
 
@@ -217,9 +217,9 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresAnotherStudentLessonsForNextLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()]);
-        $anotherStudent = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()]);
+        $anotherStudent = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
         $this->createLesson($user, $anotherStudent, now()->addDay(), LessonStatus::Planned);
 
         // Act
@@ -232,8 +232,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItCountsPastPlannedLessons(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->subDays(2), LessonStatus::Planned);
         $this->createLesson($user, $student, now()->subDay(), LessonStatus::Planned);
 
@@ -247,8 +247,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresRequestedLessonsForPastLessonsCount(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->subDay(), LessonStatus::Requested);
 
         // Act
@@ -261,8 +261,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresCancelledLessonsForPastLessonsCount(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->subDay(), LessonStatus::Cancelled);
 
         // Act
@@ -275,8 +275,8 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresUpcomingLessonsForPastLessonsCount(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $this->createLesson($user, $student, now()->addDay(), LessonStatus::Planned);
 
         // Act
@@ -289,9 +289,9 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
     public function testItIgnoresAnotherStudentLessonsForPastLessonsCount(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()]);
-        $anotherStudent = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()]);
+        $anotherStudent = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
         $this->createLesson($user, $anotherStudent, now()->subDay(), LessonStatus::Planned);
 
         // Act
@@ -303,12 +303,12 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
 
     private function createLesson(User $user, Student $student, CarbonInterface $startsAt, LessonStatus $status): Event
     {
-        $event = Event::factory()->withoutAfterCreating()->create([
+        $event = Event::factory()->withoutAfterCreating()->createOne([
             'user_id' => $user->id,
             'starts_at' => $startsAt,
             'ends_at' => $startsAt->copy()->addHour(),
         ]);
-        Lesson::factory()->create(['event_id' => $event->id, 'student_id' => $student->id, 'status' => $status]);
+        Lesson::factory()->createOne(['event_id' => $event->id, 'student_id' => $student->id, 'status' => $status]);
 
         return $event;
     }

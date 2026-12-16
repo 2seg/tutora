@@ -32,7 +32,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
     public function testItShowsThatGoogleIsNotConnected(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/settings');
@@ -47,7 +47,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
     public function testItShowsTheSelectedCalendarWithoutWaitingForGoogle(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $this->mock(CalendarGateway::class)->shouldNotReceive('getOwnedCalendars');
 
         // Act
@@ -63,7 +63,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
     public function testItNeverSendsTheRefreshToken(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['refresh_token' => 'secret-refresh-token']);
+        $googleAccount = GoogleAccount::factory()->createOne(['refresh_token' => 'secret-refresh-token']);
 
         // Act
         $actual = $this->actingAs(User::query()->findOrFail($googleAccount->user_id))->getInertiaPage('/settings');
@@ -75,7 +75,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
     public function testItSendsTheCalendarsWhenAskedFor(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('getOwnedCalendars')
             ->once()
@@ -93,7 +93,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
     public function testItStillRespondsWhenTheConnectionIsLost(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create();
+        $googleAccount = GoogleAccount::factory()->createOne();
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('getOwnedCalendars')
             ->andThrow(new CalendarConnectionFailed()));

@@ -30,9 +30,9 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItForbidsUpdatingStudentOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $otherUser->id, 'first_name' => 'John']);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $otherUser->id, 'first_name' => 'John']);
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/' . $student->id, self::VALID_DATA);
@@ -45,7 +45,7 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItReturnsNotFoundForUnknownStudent(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/999', self::VALID_DATA);
@@ -57,8 +57,8 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItUpdatesTheStudent(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)
@@ -78,8 +78,8 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItKeepsTheStudentOwnEmail(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id, 'email' => self::VALID_DATA['email']]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id, 'email' => self::VALID_DATA['email']]);
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/' . $student->id, self::VALID_DATA);
@@ -92,8 +92,8 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItClearsTheEmail(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id, 'email' => 'john@doe.com']);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id, 'email' => 'john@doe.com']);
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/' . $student->id, ['email' => ''] + self::VALID_DATA);
@@ -106,9 +106,9 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItRejectsAnEmailTakenByAnotherStudent(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id, 'email' => 'john@doe.com']);
-        Student::factory()->create(['user_id' => $user->id, 'email' => self::VALID_DATA['email']]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id, 'email' => 'john@doe.com']);
+        Student::factory()->createOne(['user_id' => $user->id, 'email' => self::VALID_DATA['email']]);
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/' . $student->id, self::VALID_DATA);
@@ -121,8 +121,8 @@ final class UpdateStudentControllerTest extends FeatureTestCase
     public function testItRejectsMissingFields(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch('/teacher/students/' . $student->id);

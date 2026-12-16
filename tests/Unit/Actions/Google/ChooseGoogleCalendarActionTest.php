@@ -18,8 +18,8 @@ use Tests\Unit\UnitTestCase;
 
 final class ChooseGoogleCalendarActionTest extends UnitTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
-    private readonly GoogleAccountRepository|MockInterface $googleAccountRepository;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
+    private readonly GoogleAccountRepository&MockInterface $googleAccountRepository;
     private readonly ChooseGoogleCalendarAction $chooseGoogleCalendar;
 
     protected function setUp(): void

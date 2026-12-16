@@ -145,8 +145,8 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         string $endsAt = '2026-12-16 10:00:00',
         string $teacherTimezone = 'UTC',
     ): Event {
-        $user = User::factory()->create(['timezone' => $teacherTimezone]);
-        $student = Student::factory()->create([
+        $user = User::factory()->createOne(['timezone' => $teacherTimezone]);
+        $student = Student::factory()->createOne([
             'user_id' => $user->id,
             'first_name' => 'Ada',
             'last_name' => 'Lovelace',
@@ -159,7 +159,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
                 'status' => LessonStatus::Requested,
                 ...$lessonAttributes,
             ])
-            ->create([
+            ->createOne([
                 'user_id' => $user->id,
                 'starts_at' => $startsAt,
                 'ends_at' => $endsAt,

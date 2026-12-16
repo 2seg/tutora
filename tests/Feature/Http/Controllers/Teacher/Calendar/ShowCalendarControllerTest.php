@@ -25,7 +25,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItCallsTheExpectedComponent(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $expected = 'teacher/Calendar';
 
         // Act
@@ -40,13 +40,13 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $event = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $event = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-24 10:00:00',
             'ends_at' => '2026-11-24 11:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-12-01 10:00:00',
             'ends_at' => '2026-12-01 11:00:00',
@@ -64,13 +64,13 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $startingBefore = Event::factory()->timeOff()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $startingBefore = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-22 22:00:00',
             'ends_at' => '2026-11-23 02:00:00',
         ]);
-        $endingAfter = Event::factory()->timeOff()->create([
+        $endingAfter = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-29 22:00:00',
             'ends_at' => '2026-11-30 02:00:00',
@@ -90,7 +90,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-22 20:00:00'));
-        $user = User::factory()->create(['timezone' => 'Pacific/Auckland']);
+        $user = User::factory()->createOne(['timezone' => 'Pacific/Auckland']);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
@@ -103,13 +103,13 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     {
         // Arrange
         $this->travelTo(CarbonImmutable::parse('2026-11-25 12:00:00'));
-        $user = User::factory()->create(['timezone' => 'UTC']);
-        $event = Event::factory()->create([
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
+        $event = Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-17 10:00:00',
             'ends_at' => '2026-11-17 11:00:00',
         ]);
-        Event::factory()->create([
+        Event::factory()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2026-11-24 10:00:00',
             'ends_at' => '2026-11-24 11:00:00',
@@ -127,7 +127,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItNormalisesRequestedWeekToItsMonday(): void
     {
         // Arrange
-        $user = User::factory()->create(['timezone' => 'UTC']);
+        $user = User::factory()->createOne(['timezone' => 'UTC']);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar?week=2026-11-19');
@@ -139,7 +139,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItRejectsInvalidWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar?week=foo');
@@ -151,10 +151,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItSendsAvailabilitiesToInertia(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $availabilities = Availability::factory()
-            ->count(2)
-            ->create(['user_id' => $user->id]);
+            ->state(['user_id' => $user->id])
+            ->createMany(2);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
@@ -167,8 +167,8 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItSendsSelectedEventIdFromQuery(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage("/teacher/calendar?event=$event->id");
@@ -180,7 +180,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testSelectedEventIdIsNullWithoutQuery(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
@@ -192,8 +192,8 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItDoesNotSendStudentsOnInitialLoad(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        Student::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar');
@@ -205,10 +205,10 @@ final class ShowCalendarControllerTest extends FeatureTestCase
     public function testItSendsStudentsAsDeferredProp(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $students = Student::factory()
-            ->count(2)
-            ->create(['user_id' => $user->id]);
+            ->state(['user_id' => $user->id])
+            ->createMany(2);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/calendar', [
