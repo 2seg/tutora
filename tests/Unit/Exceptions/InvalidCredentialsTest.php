@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Exceptions;
 
 use App\Exceptions\InvalidCredentials;
-use PHPUnit\Framework\TestCase;
+use Tests\Unit\UnitTestCase;
 
-final class InvalidCredentialsTest extends TestCase
+final class InvalidCredentialsTest extends UnitTestCase
 {
     public function testItHasTheRightTranslationKey(): void
     {

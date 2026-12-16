@@ -13,6 +13,7 @@ use App\Services\Calendar\GoogleCalendarGateway;
 use App\Services\Calendar\GoogleEventFactory;
 use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
+use Google\Service\Exception as GoogleServiceException;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -68,6 +69,13 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
             'refresh_token' => 'refresh-token',
             'scope' => self::CALENDAR_LIST_SCOPE,
         ]];
+    }
+
+    /** @return iterable<string, array{int}> */
+    public static function missingEventStatusCodes(): iterable
+    {
+        yield 'not found' => [404];
+        yield 'gone' => [410];
     }
 
     public function testItBuildsTheAuthorizationUrl(): void
@@ -244,6 +252,99 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->gateway->createEvent('refresh-token', 'lessons-calendar', $this->makeCalendarEvent());
     }
 
+    public function testItUpdatesAnEvent(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id']);
+        $expected = [
+            'summary' => 'English lesson',
+            'description' => 'Lesson details',
+            'colorId' => '3',
+            'start' => ['dateTime' => '2026-12-16T09:00:00+00:00'],
+            'end' => ['dateTime' => '2026-12-16T10:00:00+00:00'],
+            'attendees' => [['email' => 'student@example.com']],
+        ];
+
+        // Act
+        $this->updateEvent($this->makeCalendarEvent());
+
+        // Assert
+        $this->assertSame('PATCH', $this->lastRequest()->getMethod());
+        $this->assertSame(
+            '/calendar/v3/calendars/lessons-calendar/events/google-event-id',
+            $this->lastRequest()->getUri()->getPath(),
+        );
+        $this->assertEquals($expected, $this->lastRequestBody());
+    }
+
+    public function testItUpdatesAnEventWithoutNotifyingAttendees(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id']);
+
+        // Act
+        $this->updateEvent($this->makeCalendarEvent());
+
+        // Assert
+        parse_str($this->lastRequest()->getUri()->getQuery(), $query);
+        $this->assertSame('none', $query['sendUpdates']);
+        $this->assertSame('1', $query['conferenceDataVersion']);
+    }
+
+    public function testItReturnsTheMeetingUrlOfTheUpdatedEvent(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['id' => 'google-event-id', 'hangoutLink' => 'https://meet.google.com/abc-defg-hij']);
+
+        // Act
+        $actual = $this->updateEvent($this->makeCalendarEvent(withMeeting: true));
+
+        // Assert
+        $this->assertSame('https://meet.google.com/abc-defg-hij', $actual);
+    }
+
+    #[DataProvider('missingEventStatusCodes')]
+    public function testItIgnoresAnEventThatNoLongerExists(int $status): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['error' => ['code' => $status]], $status);
+
+        // Act
+        $actual = $this->updateEvent($this->makeCalendarEvent());
+
+        // Assert
+        $this->assertNull($actual);
+    }
+
+    public function testItFailsToUpdateAnEventWhenGoogleRejectsIt(): void
+    {
+        // Assert
+        $this->expectException(GoogleServiceException::class);
+
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['error' => ['code' => 403]], 403);
+
+        // Act
+        $this->updateEvent($this->makeCalendarEvent());
+    }
+
+    public function testItFailsToUpdateAnEventWhenTheAccessHasExpired(): void
+    {
+        // Assert
+        $this->expectException(CalendarConnectionFailed::class);
+
+        // Arrange
+        $this->willRespond(['error' => 'invalid_grant'], 400);
+
+        // Act
+        $this->updateEvent($this->makeCalendarEvent());
+    }
+
     public function testItRevokesTheRefreshToken(): void
     {
         // Arrange
@@ -263,6 +364,11 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->googleResponses->append(
             new Response($status, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR)),
         );
+    }
+
+    private function updateEvent(CalendarEventData $calendarEvent): ?string
+    {
+        return $this->gateway->updateEvent('refresh-token', 'lessons-calendar', 'google-event-id', $calendarEvent);
     }
 
     private function makeCalendarEvent(

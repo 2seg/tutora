@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Http\Controllers\Teacher\Calendar\Events;
 
+use App\Data\Calendar\CalendarEventData;
 use App\Models\Event;
+use App\Models\GoogleAccount;
 use App\Models\User;
+use App\Services\Calendar\CalendarGateway;
 use Carbon\CarbonImmutable;
+use Mockery;
 use Tests\Feature\FeatureTestCase;
 
 final class UpdateEventControllerTest extends FeatureTestCase
@@ -103,6 +107,31 @@ final class UpdateEventControllerTest extends FeatureTestCase
             'event_id' => $event->id,
             'title' => 'Modified Event Title',
         ]);
+    }
+
+    public function testItUpdatesTheLessonInTheGoogleCalendar(): void
+    {
+        // Arrange
+        $calendarGateway = $this->spy(CalendarGateway::class);
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->create([
+            'user_id' => $googleAccount->user_id,
+            'starts_at' => CarbonImmutable::now()->addWeek(),
+        ]);
+
+        // Act
+        $this->actingAs(User::query()->findOrFail($googleAccount->user_id))
+            ->patch('/teacher/calendar/events/' . $event->id, ['title' => 'Modified Event Title']);
+
+        // Assert
+        $calendarGateway->shouldHaveReceived('updateEvent')
+            ->once()
+            ->with(
+                $googleAccount->refresh_token,
+                'lessons-calendar',
+                'google-event-id',
+                Mockery::on(fn(CalendarEventData $actual) => $actual->title === 'Modified Event Title'),
+            );
     }
 
     public function testItUpdatesTimeOff(): void

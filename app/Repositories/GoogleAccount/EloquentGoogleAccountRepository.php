@@ -14,6 +14,11 @@ final readonly class EloquentGoogleAccountRepository implements GoogleAccountRep
         return $user->googleAccount()->first();
     }
 
+    public function findWithChosenCalendarFromUser(User $user): ?GoogleAccount
+    {
+        return $user->googleAccount()->where('calendar_id', '!=', null)->first();
+    }
+
     public function getFromUser(User $user): GoogleAccount
     {
         return $user->googleAccount()->firstOrFail();
