@@ -38,7 +38,7 @@ final readonly class EventPolicy
             return false;
         }
 
-        return $event->lesson->status->isPlannable();
+        return $event->lesson?->status->isPlannable() ?? false;
     }
 
     public function cancel(User $user, Event $event): bool
@@ -47,7 +47,7 @@ final readonly class EventPolicy
             return false;
         }
 
-        return $event->lesson->status->isCancellable();
+        return $event->lesson?->status->isCancellable() ?? false;
     }
 
     public function delete(User $user, Event $event): bool

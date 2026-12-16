@@ -24,7 +24,7 @@ final readonly class UpdateGoogleCalendarEventAction
         $lesson = $event->lesson;
         $googleAccount = $this->googleAccountRepository->findWithChosenCalendarFromUser($event->user);
 
-        if ($lesson?->google_event_id === null || $googleAccount === null) {
+        if ($lesson?->google_event_id === null || $googleAccount?->calendar_id === null) {
             return;
         }
 

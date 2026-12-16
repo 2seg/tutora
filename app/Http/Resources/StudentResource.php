@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Models\Event;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -28,12 +29,12 @@ final class StudentResource extends JsonResource
             'createdAt' => $this->created_at?->toIso8601String(),
             'updatedAt' => $this->updated_at?->toIso8601String(),
             'pastLessonsCount' => $this->whenCounted('pastLessons'),
-            'nextLesson' => $this->whenLoaded('nextLesson', fn() => [
-                'id' => $this->nextLesson->id,
-                'title' => $this->nextLesson->lesson->title,
-                'status' => $this->nextLesson->lesson->status,
-                'startsAt' => $this->nextLesson->starts_at->toIso8601String(),
-                'endsAt' => $this->nextLesson->ends_at->toIso8601String(),
+            'nextLesson' => $this->whenLoaded('nextLesson', fn(Event $nextLessonEvent) => [
+                'id' => $nextLessonEvent->id,
+                'title' => $nextLessonEvent->getLessonOrFail()->title,
+                'status' => $nextLessonEvent->getLessonOrFail()->status,
+                'startsAt' => $nextLessonEvent->starts_at->toIso8601String(),
+                'endsAt' => $nextLessonEvent->ends_at->toIso8601String(),
             ]),
         ];
     }
