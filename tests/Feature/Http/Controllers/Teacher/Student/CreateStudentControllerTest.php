@@ -39,7 +39,7 @@ final class CreateStudentControllerTest extends FeatureTestCase
         $user->refresh();
         $actual->assertRedirect('/teacher/students');
         $this->assertCount(1, $user->students);
-        $student = $user->students->first();
+        $student = $user->students->firstOrFail();
         $this->assertSame('john@doe.com', $student->email);
         $this->assertSame('John', $student->first_name);
         $this->assertSame('Doe', $student->last_name);

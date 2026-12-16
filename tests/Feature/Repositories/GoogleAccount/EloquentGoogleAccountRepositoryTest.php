@@ -120,8 +120,9 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
         $this->googleAccountRepository->storeForUser($user, 'refresh-token');
 
         // Assert
-        $this->assertSame('refresh-token', $user->googleAccount->refresh_token);
-        $this->assertNull($user->googleAccount->calendar_id);
+        $googleAccount = $user->googleAccount()->sole();
+        $this->assertSame('refresh-token', $googleAccount->refresh_token);
+        $this->assertNull($googleAccount->calendar_id);
     }
 
     public function testItStoresTheRefreshTokenEncrypted(): void

@@ -28,7 +28,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['title' => 'Conversation practice']);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertSame('Conversation practice', $actual->title);
@@ -43,7 +43,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: 'student@example.com');
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertSame('student@example.com', $actual->attendeeEmail);
@@ -55,7 +55,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: null);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertNull($actual->attendeeEmail);
@@ -76,7 +76,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertSame($expected, $actual->description);
@@ -92,7 +92,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         );
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertStringContainsString('week=2026-12-17', $actual->description);
@@ -104,7 +104,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Planned, 'meeting_url' => null]);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertTrue($actual->withMeeting);
@@ -119,7 +119,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertFalse($actual->withMeeting);
@@ -131,7 +131,7 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Requested, 'meeting_url' => null]);
 
         // Act
-        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->getLessonOrFail());
 
         // Assert
         $this->assertFalse($actual->withMeeting);

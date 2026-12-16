@@ -22,7 +22,7 @@ final readonly class DeleteGoogleCalendarEventAction
         $googleEventId = $event->lesson?->google_event_id;
         $googleAccount = $this->googleAccountRepository->findWithChosenCalendarFromUser($event->user);
 
-        if ($googleEventId === null || $googleAccount === null) {
+        if ($googleEventId === null || $googleAccount?->calendar_id === null) {
             return;
         }
 

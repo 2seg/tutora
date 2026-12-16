@@ -117,10 +117,10 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $lesson = new Lesson();
+        $lesson->status = LessonStatus::Planned;
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
         $this->event->type = EventType::Lesson;
-        $this->event->lesson->status = 'planned';
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -133,10 +133,10 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $lesson = new Lesson();
+        $lesson->title = 'Title';
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
         $this->event->type = EventType::Lesson;
-        $this->event->lesson->title = 'Title';
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);
@@ -149,10 +149,10 @@ final class EventResourceTest extends UnitTestCase
     {
         // Arrange
         $lesson = new Lesson();
+        $lesson->meeting_url = 'https://test.test';
         $lesson->setRelation('student', new Student());
         $this->event->setRelation('lesson', $lesson);
         $this->event->type = EventType::Lesson;
-        $this->event->lesson->meeting_url = 'https://test.test';
 
         // Act
         $actual = (new EventResource($this->event))->resolve($this->request);

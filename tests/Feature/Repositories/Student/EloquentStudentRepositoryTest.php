@@ -182,7 +182,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame($expected->id, $actual->first()->nextLesson->id);
+        $this->assertSame($expected->id, $actual->firstOrFail()->nextLesson?->id);
     }
 
     public function testItIgnoresPastLessonsForNextLesson(): void
@@ -196,7 +196,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertNull($actual->first()->nextLesson);
+        $this->assertNull($actual->firstOrFail()->nextLesson);
     }
 
     public function testItIgnoresCancelledLessonsForNextLesson(): void
@@ -211,7 +211,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame($expected->id, $actual->first()->nextLesson->id);
+        $this->assertSame($expected->id, $actual->firstOrFail()->nextLesson?->id);
     }
 
     public function testItIgnoresAnotherStudentLessonsForNextLesson(): void
@@ -226,7 +226,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertNull($actual->firstWhere('id', $student->id)->nextLesson);
+        $this->assertNull($actual->firstOrFail('id', $student->id)->nextLesson);
     }
 
     public function testItCountsPastPlannedLessons(): void
@@ -241,7 +241,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame(2, $actual->first()->past_lessons_count);
+        $this->assertSame(2, $actual->firstOrFail()->past_lessons_count);
     }
 
     public function testItIgnoresRequestedLessonsForPastLessonsCount(): void
@@ -255,7 +255,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame(0, $actual->first()->past_lessons_count);
+        $this->assertSame(0, $actual->firstOrFail()->past_lessons_count);
     }
 
     public function testItIgnoresCancelledLessonsForPastLessonsCount(): void
@@ -269,7 +269,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame(0, $actual->first()->past_lessons_count);
+        $this->assertSame(0, $actual->firstOrFail()->past_lessons_count);
     }
 
     public function testItIgnoresUpcomingLessonsForPastLessonsCount(): void
@@ -283,7 +283,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame(0, $actual->first()->past_lessons_count);
+        $this->assertSame(0, $actual->firstOrFail()->past_lessons_count);
     }
 
     public function testItIgnoresAnotherStudentLessonsForPastLessonsCount(): void
@@ -298,7 +298,7 @@ final class EloquentStudentRepositoryTest extends FeatureTestCase
         $actual = $this->studentRepository->getAllFromUser($user);
 
         // Assert
-        $this->assertSame(0, $actual->firstWhere('id', $student->id)->past_lessons_count);
+        $this->assertSame(0, $actual->firstOrFail('id', $student->id)->past_lessons_count);
     }
 
     private function createLesson(User $user, Student $student, CarbonInterface $startsAt, LessonStatus $status): Event

@@ -59,7 +59,7 @@ final class EloquentEventRepository implements EventRepository
 
     public function linkToCalendarEvent(Event $event, CreatedCalendarEventData $calendarEvent): void
     {
-        $event->lesson->update([
+        $event->getLessonOrFail()->update([
             'google_event_id' => $calendarEvent->id,
             'meeting_url' => $calendarEvent->meetingUrl,
         ]);
@@ -67,18 +67,18 @@ final class EloquentEventRepository implements EventRepository
 
     public function unlinkFromCalendarEvent(Event $event): void
     {
-        $event->lesson->update(['google_event_id' => null]);
+        $event->getLessonOrFail()->update(['google_event_id' => null]);
     }
 
     public function updateMeetingUrl(Event $event, string $meetingUrl): void
     {
-        $event->lesson->update(['meeting_url' => $meetingUrl]);
+        $event->getLessonOrFail()->update(['meeting_url' => $meetingUrl]);
     }
 
     public function update(Event $event, UpdateEventData $updateEventData): void
     {
         if ($updateEventData->lessonTitle !== null) {
-            $event->lesson->update(['title' => $updateEventData->lessonTitle]);
+            $event->getLessonOrFail()->update(['title' => $updateEventData->lessonTitle]);
 
             return;
         }
@@ -91,12 +91,12 @@ final class EloquentEventRepository implements EventRepository
 
     public function plan(Event $event): void
     {
-        $event->lesson->update(['status' => LessonStatus::Planned]);
+        $event->getLessonOrFail()->update(['status' => LessonStatus::Planned]);
     }
 
     public function cancel(Event $event): void
     {
-        $event->lesson->update(['status' => LessonStatus::Cancelled]);
+        $event->getLessonOrFail()->update(['status' => LessonStatus::Cancelled]);
     }
 
     public function delete(Event $event): void

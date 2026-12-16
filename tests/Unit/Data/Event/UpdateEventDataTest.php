@@ -19,8 +19,8 @@ final class UpdateEventDataTest extends UnitTestCase
         );
 
         // Act & Assert
-        $this->assertTrue($updateEventData->startsAt->equalTo('2000-01-01 00:00:00'));
-        $this->assertTrue($updateEventData->endsAt->equalTo('2000-01-02 00:00:00'));
+        $this->assertTrue($updateEventData->startsAt?->equalTo('2000-01-01 00:00:00'));
+        $this->assertTrue($updateEventData->endsAt?->equalTo('2000-01-02 00:00:00'));
         $this->assertNull($updateEventData->lessonTitle);
     }
 

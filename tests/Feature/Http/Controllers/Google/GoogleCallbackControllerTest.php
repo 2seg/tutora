@@ -39,7 +39,7 @@ final class GoogleCallbackControllerTest extends FeatureTestCase
         // Assert
         $actual->assertRedirect('/settings');
         $actual->assertSessionHasNoErrors();
-        $this->assertSame('refresh-token', $user->googleAccount->refresh_token);
+        $this->assertSame('refresh-token', $user->googleAccount()->sole()->refresh_token);
     }
 
     public function testItRejectsAStateThatDoesNotMatchTheSession(): void

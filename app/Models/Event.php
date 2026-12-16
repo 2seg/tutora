@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
+use LogicException;
 
 /**
  * @property int $id
@@ -58,5 +59,10 @@ final class Event extends Model
     public function lesson(): HasOne
     {
         return $this->hasOne(Lesson::class);
+    }
+
+    public function getLessonOrFail(): Lesson
+    {
+        return $this->lesson ?? throw new LogicException("Event {$this->id} has no lesson.");
     }
 }

@@ -29,7 +29,7 @@ final readonly class CreateGoogleCalendarEventAction
             return;
         }
 
-        if ($googleAccount === null) {
+        if ($googleAccount?->calendar_id === null) {
             return;
         }
 

@@ -178,6 +178,22 @@ final class EventPolicyTest extends UnitTestCase
         $this->assertFalse($this->eventPolicy->cancel($user, $event));
     }
 
+    public function testItDeniesCancelIfLessonIsMissing(): void
+    {
+        // Arrange
+        $user = new User();
+        $user->id = 1;
+        $event = new Event();
+        $event->user_id = 1;
+        $event->type = EventType::Lesson;
+        $event->setDateFormat('Y-m-d H:i:s');
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
+        $event->setRelation('lesson', null);
+
+        // Act & Assert
+        $this->assertFalse($this->eventPolicy->cancel($user, $event));
+    }
+
     public function testItDeniesCancelIfLessonStatusIsCancelled(): void
     {
         // Arrange
@@ -265,6 +281,22 @@ final class EventPolicyTest extends UnitTestCase
         $event->type = EventType::Lesson;
         $event->setDateFormat('Y-m-d H:i:s');
         $event->starts_at = Carbon::parse('2000-01-01T00:00:00+00:00');
+
+        // Act & Assert
+        $this->assertFalse($this->eventPolicy->plan($user, $event));
+    }
+
+    public function testItDeniesPlanIfLessonIsMissing(): void
+    {
+        // Arrange
+        $user = new User();
+        $user->id = 1;
+        $event = new Event();
+        $event->user_id = 1;
+        $event->type = EventType::Lesson;
+        $event->setDateFormat('Y-m-d H:i:s');
+        $event->starts_at = Carbon::parse('3000-01-01T00:00:00+00:00');
+        $event->setRelation('lesson', null);
 
         // Act & Assert
         $this->assertFalse($this->eventPolicy->plan($user, $event));

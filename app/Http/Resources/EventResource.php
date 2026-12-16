@@ -12,9 +12,11 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /** @mixin Event */
 final class EventResource extends JsonResource
 {
-    /** @return array<int|string, mixed> */
+    /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
+        $lesson = $this->type === EventType::Lesson ? $this->lesson : null;
+
         return [
             'id' => $this->id,
             'startsAt' => $this->starts_at->toIso8601String(),
@@ -24,11 +26,11 @@ final class EventResource extends JsonResource
             'updatedAt' => $this->updated_at?->toIso8601String(),
             'deletedAt' => $this->deleted_at?->toIso8601String(),
 
-            $this->mergeWhen($this->type === EventType::Lesson && $this->lesson, fn() => [
-                'status' => $this->lesson->status,
-                'title' => $this->lesson->title,
-                'meetingUrl' => $this->lesson->meeting_url,
-                'student' => (new StudentResource($this->lesson->student))->resolve($request),
+            ...($lesson === null ? [] : [
+                'status' => $lesson->status,
+                'title' => $lesson->title,
+                'meetingUrl' => $lesson->meeting_url,
+                'student' => (new StudentResource($lesson->student))->resolve($request),
             ]),
         ];
     }
