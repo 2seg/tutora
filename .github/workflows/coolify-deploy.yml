@@ -1,0 +1,65 @@
+name: Coolify deploy
+
+on:
+  workflow_call:
+    inputs:
+      image-tag:
+        type: string
+        required: true
+    secrets:
+      COOLIFY_URL:
+        required: true
+      COOLIFY_TOKEN:
+        required: true
+      COOLIFY_APP_UUID:
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ inputs.image-tag }}
+      COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+      COOLIFY_APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
+    steps:
+      - name: Point Coolify at the image tag
+        run: |
+          curl --fail-with-body -sS -X PATCH "$COOLIFY_URL/api/v1/applications/$COOLIFY_APP_UUID" \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"docker_registry_image_tag\": \"$IMAGE_TAG\"}"
+
+      - name: Trigger Coolify deploy
+        id: coolify
+        run: |
+          response=$(curl --fail-with-body -sS -X POST "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_APP_UUID&force=false" \
+            -H "Authorization: Bearer $COOLIFY_TOKEN")
+          echo "$response"
+          deployment_uuid=$(jq -r '.deployments[0].deployment_uuid // empty' <<<"$response")
+          if [ -z "$deployment_uuid" ]; then
+            echo "::error::Coolify did not return a deployment id"
+            exit 1
+          fi
+          echo "deployment_uuid=$deployment_uuid" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for Coolify deploy to finish
+        timeout-minutes: 15
+        env:
+          DEPLOYMENT_UUID: ${{ steps.coolify.outputs.deployment_uuid }}
+        run: |
+          while true; do
+            response=$(curl --fail-with-body -sS "$COOLIFY_URL/api/v1/deployments/$DEPLOYMENT_UUID" \
+              -H "Authorization: Bearer $COOLIFY_TOKEN")
+            status=$(jq -r '.status' <<<"$response")
+            echo "Coolify deployment status: $status"
+            case "$status" in
+              finished) exit 0 ;;
+              failed|cancelled-by-user|skipped)
+                echo "::error::Coolify deployment ended with status $status"
+                exit 1 ;;
+            esac
+            sleep 5
+          done
