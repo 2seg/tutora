@@ -8,8 +8,8 @@ use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Repositories\Event\EventRepository;
 use App\Repositories\GoogleAccount\GoogleAccountRepository;
+use App\Services\Calendar\CalendarEventDataFactory;
 use App\Services\Calendar\CalendarGateway;
-use App\Services\Calendar\LessonCalendarEventBuilder;
 
 final readonly class CreateGoogleCalendarEventAction
 {
@@ -17,7 +17,7 @@ final readonly class CreateGoogleCalendarEventAction
         private CalendarGateway $calendarGateway,
         private GoogleAccountRepository $googleAccountRepository,
         private EventRepository $eventRepository,
-        private LessonCalendarEventBuilder $lessonCalendarEventBuilder,
+        private CalendarEventDataFactory $calendarEventDataFactory,
     ) {}
 
     public function handle(Event $event): void
@@ -36,7 +36,7 @@ final readonly class CreateGoogleCalendarEventAction
         $createdEvent = $this->calendarGateway->createEvent(
             $googleAccount->refresh_token,
             $googleAccount->calendar_id,
-            $this->lessonCalendarEventBuilder->build($event, $lesson),
+            $this->calendarEventDataFactory->make($event, $lesson),
         );
 
         $this->eventRepository->linkToCalendarEvent($event, $createdEvent);

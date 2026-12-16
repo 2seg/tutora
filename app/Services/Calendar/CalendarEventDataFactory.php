@@ -11,14 +11,14 @@ use App\Models\Lesson;
 use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Contracts\Translation\Translator;
 
-final readonly class LessonCalendarEventBuilder
+final readonly class CalendarEventDataFactory
 {
     public function __construct(
         private UrlGenerator $urlGenerator,
         private Translator $translator,
     ) {}
 
-    public function build(Event $event, Lesson $lesson): CalendarEventData
+    public function make(Event $event, Lesson $lesson): CalendarEventData
     {
         return new CalendarEventData(
             title: $lesson->title,

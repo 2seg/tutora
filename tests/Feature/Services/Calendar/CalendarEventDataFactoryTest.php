@@ -8,18 +8,18 @@ use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Models\Student;
 use App\Models\User;
-use App\Services\Calendar\LessonCalendarEventBuilder;
+use App\Services\Calendar\CalendarEventDataFactory;
 use Tests\Feature\FeatureTestCase;
 
-final class LessonCalendarEventBuilderTest extends FeatureTestCase
+final class CalendarEventDataFactoryTest extends FeatureTestCase
 {
-    private readonly LessonCalendarEventBuilder $lessonCalendarEventBuilder;
+    private readonly CalendarEventDataFactory $calendarEventDataFactory;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->lessonCalendarEventBuilder = $this->app->make(LessonCalendarEventBuilder::class);
+        $this->calendarEventDataFactory = $this->app->make(CalendarEventDataFactory::class);
     }
 
     public function testItCopiesTheLessonTitleAndTimes(): void
@@ -28,7 +28,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['title' => 'Conversation practice']);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertSame('Conversation practice', $actual->title);
@@ -43,7 +43,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: 'student@example.com');
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertSame('student@example.com', $actual->attendeeEmail);
@@ -55,7 +55,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(studentEmail: null);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertNull($actual->attendeeEmail);
@@ -76,7 +76,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         ]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertSame($expected, $actual->description);
@@ -92,7 +92,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         );
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertStringContainsString('week=2026-12-17', $actual->description);
@@ -104,7 +104,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Planned]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertTrue($actual->withMeeting);
@@ -116,7 +116,7 @@ final class LessonCalendarEventBuilderTest extends FeatureTestCase
         $event = $this->makeLessonEvent(['status' => LessonStatus::Requested]);
 
         // Act
-        $actual = $this->lessonCalendarEventBuilder->build($event, $event->lesson);
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
 
         // Assert
         $this->assertFalse($actual->withMeeting);
