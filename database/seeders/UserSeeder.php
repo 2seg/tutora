@@ -17,6 +17,7 @@ final class UserSeeder extends Seeder
                 'first_name' => config('dev.user.first_name'),
                 'last_name' => config('dev.user.last_name'),
                 'password' => Hash::make(config('dev.user.password')),
+                'timezone' => 'Europe/Paris',
             ]),
         );
     }
