@@ -411,6 +411,21 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
         ]);
     }
 
+    public function testItUpdatesTheMeetingUrlOfALesson(): void
+    {
+        // Arrange
+        $event = Event::factory()->hasLesson(['meeting_url' => null])->create();
+
+        // Act
+        $this->eventRepository->updateMeetingUrl($event, 'https://meet.google.com/abc-defg-hij');
+
+        // Assert
+        $this->assertDatabaseHas('lessons', [
+            'event_id' => $event->id,
+            'meeting_url' => 'https://meet.google.com/abc-defg-hij',
+        ]);
+    }
+
     public function testItCancelsAnEvent(): void
     {
         // Arrange

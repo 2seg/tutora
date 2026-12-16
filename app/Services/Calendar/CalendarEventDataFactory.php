@@ -27,7 +27,7 @@ final readonly class CalendarEventDataFactory
             description: $this->describe($event, $lesson),
             attendeeEmail: $lesson->student->email,
             status: $lesson->status,
-            withMeeting: $lesson->status === LessonStatus::Planned,
+            withMeeting: $lesson->status === LessonStatus::Planned && $lesson->meeting_url === null,
         );
     }
 

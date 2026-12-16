@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Http\Controllers\Teacher\Calendar\Events;
 
+use App\Data\Calendar\CalendarEventData;
 use App\Enums\LessonStatus;
 use App\Models\Event;
+use App\Models\GoogleAccount;
 use App\Models\User;
+use App\Services\Calendar\CalendarGateway;
 use Carbon\CarbonImmutable;
+use Mockery;
 use Tests\Feature\FeatureTestCase;
 
 final class PlanEventControllerTest extends FeatureTestCase
@@ -163,6 +167,43 @@ final class PlanEventControllerTest extends FeatureTestCase
         $this->assertDatabaseHas('lessons', [
             'event_id' => $event->id,
             'status' => LessonStatus::Planned,
+        ]);
+    }
+
+    public function testItAddsAMeetingToTheLessonInTheGoogleCalendar(): void
+    {
+        // Arrange
+        $calendarGateway = $this->spy(CalendarGateway::class);
+        $calendarGateway->shouldReceive('updateEvent')
+            ->with(
+                Mockery::any(),
+                'lessons-calendar',
+                'google-event-id',
+                Mockery::on(
+                    fn(CalendarEventData $actual) => $actual->status === LessonStatus::Planned && $actual->withMeeting,
+                ),
+            )
+            ->andReturn('https://meet.google.com/abc-defg-hij');
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()
+            ->hasLesson([
+                'status' => LessonStatus::Requested,
+                'google_event_id' => 'google-event-id',
+                'meeting_url' => null,
+            ])
+            ->create([
+                'user_id' => $googleAccount->user_id,
+                'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
+            ]);
+
+        // Act
+        $this->actingAs(User::query()->findOrFail($googleAccount->user_id))
+            ->patch("/teacher/calendar/events/{$event->id}/plan");
+
+        // Assert
+        $this->assertDatabaseHas('lessons', [
+            'event_id' => $event->id,
+            'meeting_url' => 'https://meet.google.com/abc-defg-hij',
         ]);
     }
 

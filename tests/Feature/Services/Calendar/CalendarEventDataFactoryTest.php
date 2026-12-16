@@ -98,10 +98,10 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $this->assertStringContainsString('week=2026-12-17', $actual->description);
     }
 
-    public function testItAsksForAMeetingWhenTheLessonIsPlanned(): void
+    public function testItAsksForAMeetingWhenAPlannedLessonHasNone(): void
     {
         // Arrange
-        $event = $this->makeLessonEvent(['status' => LessonStatus::Planned]);
+        $event = $this->makeLessonEvent(['status' => LessonStatus::Planned, 'meeting_url' => null]);
 
         // Act
         $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
@@ -110,10 +110,25 @@ final class CalendarEventDataFactoryTest extends FeatureTestCase
         $this->assertTrue($actual->withMeeting);
     }
 
+    public function testItDoesNotAskForAMeetingWhenAPlannedLessonAlreadyHasOne(): void
+    {
+        // Arrange
+        $event = $this->makeLessonEvent([
+            'status' => LessonStatus::Planned,
+            'meeting_url' => 'https://meet.google.com/abc-defg-hij',
+        ]);
+
+        // Act
+        $actual = $this->calendarEventDataFactory->make($event, $event->lesson);
+
+        // Assert
+        $this->assertFalse($actual->withMeeting);
+    }
+
     public function testItDoesNotAskForAMeetingWhenTheLessonIsRequested(): void
     {
         // Arrange
-        $event = $this->makeLessonEvent(['status' => LessonStatus::Requested]);
+        $event = $this->makeLessonEvent(['status' => LessonStatus::Requested, 'meeting_url' => null]);
 
         // Act
         $actual = $this->calendarEventDataFactory->make($event, $event->lesson);

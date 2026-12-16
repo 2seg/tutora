@@ -24,6 +24,8 @@ interface EventRepository
 
     public function linkToCalendarEvent(Event $event, CreatedCalendarEventData $calendarEvent): void;
 
+    public function updateMeetingUrl(Event $event, string $meetingUrl): void;
+
     public function update(Event $event, UpdateEventData $updateEventData): void;
 
     public function plan(Event $event): void;

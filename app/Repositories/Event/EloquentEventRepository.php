@@ -65,6 +65,11 @@ final class EloquentEventRepository implements EventRepository
         ]);
     }
 
+    public function updateMeetingUrl(Event $event, string $meetingUrl): void
+    {
+        $event->lesson->update(['meeting_url' => $meetingUrl]);
+    }
+
     public function update(Event $event, UpdateEventData $updateEventData): void
     {
         if ($updateEventData->lessonTitle !== null) {
