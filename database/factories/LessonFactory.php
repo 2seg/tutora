@@ -20,7 +20,7 @@ final class LessonFactory extends Factory
         return [
             'event_id' => Event::factory()->withoutAfterCreating(),
             'student_id' => Student::factory(),
-            'title' => fn(array $attributes) => Student::query()->find($attributes['student_id'])->full_name,
+            'title' => fn(array $attributes) => Student::query()->whereKey($attributes['student_id'])->firstOrFail()->full_name,
             'status' => $this->faker->randomElement(LessonStatus::cases()),
             'meeting_url' => $this->faker->url,
         ];

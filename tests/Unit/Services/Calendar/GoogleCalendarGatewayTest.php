@@ -17,11 +17,9 @@ use Google\Service\Exception as GoogleServiceException;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
 use Tests\Unit\UnitTestCase;
 
 final class GoogleCalendarGatewayTest extends UnitTestCase
@@ -32,14 +30,10 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     private readonly MockHandler $googleResponses;
     private readonly GoogleCalendarGateway $gateway;
 
-    /** @var array<int, array{request: RequestInterface, response: ResponseInterface|null, error: mixed, options: array<array-key, mixed>}> */
-    private array $sentRequests = [];
-
     protected function setUp(): void
     {
         $this->googleResponses = new MockHandler();
         $handlerStack = HandlerStack::create($this->googleResponses);
-        $handlerStack->push(Middleware::history($this->sentRequests));
 
         $client = new GoogleClient([
             'client_id' => 'client-id',
@@ -456,6 +450,6 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
 
     private function lastRequest(): RequestInterface
     {
-        return $this->sentRequests[array_key_last($this->sentRequests)]['request'];
+        return $this->googleResponses->getLastRequest() ?? $this->fail('No request was sent to Google.');
     }
 }
