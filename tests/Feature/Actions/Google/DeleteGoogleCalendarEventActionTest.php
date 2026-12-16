@@ -27,7 +27,7 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDeletesTheEventFromTheChosenCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id);
 
         // Act
@@ -42,7 +42,7 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItForgetsTheGoogleEvent(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id);
 
         // Act
@@ -55,7 +55,7 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingWhenGoogleIsNotConnected(): void
     {
         // Arrange
-        $event = $this->makeLessonEventFor(User::factory()->create()->id);
+        $event = $this->makeLessonEventFor(User::factory()->createOne()->id);
 
         // Act
         $this->app->make(DeleteGoogleCalendarEventAction::class)->handle($event);
@@ -67,7 +67,7 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingWhenNoCalendarIsChosen(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => null]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => null]);
         $event = $this->makeLessonEventFor($googleAccount->user_id);
 
         // Act
@@ -80,7 +80,7 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingWhenTheLessonIsNotInTheGoogleCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = $this->makeLessonEventFor($googleAccount->user_id, ['google_event_id' => null]);
 
         // Act
@@ -93,8 +93,8 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
     public function testItDoesNothingForATimeOff(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
-        $event = Event::factory()->timeOff()->create(['user_id' => $googleAccount->user_id]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $googleAccount->user_id]);
 
         // Act
         $this->app->make(DeleteGoogleCalendarEventAction::class)->handle($event);
@@ -112,6 +112,6 @@ final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
                 'google_event_id' => 'google-event-id',
                 ...$lessonAttributes,
             ])
-            ->create(['user_id' => $userId]);
+            ->createOne(['user_id' => $userId]);
     }
 }

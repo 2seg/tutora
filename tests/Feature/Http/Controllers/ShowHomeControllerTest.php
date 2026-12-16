@@ -25,7 +25,7 @@ final class ShowHomeControllerTest extends FeatureTestCase
     public function testItCallsTheExpectedComponentForASignedInUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $expected = 'public/Home';
 
         // Act

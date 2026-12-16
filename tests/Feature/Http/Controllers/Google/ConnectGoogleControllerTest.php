@@ -25,7 +25,7 @@ final class ConnectGoogleControllerTest extends FeatureTestCase
             'services.google.client_id' => 'client-id',
             'services.google.redirect' => 'http://localhost/auth/google/callback',
         ]);
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->get('/auth/google');

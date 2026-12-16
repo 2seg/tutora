@@ -25,7 +25,7 @@ final class LoginControllerTest extends FeatureTestCase
             'email' => 'test@test.com',
             'password' => 'secret',
         ];
-        $user = User::factory()->create([
+        $user = User::factory()->createOne([
             'email' => 'test@test.com',
             'password' => 'secret',
         ]);
@@ -45,7 +45,7 @@ final class LoginControllerTest extends FeatureTestCase
             'password' => 'secret',
             'remember' => 1,
         ];
-        $user = User::factory()->create([
+        $user = User::factory()->createOne([
             'email' => 'test@test.com',
             'password' => 'secret',
         ]);
@@ -64,7 +64,7 @@ final class LoginControllerTest extends FeatureTestCase
             'email' => 'test@test.com',
             'password' => 'secret',
         ];
-        $user = User::factory()->create([
+        $user = User::factory()->createOne([
             'email' => 'test@test.com',
             'password' => 'secret',
         ]);
@@ -83,7 +83,7 @@ final class LoginControllerTest extends FeatureTestCase
             'email' => 'wrong-email@test.com',
             'password' => 'secret',
         ];
-        User::factory()->create([
+        User::factory()->createOne([
             'email' => 'test@test.com',
             'password' => 'secret',
         ]);
@@ -102,7 +102,7 @@ final class LoginControllerTest extends FeatureTestCase
             'email' => 'test@test.com',
             'password' => 'wrong-secret',
         ];
-        User::factory()->create([
+        User::factory()->createOne([
             'email' => 'test@test.com',
             'password' => 'secret',
         ]);
@@ -117,7 +117,7 @@ final class LoginControllerTest extends FeatureTestCase
     public function testItRedirectsAuthenticatedUserToDashboard(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->get('/login');

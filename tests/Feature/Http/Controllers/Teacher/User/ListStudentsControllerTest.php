@@ -26,7 +26,7 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testItCallsTheExpectedComponent(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $expected = 'teacher/students/Index';
 
         // Act
@@ -40,9 +40,9 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testItSendsExpectedPropsToInertia(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
-        $newestStudent = Student::factory()->create(['user_id' => $user->id, 'updated_at' => now()]);
+        $user = User::factory()->createOne();
+        Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()->subDay()]);
+        $newestStudent = Student::factory()->createOne(['user_id' => $user->id, 'updated_at' => now()]);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
@@ -55,7 +55,7 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testItSendsTheTimezonesAcceptedByValidation(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
@@ -67,14 +67,14 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testItSendsTheNextLessonOfEachStudent(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
-        $event = Event::factory()->withoutAfterCreating()->create([
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
+        $event = Event::factory()->withoutAfterCreating()->createOne([
             'user_id' => $user->id,
             'starts_at' => now()->addDay(),
             'ends_at' => now()->addDay()->addHour(),
         ]);
-        Lesson::factory()->create(['event_id' => $event->id, 'student_id' => $student->id, 'status' => LessonStatus::Planned]);
+        Lesson::factory()->createOne(['event_id' => $event->id, 'student_id' => $student->id, 'status' => LessonStatus::Planned]);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');
@@ -86,8 +86,8 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testItSendsSelectedStudentIdFromQuery(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage("/teacher/students?student={$student->id}");
@@ -99,7 +99,7 @@ final class ListStudentsControllerTest extends FeatureTestCase
     public function testSelectedStudentIdIsNullWithoutQuery(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/teacher/students');

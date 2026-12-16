@@ -28,8 +28,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItForbidsPlanningTimeOff(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/plan");
@@ -45,9 +45,9 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItForbidsPlanningLessonOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->create(['user_id' => $otherUser->id]);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->createOne(['user_id' => $otherUser->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/plan");
@@ -71,8 +71,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItForbidsPlanningCancelledLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Cancelled])->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Cancelled])->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/plan");
@@ -96,8 +96,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItForbidsPlanningPlannedLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/plan");
@@ -117,8 +117,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItForbidsPlanningPastLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('2000-01-01 00:00:00'),
         ]);
@@ -145,8 +145,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItPlansLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
         ]);
@@ -184,14 +184,14 @@ final class PlanEventControllerTest extends FeatureTestCase
                 ),
             )
             ->andReturn('https://meet.google.com/abc-defg-hij');
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = Event::factory()
             ->hasLesson([
                 'status' => LessonStatus::Requested,
                 'google_event_id' => 'google-event-id',
                 'meeting_url' => null,
             ])
-            ->create([
+            ->createOne([
                 'user_id' => $googleAccount->user_id,
                 'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
             ]);
@@ -210,8 +210,8 @@ final class PlanEventControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Requested])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
         ]);

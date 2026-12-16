@@ -18,10 +18,10 @@ final class DeleteGoogleCalendarEventJobTest extends FeatureTestCase
     {
         // Arrange
         $calendarGateway = $this->spy(CalendarGateway::class);
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = Event::factory()
             ->hasLesson(['status' => LessonStatus::Cancelled, 'google_event_id' => 'google-event-id'])
-            ->create(['user_id' => $googleAccount->user_id]);
+            ->createOne(['user_id' => $googleAccount->user_id]);
 
         // Act
         $this->app->make(Dispatcher::class)->dispatch(new DeleteGoogleCalendarEventJob($event));

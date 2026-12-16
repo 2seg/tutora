@@ -25,7 +25,7 @@ final class ShowLoginControllerTest extends FeatureTestCase
     public function testSignedInUserIsRedirectedToDashboard(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->getInertiaPage('/login');

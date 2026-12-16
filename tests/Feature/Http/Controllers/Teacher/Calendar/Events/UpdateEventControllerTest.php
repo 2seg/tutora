@@ -27,9 +27,9 @@ final class UpdateEventControllerTest extends FeatureTestCase
     public function testItForbidsUpdatingEventOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->create(['user_id' => $otherUser->id]);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->createOne(['user_id' => $otherUser->id]);
         $data = ['title' => 'Modified Event Title'];
 
         // Act
@@ -54,8 +54,8 @@ final class UpdateEventControllerTest extends FeatureTestCase
     public function testItForbidsUpdatingPastLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->createOne([
             'user_id' => $user->id,
             'starts_at' => '2000-01-01 00:00:00',
         ]);
@@ -83,8 +83,8 @@ final class UpdateEventControllerTest extends FeatureTestCase
     public function testItUpdatesLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::now()->addWeek(),
         ]);
@@ -113,8 +113,8 @@ final class UpdateEventControllerTest extends FeatureTestCase
     {
         // Arrange
         $calendarGateway = $this->spy(CalendarGateway::class);
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
-        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->create([
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->createOne([
             'user_id' => $googleAccount->user_id,
             'starts_at' => CarbonImmutable::now()->addWeek(),
         ]);
@@ -137,8 +137,8 @@ final class UpdateEventControllerTest extends FeatureTestCase
     public function testItUpdatesTimeOff(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne([
             'user_id' => $user->id,
             'starts_at' => '2000-01-01 00:00:00',
             'ends_at' => '2000-01-02 00:00:00',
@@ -170,8 +170,8 @@ final class UpdateEventControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['title' => 'Event Title'])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::now()->addWeek(),
         ]);

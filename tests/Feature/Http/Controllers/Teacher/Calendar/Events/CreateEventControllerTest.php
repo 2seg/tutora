@@ -26,7 +26,7 @@ final class CreateEventControllerTest extends FeatureTestCase
     public function testItStoresATimeOffEvent(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $data = [
             'type' => 'time_off',
             'starts_at' => '2000-01-01 00:00:00',
@@ -46,8 +46,8 @@ final class CreateEventControllerTest extends FeatureTestCase
     public function testItStoresALessonEvent(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $user->id]);
         $data = [
             'type' => 'lesson',
             'starts_at' => '2000-01-01 00:00:00',
@@ -70,8 +70,8 @@ final class CreateEventControllerTest extends FeatureTestCase
     public function testItAddsANewLessonToTheGoogleCalendar(): void
     {
         // Arrange
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
-        $student = Student::factory()->create(['user_id' => $googleAccount->user_id]);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
+        $student = Student::factory()->createOne(['user_id' => $googleAccount->user_id]);
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('createEvent')
             ->andReturn(new CreatedCalendarEventData('google-event-id', 'https://meet.google.com/abc-defg-hij')));
@@ -98,9 +98,9 @@ final class CreateEventControllerTest extends FeatureTestCase
     public function testItForbidsALessonForAnotherUsersStudent(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $student = Student::factory()->create(['user_id' => $otherUser->id]);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $student = Student::factory()->createOne(['user_id' => $otherUser->id]);
         $data = [
             'type' => 'lesson',
             'starts_at' => '2000-01-01 00:00:00',
@@ -121,7 +121,7 @@ final class CreateEventControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
         $data = [
             'type' => 'time_off',
             'starts_at' => '2000-01-01 00:00:00',

@@ -30,7 +30,7 @@ final class CreateStudentControllerTest extends FeatureTestCase
     public function testItStoresAStudentForTheAuthenticatedUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->post('/teacher/students', self::VALID_DATA);
@@ -50,7 +50,7 @@ final class CreateStudentControllerTest extends FeatureTestCase
     public function testItStoresAStudentWithoutEmail(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->post('/teacher/students', ['email' => ''] + self::VALID_DATA);
@@ -63,8 +63,8 @@ final class CreateStudentControllerTest extends FeatureTestCase
     public function testItRejectsADuplicateEmail(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        Student::factory()->create(['email' => self::VALID_DATA['email']]);
+        $user = User::factory()->createOne();
+        Student::factory()->createOne(['email' => self::VALID_DATA['email']]);
 
         // Act
         $actual = $this->actingAs($user)->post('/teacher/students', self::VALID_DATA);
@@ -77,7 +77,7 @@ final class CreateStudentControllerTest extends FeatureTestCase
     public function testItRejectsMissingFields(): void
     {
         // Arrange
-        $user = User::factory()->create();
+        $user = User::factory()->createOne();
 
         // Act
         $actual = $this->actingAs($user)->post('/teacher/students');

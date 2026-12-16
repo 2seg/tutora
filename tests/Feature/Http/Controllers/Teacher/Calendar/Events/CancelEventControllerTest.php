@@ -26,8 +26,8 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItForbidsCancellingOfTimeOff(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->timeOff()->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->timeOff()->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/cancel");
@@ -43,9 +43,9 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItForbidsCancellingLessonOfAnotherUser(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $otherUser = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create(['user_id' => $otherUser->id]);
+        $user = User::factory()->createOne();
+        $otherUser = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne(['user_id' => $otherUser->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/cancel");
@@ -69,8 +69,8 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItForbidsCancellingCancelledLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Cancelled])->create(['user_id' => $user->id]);
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Cancelled])->createOne(['user_id' => $user->id]);
 
         // Act
         $actual = $this->actingAs($user)->patch("/teacher/calendar/events/{$event->id}/cancel");
@@ -90,8 +90,8 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItForbidsCancellingPastLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('2000-01-01 00:00:00'),
         ]);
@@ -118,8 +118,8 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItCancelsLesson(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
         ]);
@@ -147,10 +147,10 @@ final class CancelEventControllerTest extends FeatureTestCase
     {
         // Arrange
         $calendarGateway = $this->spy(CalendarGateway::class);
-        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $googleAccount = GoogleAccount::factory()->createOne(['calendar_id' => 'lessons-calendar']);
         $event = Event::factory()
             ->hasLesson(['status' => LessonStatus::Planned, 'google_event_id' => 'google-event-id'])
-            ->create([
+            ->createOne([
                 'user_id' => $googleAccount->user_id,
                 'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
             ]);
@@ -168,8 +168,8 @@ final class CancelEventControllerTest extends FeatureTestCase
     public function testItRedirectsBackToTheDisplayedWeek(): void
     {
         // Arrange
-        $user = User::factory()->create();
-        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->create([
+        $user = User::factory()->createOne();
+        $event = Event::factory()->hasLesson(['status' => LessonStatus::Planned])->createOne([
             'user_id' => $user->id,
             'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
         ]);

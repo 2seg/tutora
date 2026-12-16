@@ -24,7 +24,7 @@ final class AvailabilitySeeder extends Seeder
         $user = User::query()->firstOrFail();
 
         foreach (self::AVAILABILITIES as $availability) {
-            Availability::factory()->create([
+            Availability::factory()->createOne([
                 'user_id' => $user->id,
                 'day_of_week' => $availability[0],
                 'start_time' => $availability[1],
