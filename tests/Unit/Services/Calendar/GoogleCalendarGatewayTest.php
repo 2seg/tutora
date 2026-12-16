@@ -307,7 +307,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     }
 
     #[DataProvider('missingEventStatusCodes')]
-    public function testItIgnoresAnEventThatNoLongerExists(int $status): void
+    public function testItIgnoresTheUpdateOfAnEventThatNoLongerExists(int $status): void
     {
         // Arrange
         $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
@@ -345,6 +345,63 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         $this->updateEvent($this->makeCalendarEvent());
     }
 
+    public function testItDeletesAnEventWithoutNotifyingAttendees(): void
+    {
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond([], 204);
+
+        // Act
+        $this->deleteEvent();
+
+        // Assert
+        $this->assertSame('DELETE', $this->lastRequest()->getMethod());
+        $this->assertSame(
+            '/calendar/v3/calendars/lessons-calendar/events/google-event-id',
+            $this->lastRequest()->getUri()->getPath(),
+        );
+        $this->assertSame('sendUpdates=none', $this->lastRequest()->getUri()->getQuery());
+    }
+
+    #[DataProvider('missingEventStatusCodes')]
+    public function testItIgnoresTheDeletionOfAnEventThatNoLongerExists(int $status): void
+    {
+        // Assert
+        $this->expectNotToPerformAssertions();
+
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['error' => ['code' => $status]], $status);
+
+        // Act
+        $this->deleteEvent();
+    }
+
+    public function testItFailsToDeleteAnEventWhenGoogleRejectsIt(): void
+    {
+        // Assert
+        $this->expectException(GoogleServiceException::class);
+
+        // Arrange
+        $this->willRespond(['access_token' => 'access-token', 'expires_in' => 3600]);
+        $this->willRespond(['error' => ['code' => 403]], 403);
+
+        // Act
+        $this->deleteEvent();
+    }
+
+    public function testItFailsToDeleteAnEventWhenTheAccessHasExpired(): void
+    {
+        // Assert
+        $this->expectException(CalendarConnectionFailed::class);
+
+        // Arrange
+        $this->willRespond(['error' => 'invalid_grant'], 400);
+
+        // Act
+        $this->deleteEvent();
+    }
+
     public function testItRevokesTheRefreshToken(): void
     {
         // Arrange
@@ -369,6 +426,11 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     private function updateEvent(CalendarEventData $calendarEvent): ?string
     {
         return $this->gateway->updateEvent('refresh-token', 'lessons-calendar', 'google-event-id', $calendarEvent);
+    }
+
+    private function deleteEvent(): void
+    {
+        $this->gateway->deleteEvent('refresh-token', 'lessons-calendar', 'google-event-id');
     }
 
     private function makeCalendarEvent(
