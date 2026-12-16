@@ -13,6 +13,8 @@ Laravel 13 + Inertia/Vue 3 app, run locally with Laravel Sail.
 - Write tests for new features.
 
 ## Tests
+- Unit tests live in `tests/Unit` and extend `UnitTestCase`.
+- Feature tests live in `tests/Feature` and extend `FeatureTestCase`.
 - Backend (PHPUnit): `./vendor/bin/sail artisan test`
 - Single backend test: `./vendor/bin/sail artisan test --filter=<TestName>`
 - Frontend (Vitest): `./vendor/bin/sail npm test`
