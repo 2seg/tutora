@@ -23,13 +23,13 @@ final readonly class CreateGoogleCalendarEventAction
     public function handle(Event $event): void
     {
         $lesson = $event->lesson;
-        $googleAccount = $this->googleAccountRepository->findFromUser($event->user);
+        $googleAccount = $this->googleAccountRepository->findWithChosenCalendarFromUser($event->user);
 
         if ($lesson === null || $lesson->status === LessonStatus::Cancelled) {
             return;
         }
 
-        if ($googleAccount?->calendar_id === null) {
+        if ($googleAccount === null) {
             return;
         }
 

@@ -47,6 +47,45 @@ final class EloquentGoogleAccountRepositoryTest extends FeatureTestCase
         $this->assertNull($actual);
     }
 
+    public function testItFindsTheGoogleAccountWithAChosenCalendar(): void
+    {
+        // Arrange
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $user = User::query()->findOrFail($googleAccount->user_id);
+
+        // Act
+        $actual = $this->googleAccountRepository->findWithChosenCalendarFromUser($user);
+
+        // Assert
+        $this->assertTrue($googleAccount->is($actual));
+    }
+
+    public function testItDoesNotFindAGoogleAccountWithoutAChosenCalendar(): void
+    {
+        // Arrange
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => null]);
+        $user = User::query()->findOrFail($googleAccount->user_id);
+
+        // Act
+        $actual = $this->googleAccountRepository->findWithChosenCalendarFromUser($user);
+
+        // Assert
+        $this->assertNull($actual);
+    }
+
+    public function testItDoesNotFindTheChosenCalendarOfAnotherUser(): void
+    {
+        // Arrange
+        $user = User::factory()->create();
+        GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+
+        // Act
+        $actual = $this->googleAccountRepository->findWithChosenCalendarFromUser($user);
+
+        // Assert
+        $this->assertNull($actual);
+    }
+
     public function testItGetsTheGoogleAccountOfTheUser(): void
     {
         // Arrange

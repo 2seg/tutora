@@ -11,6 +11,8 @@ interface GoogleAccountRepository
 {
     public function findFromUser(User $user): ?GoogleAccount;
 
+    public function findWithChosenCalendarFromUser(User $user): ?GoogleAccount;
+
     public function getFromUser(User $user): GoogleAccount;
 
     public function storeForUser(User $user, string $refreshToken): void;
