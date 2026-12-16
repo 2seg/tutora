@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Teacher\Calendar\Events;
 
+use App\Actions\Event\CancelEventAction;
 use App\Models\Event;
-use App\Repositories\Event\EventRepository;
 use Illuminate\Contracts\Auth\Access\Gate;
 use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Http\RedirectResponse;
@@ -17,14 +17,14 @@ final readonly class CancelEventController
         private Gate $gate,
         private Redirector $redirector,
         private UrlGenerator $urlGenerator,
-        private EventRepository $eventRepository,
+        private CancelEventAction $cancelEvent,
     ) {}
 
     public function __invoke(Event $event): RedirectResponse
     {
         $this->gate->authorize('cancel', $event);
 
-        $this->eventRepository->cancel($event);
+        $this->cancelEvent->handle($event);
 
         return $this->redirector->back(fallback: $this->urlGenerator->route('teacher.calendar.show'));
     }

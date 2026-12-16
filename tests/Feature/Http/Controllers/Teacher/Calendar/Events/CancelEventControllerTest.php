@@ -6,7 +6,9 @@ namespace Tests\Feature\Http\Controllers\Teacher\Calendar\Events;
 
 use App\Enums\LessonStatus;
 use App\Models\Event;
+use App\Models\GoogleAccount;
 use App\Models\User;
+use App\Services\Calendar\CalendarGateway;
 use Carbon\CarbonImmutable;
 use Tests\Feature\FeatureTestCase;
 
@@ -139,6 +141,28 @@ final class CancelEventControllerTest extends FeatureTestCase
             'event_id' => $event->id,
             'status' => LessonStatus::Cancelled,
         ]);
+    }
+
+    public function testItDeletesTheLessonFromTheGoogleCalendar(): void
+    {
+        // Arrange
+        $calendarGateway = $this->spy(CalendarGateway::class);
+        $googleAccount = GoogleAccount::factory()->create(['calendar_id' => 'lessons-calendar']);
+        $event = Event::factory()
+            ->hasLesson(['status' => LessonStatus::Planned, 'google_event_id' => 'google-event-id'])
+            ->create([
+                'user_id' => $googleAccount->user_id,
+                'starts_at' => CarbonImmutable::parse('3000-01-01 00:00:00'),
+            ]);
+
+        // Act
+        $this->actingAs(User::query()->findOrFail($googleAccount->user_id))
+            ->patch("/teacher/calendar/events/{$event->id}/cancel");
+
+        // Assert
+        $calendarGateway->shouldHaveReceived('deleteEvent')
+            ->once()
+            ->with($googleAccount->refresh_token, 'lessons-calendar', 'google-event-id');
     }
 
     public function testItRedirectsBackToTheDisplayedWeek(): void

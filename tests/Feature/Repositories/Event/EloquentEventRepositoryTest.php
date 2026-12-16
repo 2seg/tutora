@@ -411,6 +411,18 @@ final class EloquentEventRepositoryTest extends FeatureTestCase
         ]);
     }
 
+    public function testItUnlinksALessonFromItsCalendarEvent(): void
+    {
+        // Arrange
+        $event = Event::factory()->hasLesson(['google_event_id' => 'google-event-id'])->create();
+
+        // Act
+        $this->eventRepository->unlinkFromCalendarEvent($event);
+
+        // Assert
+        $this->assertDatabaseHas('lessons', ['event_id' => $event->id, 'google_event_id' => null]);
+    }
+
     public function testItUpdatesTheMeetingUrlOfALesson(): void
     {
         // Arrange
