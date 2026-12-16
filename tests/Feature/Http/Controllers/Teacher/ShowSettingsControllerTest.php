@@ -79,6 +79,7 @@ final class ShowSettingsControllerTest extends FeatureTestCase
         $this->mock(CalendarGateway::class, fn(MockInterface $gateway) => $gateway
             ->shouldReceive('getOwnedCalendars')
             ->once()
+            ->with($googleAccount->refresh_token)
             ->andReturn(new Collection([new CalendarData('lessons-calendar', 'Lessons')])));
 
         // Act

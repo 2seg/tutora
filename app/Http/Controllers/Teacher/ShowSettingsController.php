@@ -30,7 +30,7 @@ final readonly class ShowSettingsController
             'isGoogleConnected' => true,
             'selectedCalendarId' => $googleAccount->calendar_id,
             'calendars' => $this->inertia->defer(
-                fn() => $this->calendarGateway->getOwnedCalendars($googleAccount),
+                fn() => $this->calendarGateway->getOwnedCalendars($googleAccount->refresh_token),
                 rescue: true,
             ),
         ]);

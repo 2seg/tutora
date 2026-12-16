@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Event;
 
+use App\Data\Calendar\CreatedCalendarEventData;
 use App\Data\Event\CreateEventData;
 use App\Data\Event\UpdateEventData;
 use App\Models\Event;
@@ -19,7 +20,9 @@ interface EventRepository
     /** @return Collection<int, Event> */
     public function getTodayLessonsFromUser(User $user): Collection;
 
-    public function storeForUser(User $user, CreateEventData $createEventData): void;
+    public function storeForUser(User $user, CreateEventData $createEventData): Event;
+
+    public function linkToCalendarEvent(Event $event, CreatedCalendarEventData $calendarEvent): void;
 
     public function update(Event $event, UpdateEventData $updateEventData): void;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Event;
 
+use App\Data\Calendar\CreatedCalendarEventData;
 use App\Data\Event\CreateEventData;
 use App\Data\Event\UpdateEventData;
 use App\Enums\EventType;
@@ -35,9 +36,9 @@ final class EloquentEventRepository implements EventRepository
             ->get();
     }
 
-    public function storeForUser(User $user, CreateEventData $createEventData): void
+    public function storeForUser(User $user, CreateEventData $createEventData): Event
     {
-        $user->getConnection()->transaction(function () use ($user, $createEventData) {
+        return $user->getConnection()->transaction(function () use ($user, $createEventData): Event {
             $event = $user->events()->create([
                 'type' => $createEventData->type,
                 'starts_at' => $createEventData->startsAt,
@@ -51,7 +52,17 @@ final class EloquentEventRepository implements EventRepository
                     'title' => $createEventData->createLessonData->title,
                 ]);
             }
+
+            return $event;
         });
+    }
+
+    public function linkToCalendarEvent(Event $event, CreatedCalendarEventData $calendarEvent): void
+    {
+        $event->lesson->update([
+            'google_event_id' => $calendarEvent->id,
+            'meeting_url' => $calendarEvent->meetingUrl,
+        ]);
     }
 
     public function update(Event $event, UpdateEventData $updateEventData): void

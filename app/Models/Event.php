@@ -10,6 +10,7 @@ use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
@@ -23,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
  * @property-read Lesson|null $lesson
+ * @property-read User $user
  */
 final class Event extends Model
 {
@@ -45,6 +47,12 @@ final class Event extends Model
         'ends_at' => 'datetime',
         'deleted_at' => 'datetime',
     ];
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /** @return HasOne<Lesson, $this> */
     public function lesson(): HasOne

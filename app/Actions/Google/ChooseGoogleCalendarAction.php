@@ -20,7 +20,7 @@ final readonly class ChooseGoogleCalendarAction
     {
         $googleAccount = $this->googleAccountRepository->getFromUser($user);
 
-        if (!$this->calendarGateway->getOwnedCalendars($googleAccount)->contains('id', $calendarId)) {
+        if (!$this->calendarGateway->getOwnedCalendars($googleAccount->refresh_token)->contains('id', $calendarId)) {
             throw new UnknownCalendar();
         }
 

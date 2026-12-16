@@ -76,5 +76,12 @@ return [
             'join_meeting' => 'Join meeting',
             'open_in_calendar' => 'Open in calendar',
         ],
+        'google_event' => [
+            'open_in_tutora' => 'Open in Tutora: :url',
+            'student' => 'Student: :name',
+            'email' => 'Email: :email',
+            'phone' => 'Phone: :phone',
+            'status' => 'Status: :status',
+        ],
     ],
 ];

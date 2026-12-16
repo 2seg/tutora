@@ -19,7 +19,7 @@ final readonly class DisconnectGoogleAccountAction
     {
         $googleAccount = $this->googleAccountRepository->getFromUser($user);
 
-        $this->calendarGateway->revokeAccess($googleAccount);
+        $this->calendarGateway->revokeAccess($googleAccount->refresh_token);
         $this->googleAccountRepository->delete($googleAccount);
     }
 }
