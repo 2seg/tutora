@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Google;
 
+use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Repositories\Event\EventRepository;
 use App\Repositories\GoogleAccount\GoogleAccountRepository;
@@ -22,17 +23,20 @@ final readonly class CreateGoogleCalendarEventAction
     public function handle(Event $event): void
     {
         $lesson = $event->lesson;
-        $color = $lesson?->status->googleCalendarEventColor();
         $googleAccount = $this->googleAccountRepository->findFromUser($event->user);
 
-        if ($lesson === null || $color === null || $googleAccount?->calendar_id === null) {
+        if ($lesson === null || $lesson->status === LessonStatus::Cancelled) {
+            return;
+        }
+
+        if ($googleAccount?->calendar_id === null) {
             return;
         }
 
         $createdEvent = $this->calendarGateway->createEvent(
             $googleAccount->refresh_token,
             $googleAccount->calendar_id,
-            $this->lessonCalendarEventBuilder->build($event, $lesson, $color),
+            $this->lessonCalendarEventBuilder->build($event, $lesson),
         );
 
         $this->eventRepository->linkToCalendarEvent($event, $createdEvent);

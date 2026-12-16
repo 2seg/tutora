@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Tests\Unit\Services\Calendar;
 
 use App\Data\Calendar\CalendarData;
+use App\Data\Calendar\CalendarEventData;
 use App\Data\Calendar\CreatedCalendarEventData;
-use App\Data\Calendar\GoogleCalendarEventData;
-use App\Enums\GoogleCalendarEventColor;
+use App\Enums\LessonStatus;
 use App\Exceptions\CalendarConnectionFailed;
 use App\Services\Calendar\GoogleCalendarGateway;
+use App\Services\Calendar\GoogleEventFactory;
 use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
 use GuzzleHttp\Client as HttpClient;
@@ -46,7 +47,7 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
         ]);
         $client->setHttpClient(new HttpClient(['handler' => $handlerStack, 'http_errors' => false]));
 
-        $this->gateway = new GoogleCalendarGateway($client);
+        $this->gateway = new GoogleCalendarGateway($client, new GoogleEventFactory());
     }
 
     /** @return iterable<string, array{array<string, string>}> */
@@ -267,14 +268,14 @@ final class GoogleCalendarGatewayTest extends UnitTestCase
     private function makeCalendarEvent(
         ?string $attendeeEmail = 'student@example.com',
         bool $withMeeting = false,
-    ): GoogleCalendarEventData {
-        return new GoogleCalendarEventData(
+    ): CalendarEventData {
+        return new CalendarEventData(
             title: 'English lesson',
             startsAt: CarbonImmutable::parse('2026-12-16 10:00:00', 'Europe/Paris'),
             endsAt: CarbonImmutable::parse('2026-12-16 11:00:00', 'Europe/Paris'),
             description: 'Lesson details',
             attendeeEmail: $attendeeEmail,
-            color: GoogleCalendarEventColor::Grape,
+            status: LessonStatus::Requested,
             withMeeting: $withMeeting,
         );
     }

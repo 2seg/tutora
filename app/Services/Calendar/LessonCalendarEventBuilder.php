@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Calendar;
 
-use App\Data\Calendar\GoogleCalendarEventData;
-use App\Enums\GoogleCalendarEventColor;
+use App\Data\Calendar\CalendarEventData;
 use App\Enums\LessonStatus;
 use App\Models\Event;
 use App\Models\Lesson;
@@ -19,15 +18,15 @@ final readonly class LessonCalendarEventBuilder
         private Translator $translator,
     ) {}
 
-    public function build(Event $event, Lesson $lesson, GoogleCalendarEventColor $color): GoogleCalendarEventData
+    public function build(Event $event, Lesson $lesson): CalendarEventData
     {
-        return new GoogleCalendarEventData(
+        return new CalendarEventData(
             title: $lesson->title,
             startsAt: $event->starts_at->toImmutable(),
             endsAt: $event->ends_at->toImmutable(),
             description: $this->describe($event, $lesson),
             attendeeEmail: $lesson->student->email,
-            color: $color,
+            status: $lesson->status,
             withMeeting: $lesson->status === LessonStatus::Planned,
         );
     }
