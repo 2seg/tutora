@@ -307,7 +307,7 @@ final class CreateEventRequestTest extends UnitTestCase
         $this->assertSame(EventType::Lesson, $actual->type);
         $this->assertSame('2000-01-01 00:00:00', $actual->startsAt->toDateTimeString());
         $this->assertSame('2010-01-01 00:00:00', $actual->endsAt->toDateTimeString());
-        $this->assertSame(LessonStatus::Planned, $actual->createLessonData->status);
+        $this->assertSame(LessonStatus::Planned, $actual->createLessonData?->status);
         $this->assertSame(1, $actual->createLessonData->studentId);
         $this->assertSame('Event Title', $actual->createLessonData->title);
     }

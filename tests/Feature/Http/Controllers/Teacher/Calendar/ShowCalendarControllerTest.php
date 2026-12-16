@@ -161,7 +161,7 @@ final class ShowCalendarControllerTest extends FeatureTestCase
 
         // Assert
         $actual->assertJsonCount(2, 'props.availabilities');
-        $actual->assertJsonPath('props.availabilities.0.id', $availabilities->first()->id);
+        $actual->assertJsonPath('props.availabilities.0.id', $availabilities->firstOrFail()->id);
     }
 
     public function testItSendsSelectedEventIdFromQuery(): void
@@ -218,6 +218,6 @@ final class ShowCalendarControllerTest extends FeatureTestCase
 
         // Assert
         $actual->assertJsonCount(2, 'props.students');
-        $actual->assertJsonPath('props.students.0.id', $students->first()->id);
+        $actual->assertJsonPath('props.students.0.id', $students->firstOrFail()->id);
     }
 }

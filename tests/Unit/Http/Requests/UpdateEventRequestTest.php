@@ -233,8 +233,8 @@ final class UpdateEventRequestTest extends UnitTestCase
         $actual = $this->updateEventRequest->toEventData();
 
         // Assert
-        $this->assertSame('2000-01-01 00:00:00', $actual->startsAt->toDateTimeString());
-        $this->assertSame('2010-01-01 00:00:00', $actual->endsAt->toDateTimeString());
+        $this->assertSame('2000-01-01 00:00:00', $actual->startsAt?->toDateTimeString());
+        $this->assertSame('2010-01-01 00:00:00', $actual->endsAt?->toDateTimeString());
         $this->assertNull($actual->lessonTitle);
     }
 

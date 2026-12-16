@@ -40,7 +40,7 @@ final class CreateEventControllerTest extends FeatureTestCase
         $user->refresh();
         $actual->assertRedirect('/teacher/calendar');
         $this->assertCount(1, $user->events);
-        $this->assertNull($user->events->first()->lesson);
+        $this->assertNull($user->events->firstOrFail()->lesson);
     }
 
     public function testItStoresALessonEvent(): void
@@ -64,7 +64,7 @@ final class CreateEventControllerTest extends FeatureTestCase
         $user->refresh();
         $actual->assertRedirect('/teacher/calendar');
         $this->assertCount(1, $user->events);
-        $this->assertNotNull($user->events->first()->lesson);
+        $this->assertNotNull($user->events->firstOrFail()->lesson);
     }
 
     public function testItAddsANewLessonToTheGoogleCalendar(): void
