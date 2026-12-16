@@ -65,6 +65,11 @@ final class EloquentEventRepository implements EventRepository
         ]);
     }
 
+    public function unlinkFromCalendarEvent(Event $event): void
+    {
+        $event->lesson->update(['google_event_id' => null]);
+    }
+
     public function updateMeetingUrl(Event $event, string $meetingUrl): void
     {
         $event->lesson->update(['meeting_url' => $meetingUrl]);

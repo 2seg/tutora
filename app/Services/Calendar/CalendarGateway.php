@@ -31,5 +31,7 @@ interface CalendarGateway
         CalendarEventData $calendarEvent,
     ): ?string;
 
+    public function deleteEvent(string $refreshToken, string $calendarId, string $eventId): void;
+
     public function revokeAccess(string $refreshToken): void;
 }

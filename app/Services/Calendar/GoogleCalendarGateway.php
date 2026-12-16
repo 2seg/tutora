@@ -89,7 +89,7 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
                 ['conferenceDataVersion' => 1, 'sendUpdates' => 'none'],
             );
         } catch (GoogleServiceException $exception) {
-            if (in_array($exception->getCode(), self::MISSING_EVENT_STATUS_CODES, true)) {
+            if ($this->isMissingEvent($exception)) {
                 return null;
             }
 
@@ -97,6 +97,19 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         }
 
         return $updatedEvent->getHangoutLink();
+    }
+
+    public function deleteEvent(string $refreshToken, string $calendarId, string $eventId): void
+    {
+        $calendarService = $this->getCalendarServiceFor($refreshToken);
+
+        try {
+            $calendarService->events->delete($calendarId, $eventId, ['sendUpdates' => 'none']);
+        } catch (GoogleServiceException $exception) {
+            if (!$this->isMissingEvent($exception)) {
+                throw $exception;
+            }
+        }
     }
 
     public function revokeAccess(string $refreshToken): void
@@ -108,6 +121,11 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
     private function hasGrantedEveryScope(array $token): bool
     {
         return array_diff(self::SCOPES, explode(' ', $token['scope'] ?? '')) === [];
+    }
+
+    private function isMissingEvent(GoogleServiceException $exception): bool
+    {
+        return in_array($exception->getCode(), self::MISSING_EVENT_STATUS_CODES, true);
     }
 
     private function getCalendarServiceFor(string $refreshToken): GoogleCalendar
