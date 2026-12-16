@@ -18,7 +18,7 @@ final class InertiaExceptionTest extends UnitTestCase
 {
     private const int STATUS_CODE = Response::HTTP_I_AM_A_TEAPOT;
 
-    private readonly ResponseFactory|MockInterface $inertia;
+    private readonly ResponseFactory&MockInterface $inertia;
 
     protected function setUp(): void
     {

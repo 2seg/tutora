@@ -18,8 +18,8 @@ use Tests\Unit\UnitTestCase;
 
 final class ConnectGoogleAccountActionTest extends UnitTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
-    private readonly GoogleAccountRepository|MockInterface $googleAccountRepository;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
+    private readonly GoogleAccountRepository&MockInterface $googleAccountRepository;
     private readonly Store $session;
     private readonly ConnectGoogleAccountAction $connectGoogleAccount;
 

@@ -21,7 +21,7 @@ use Tests\Unit\UnitTestCase;
 
 final class EventPolicyTest extends UnitTestCase
 {
-    private readonly StudentRepository|MockInterface $studentRepository;
+    private readonly StudentRepository&MockInterface $studentRepository;
     private readonly EventPolicy $eventPolicy;
 
     protected function setUp(): void

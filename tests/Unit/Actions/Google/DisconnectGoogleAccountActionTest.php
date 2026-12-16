@@ -15,8 +15,8 @@ use Tests\Unit\UnitTestCase;
 
 final class DisconnectGoogleAccountActionTest extends UnitTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
-    private readonly GoogleAccountRepository|MockInterface $googleAccountRepository;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
+    private readonly GoogleAccountRepository&MockInterface $googleAccountRepository;
     private readonly DisconnectGoogleAccountAction $disconnectGoogleAccount;
 
     protected function setUp(): void

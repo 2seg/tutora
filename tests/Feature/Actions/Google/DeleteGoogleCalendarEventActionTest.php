@@ -15,7 +15,7 @@ use Tests\Feature\FeatureTestCase;
 
 final class DeleteGoogleCalendarEventActionTest extends FeatureTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
 
     protected function setUp(): void
     {

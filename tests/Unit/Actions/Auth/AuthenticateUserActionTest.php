@@ -14,8 +14,8 @@ use Tests\Unit\UnitTestCase;
 
 final class AuthenticateUserActionTest extends UnitTestCase
 {
-    private readonly StatefulGuard|MockInterface $guard;
-    private readonly Session|MockInterface $session;
+    private readonly StatefulGuard&MockInterface $guard;
+    private readonly Session&MockInterface $session;
     private readonly AuthenticateUserAction $authenticateUser;
 
     protected function setUp(): void

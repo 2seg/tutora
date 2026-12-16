@@ -15,8 +15,8 @@ use Tests\Unit\UnitTestCase;
 
 final class PlanEventActionTest extends UnitTestCase
 {
-    private readonly EventRepository|MockInterface $eventRepository;
-    private readonly Dispatcher|MockInterface $dispatcher;
+    private readonly EventRepository&MockInterface $eventRepository;
+    private readonly Dispatcher&MockInterface $dispatcher;
     private readonly PlanEventAction $planEvent;
 
     protected function setUp(): void

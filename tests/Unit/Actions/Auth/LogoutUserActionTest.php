@@ -13,8 +13,8 @@ use Tests\Unit\UnitTestCase;
 
 final class LogoutUserActionTest extends UnitTestCase
 {
-    private readonly StatefulGuard|MockInterface $guard;
-    private readonly Session|MockInterface $session;
+    private readonly StatefulGuard&MockInterface $guard;
+    private readonly Session&MockInterface $session;
     private readonly LogoutUserAction $logoutUser;
 
     protected function setUp(): void

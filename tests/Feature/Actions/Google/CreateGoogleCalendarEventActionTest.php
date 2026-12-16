@@ -18,7 +18,7 @@ use Tests\Feature\FeatureTestCase;
 
 final class CreateGoogleCalendarEventActionTest extends FeatureTestCase
 {
-    private readonly CalendarGateway|MockInterface $calendarGateway;
+    private readonly CalendarGateway&MockInterface $calendarGateway;
 
     protected function setUp(): void
     {
