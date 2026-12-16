@@ -11,6 +11,7 @@ use App\Exceptions\CalendarConnectionFailed;
 use Google\Client as GoogleClient;
 use Google\Service\Calendar as GoogleCalendar;
 use Google\Service\Calendar\CalendarListEntry;
+use Google\Service\Exception as GoogleServiceException;
 use Illuminate\Support\Collection;
 
 final readonly class GoogleCalendarGateway implements CalendarGateway
@@ -19,6 +20,8 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         GoogleCalendar::CALENDAR_CALENDARLIST_READONLY,
         GoogleCalendar::CALENDAR_EVENTS_OWNED,
     ];
+
+    private const array MISSING_EVENT_STATUS_CODES = [404, 410];
 
     public function __construct(
         private GoogleClient $client,
@@ -68,6 +71,32 @@ final readonly class GoogleCalendarGateway implements CalendarGateway
         );
 
         return new CreatedCalendarEventData($createdEvent->getId(), $createdEvent->getHangoutLink());
+    }
+
+    public function updateEvent(
+        string $refreshToken,
+        string $calendarId,
+        string $eventId,
+        CalendarEventData $calendarEvent,
+    ): ?string {
+        $calendarService = $this->getCalendarServiceFor($refreshToken);
+
+        try {
+            $updatedEvent = $calendarService->events->patch(
+                $calendarId,
+                $eventId,
+                $this->googleEventFactory->make($calendarEvent),
+                ['conferenceDataVersion' => 1, 'sendUpdates' => 'none'],
+            );
+        } catch (GoogleServiceException $exception) {
+            if (in_array($exception->getCode(), self::MISSING_EVENT_STATUS_CODES, true)) {
+                return null;
+            }
+
+            throw $exception;
+        }
+
+        return $updatedEvent->getHangoutLink();
     }
 
     public function revokeAccess(string $refreshToken): void

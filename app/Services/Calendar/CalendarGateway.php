@@ -24,5 +24,12 @@ interface CalendarGateway
         CalendarEventData $calendarEvent,
     ): CreatedCalendarEventData;
 
+    public function updateEvent(
+        string $refreshToken,
+        string $calendarId,
+        string $eventId,
+        CalendarEventData $calendarEvent,
+    ): ?string;
+
     public function revokeAccess(string $refreshToken): void;
 }
