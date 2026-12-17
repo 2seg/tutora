@@ -20,7 +20,10 @@ final class UpdateGoogleCalendarEventJob implements ShouldQueueAfterCommit
 
     public bool $deleteWhenMissingModels = true;
 
-    public function __construct(public Event $event) {}
+    public function __construct(public Event $event)
+    {
+        $this->onQueue('calendar');
+    }
 
     public function handle(UpdateGoogleCalendarEventAction $updateGoogleCalendarEvent): void
     {

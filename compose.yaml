@@ -77,7 +77,7 @@ services:
                 WWWGROUP: '${WWWGROUP}'
         image: sail-8.5/app
         entrypoint: [ ]
-        command: php artisan queue:listen --tries=1
+        command: php artisan queue:listen --queue=mail,calendar,default --tries=1
         working_dir: /var/www/html
         user: '${WWWUSER:-1000}:${WWWGROUP:-1000}'
         environment:
