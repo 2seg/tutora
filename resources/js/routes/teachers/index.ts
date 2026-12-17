@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefa
 /**
 * @see \App\Http\Controllers\ShowTeacherController::__invoke
 * @see app/Http/Controllers/ShowTeacherController.php:16
-* @route '/{user}'
+* @route '/your-teacher/{user}'
 */
 export const show = (args: { user: string | { slug: string } } | [user: string | { slug: string } ] | string | { slug: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
@@ -11,13 +11,13 @@ export const show = (args: { user: string | { slug: string } } | [user: string |
 
 show.definition = {
     methods: ["get","head"],
-    url: '/{user}',
+    url: '/your-teacher/{user}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \App\Http\Controllers\ShowTeacherController::__invoke
 * @see app/Http/Controllers/ShowTeacherController.php:16
-* @route '/{user}'
+* @route '/your-teacher/{user}'
 */
 show.url = (args: { user: string | { slug: string } } | [user: string | { slug: string } ] | string | { slug: string }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -50,7 +50,7 @@ show.url = (args: { user: string | { slug: string } } | [user: string | { slug: 
 /**
 * @see \App\Http\Controllers\ShowTeacherController::__invoke
 * @see app/Http/Controllers/ShowTeacherController.php:16
-* @route '/{user}'
+* @route '/your-teacher/{user}'
 */
 show.get = (args: { user: string | { slug: string } } | [user: string | { slug: string } ] | string | { slug: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
@@ -60,7 +60,7 @@ show.get = (args: { user: string | { slug: string } } | [user: string | { slug: 
 /**
 * @see \App\Http\Controllers\ShowTeacherController::__invoke
 * @see app/Http/Controllers/ShowTeacherController.php:16
-* @route '/{user}'
+* @route '/your-teacher/{user}'
 */
 show.head = (args: { user: string | { slug: string } } | [user: string | { slug: string } ] | string | { slug: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
