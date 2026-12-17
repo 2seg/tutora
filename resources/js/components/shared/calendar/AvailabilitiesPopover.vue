@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { Plus, Trash2 } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Form } from '@inertiajs/vue3';
-import { trans } from 'laravel-vue-i18n';
+import { getActiveLanguage, trans } from 'laravel-vue-i18n';
 import { Button } from '@/components/ui/button';
 import TimeInput from '@/components/shared/TimeInput.vue';
 import ResponsivePopover from '@/components/shared/ResponsivePopover.vue';
@@ -14,11 +14,13 @@ type Slot = Omit<Availability, 'id'>;
 const props = defineProps<{ availabilities: Availability[] }>();
 
 const isoWeekDays = [1, 2, 3, 4, 5, 6, 7];
-const weekdayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long', timeZone: 'UTC' });
+const weekdayFormatter = computed(
+    () => new Intl.DateTimeFormat(getActiveLanguage().replace('_', '-'), { weekday: 'long', timeZone: 'UTC' }),
+);
 const mondayOfJanuaryFirst2024 = Date.UTC(2024, 0, 1);
 const millisecondsPerDay = 24 * 60 * 60 * 1000;
 const weekdayName = (isoDay: number) =>
-    weekdayFormatter.format(new Date(mondayOfJanuaryFirst2024 + (isoDay - 1) * millisecondsPerDay));
+    weekdayFormatter.value.format(new Date(mondayOfJanuaryFirst2024 + (isoDay - 1) * millisecondsPerDay));
 
 const open = ref(false);
 const slots = ref<Slot[]>([]);
