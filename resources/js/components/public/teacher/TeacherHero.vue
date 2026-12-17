@@ -13,7 +13,11 @@ const props = defineProps<{
 
 const greetings = [
     { text: 'Bonjour !', speaker: 'student', position: 'top-[6%] -left-[6%] sm:-left-[18%]' },
-    { text: 'Hello there!', speaker: 'teacher', position: 'top-[40%] -right-[6%] sm:-right-[20%] lg:-right-[4%] xl:-right-[16%]' },
+    {
+        text: 'Hello there!',
+        speaker: 'teacher',
+        position: 'top-[40%] -right-[6%] sm:-right-[20%] lg:-right-[4%] xl:-right-[16%]',
+    },
     { text: '¡Hola!', speaker: 'student', position: 'bottom-[8%] -left-[2%] sm:-left-[10%]' },
 ] as const;
 
