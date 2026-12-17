@@ -20,8 +20,13 @@ import GlowingButton from '@/components/public/GlowingButton.vue';
 import { Button } from '@/components/ui/button';
 import { show as showLogin } from '@/routes/auth';
 import { dashboard } from '@/routes/teacher';
+import { show as showTeacher } from '@/routes/teachers';
 
 type Role = 'teach' | 'learn';
+
+const { teacherSlug } = defineProps<{
+    teacherSlug: string | null;
+}>();
 
 const user = usePage().props.auth.user;
 
@@ -85,13 +90,15 @@ const featuresByRole = {
                     <Transition mode="out-in" name="tagline">
                         <GlowingButton :key="selectedRole">
                             <Button
-                                v-if="selectedRole === 'learn'"
+                                v-if="selectedRole === 'learn' && teacherSlug"
+                                as-child
                                 class="h-11 rounded-full px-7 text-base"
                                 size="lg"
-                                type="button"
                             >
-                                {{ $t('home.meet_your_teacher') }}
-                                <ArrowRight />
+                                <Link :href="showTeacher(teacherSlug)">
+                                    {{ $t('home.meet_your_teacher') }}
+                                    <ArrowRight />
+                                </Link>
                             </Button>
                             <Button v-else-if="user" as-child class="h-11 rounded-full px-7 text-base" size="lg">
                                 <Link :href="dashboard()">
