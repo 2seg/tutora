@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Send, ShieldCheck } from '@lucide/vue';
+import { Send } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, reactive, ref } from 'vue';
 import GlowingButton from '@/components/public/GlowingButton.vue';
@@ -89,11 +89,7 @@ function submit(): void {
             />
             <p class="min-h-4 text-xs text-destructive">{{ errors.message }}</p>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-            <span class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <ShieldCheck class="size-4 text-primary" />
-                {{ $t('teacher.contact.protected') }}
-            </span>
+        <div class="flex justify-end sm:col-span-2">
             <GlowingButton>
                 <Button class="h-11 rounded-full px-7 text-base" size="lg" type="submit">
                     {{ $t('teacher.contact.submit') }}

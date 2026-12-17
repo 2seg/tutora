@@ -33,7 +33,6 @@ return [
         'email' => 'Your email',
         'message' => 'Your message',
         'message_placeholder' => 'Hi :name, I\'d like to...',
-        'protected' => 'Protected against spam',
         'submit' => 'Send message',
         'unavailable' => 'Sending messages is not available yet. Please come back very soon!',
         'errors' => [

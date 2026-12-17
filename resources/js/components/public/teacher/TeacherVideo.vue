@@ -34,7 +34,9 @@ onBeforeUnmount(() => clearTimeout(comingSoonTimeout));
 </script>
 
 <template>
-    <div class="video-frame relative mx-auto grid aspect-video w-full max-w-4xl place-items-center overflow-hidden rounded-2xl">
+    <div
+        class="video-frame relative mx-auto grid aspect-video w-full max-w-4xl place-items-center overflow-hidden rounded-2xl"
+    >
         <video
             v-if="videoUrl"
             ref="video"
@@ -47,7 +49,8 @@ onBeforeUnmount(() => clearTimeout(comingSoonTimeout));
         <button
             v-if="!isPlaying"
             :aria-label="$t('teacher.video.play')"
-            class="play-button relative grid size-22 cursor-pointer place-items-center rounded-full bg-white text-primary transition-transform duration-300 hover:scale-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            :class="{ 'opacity-0': isComingSoonVisible }"
+            class="play-button relative grid size-22 cursor-pointer place-items-center rounded-full bg-white text-primary transition duration-300 hover:scale-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             type="button"
             @click="play"
         >

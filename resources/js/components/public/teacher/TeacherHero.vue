@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const greetings = [
     { text: 'Bonjour !', speaker: 'student', position: 'top-[6%] -left-[6%] sm:-left-[18%]' },
-    { text: 'Hello there!', speaker: 'teacher', position: 'top-[40%] -right-[6%] sm:-right-[20%]' },
+    { text: 'Hello there!', speaker: 'teacher', position: 'top-[40%] -right-[6%] sm:-right-[20%] lg:-right-[4%] xl:-right-[16%]' },
     { text: '¡Hola!', speaker: 'student', position: 'bottom-[8%] -left-[2%] sm:-left-[10%]' },
 ] as const;
 
@@ -58,7 +58,10 @@ const photoAlt = trans('teacher.hero.photo_alt', { name: `${props.firstName} ${p
         </div>
 
         <div class="hero-rise relative mx-auto aspect-4/5 w-[min(22rem,80vw)]" style="--rise-index: 2">
-            <div aria-hidden="true" class="photo-ring absolute -inset-4 rounded-full border-2 border-dashed border-primary/25" />
+            <div
+                aria-hidden="true"
+                class="photo-ring absolute -inset-4 rounded-full border-2 border-dashed border-primary/25"
+            />
             <div class="photo absolute inset-0 grid place-items-center overflow-hidden">
                 <img v-if="photoUrl" :alt="photoAlt" :src="photoUrl" class="size-full object-cover" />
                 <div v-else class="flex flex-col items-center gap-2 text-sm font-medium text-white/90">
