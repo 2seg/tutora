@@ -34,11 +34,5 @@ return [
         'message' => 'Your message',
         'message_placeholder' => 'Hi :name, I\'d like to...',
         'submit' => 'Send message',
-        'unavailable' => 'Sending messages is not available yet. Please come back very soon!',
-        'errors' => [
-            'name' => 'Please tell me your name.',
-            'email' => 'Please enter a valid email.',
-            'message' => 'A few more words, please (:min characters minimum).',
-        ],
     ],
 ];
