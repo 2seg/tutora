@@ -15,7 +15,7 @@ const { teacher } = defineProps<{
     <Head :title="`${teacher.firstName} ${teacher.lastName}`" />
     <div class="-mx-4 overflow-x-clip px-4 sm:-mx-6 sm:px-6">
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-16 pb-12 sm:gap-24">
-            <TeacherHero :first-name="teacher.firstName" :last-name="teacher.lastName" :photo-url="teacher.photoUrl" />
+            <TeacherHero :first-name="teacher.firstName" :last-name="teacher.lastName" />
 
             <section v-if="teacher.bio" class="scroll-reveal grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-start">
                 <div class="flex flex-col gap-4">

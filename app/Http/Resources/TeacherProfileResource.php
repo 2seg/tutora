@@ -18,7 +18,6 @@ final class TeacherProfileResource extends JsonResource
             'firstName' => $this->first_name,
             'lastName' => $this->last_name,
             'bio' => $this->bio,
-            'photoUrl' => $this->avatar_img,
         ];
     }
 }

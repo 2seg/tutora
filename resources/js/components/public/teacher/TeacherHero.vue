@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ArrowRight, CirclePlay, UserRound } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
+import { ref } from 'vue';
 import BackgroundBlobs from '@/components/public/BackgroundBlobs.vue';
 import GlowingButton from '@/components/public/GlowingButton.vue';
 import { Button } from '@/components/ui/button';
@@ -8,8 +9,10 @@ import { Button } from '@/components/ui/button';
 const props = defineProps<{
     firstName: string;
     lastName: string;
-    photoUrl: string | null;
 }>();
+
+const photoUrl = '/media/naelle-furlan.webp';
+const isPhotoMissing = ref(false);
 
 const greetings = [
     { text: 'Bonjour !', speaker: 'student', position: 'top-[6%] -left-[6%] sm:-left-[18%]' },
@@ -67,7 +70,13 @@ const photoAlt = trans('teacher.hero.photo_alt', { name: `${props.firstName} ${p
                 class="photo-ring absolute -inset-4 rounded-full border-2 border-dashed border-primary/25"
             />
             <div class="photo absolute inset-0 grid place-items-center overflow-hidden">
-                <img v-if="photoUrl" :alt="photoAlt" :src="photoUrl" class="size-full object-cover" />
+                <img
+                    v-if="!isPhotoMissing"
+                    :alt="photoAlt"
+                    :src="photoUrl"
+                    class="size-full object-cover"
+                    @error="isPhotoMissing = true"
+                />
                 <div v-else class="flex flex-col items-center gap-2 text-sm font-medium text-white/90">
                     <UserRound class="size-20 opacity-85" :stroke-width="1.2" />
                     {{ $t('teacher.hero.photo_coming_soon') }}

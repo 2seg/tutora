@@ -30,13 +30,11 @@ final class ShowTeacherControllerTest extends FeatureTestCase
             'first_name' => 'Jane',
             'last_name' => 'Doe',
             'bio' => 'I love teaching.',
-            'avatar_img' => '/media/jane-doe.webp',
         ]);
         $expected = [
             'firstName' => 'Jane',
             'lastName' => 'Doe',
             'bio' => 'I love teaching.',
-            'photoUrl' => '/media/jane-doe.webp',
         ];
 
         // Act

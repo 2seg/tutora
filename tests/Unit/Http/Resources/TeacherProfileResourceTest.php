@@ -56,18 +56,6 @@ final class TeacherProfileResourceTest extends UnitTestCase
         $this->assertSame('I love teaching.', $actual['bio']);
     }
 
-    public function testItSerializesTeacherAvatarImgAsPhotoUrl(): void
-    {
-        // Arrange
-        $this->user->avatar_img = '/media/jane-doe.webp';
-
-        // Act
-        $actual = (new TeacherProfileResource($this->user))->resolve($this->request);
-
-        // Assert
-        $this->assertSame('/media/jane-doe.webp', $actual['photoUrl']);
-    }
-
     public function testItSerializesOnlySpecificFields(): void
     {
         // Arrange
@@ -75,7 +63,6 @@ final class TeacherProfileResourceTest extends UnitTestCase
             'firstName',
             'lastName',
             'bio',
-            'photoUrl',
         ];
 
         // Act
