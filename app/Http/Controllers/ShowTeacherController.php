@@ -16,7 +16,7 @@ final readonly class ShowTeacherController
     public function __invoke(User $user): Response
     {
         return $this->inertia->render('public/Teacher', [
-            'teacher' => new TeacherProfileResource($user),
+            'teacher' => new TeacherProfileResource($user)->resolve(),
         ]);
     }
 }

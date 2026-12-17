@@ -34,10 +34,10 @@ final class ErrorPageTest extends FeatureTestCase
     {
         // Arrange
         $logger = Log::spy();
-        Route::middleware('web')->get('/failing-route', fn() => throw new RuntimeException('Unexpected failure'));
+        Route::middleware('web')->get('/failing/route', fn() => throw new RuntimeException('Unexpected failure'));
 
         // Act
-        $actual = $this->getInertiaPage('/failing-route');
+        $actual = $this->getInertiaPage('/failing/route');
 
         // Assert
         $actual->assertInternalServerError();
