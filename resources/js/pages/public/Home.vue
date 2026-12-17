@@ -14,7 +14,9 @@ import {
 } from '@lucide/vue';
 import { TabsContent, TabsIndicator, TabsList, TabsRoot, TabsTrigger } from 'reka-ui';
 import { ref } from 'vue';
+import BackgroundBlobs from '@/components/public/BackgroundBlobs.vue';
 import ChatBubbles from '@/components/public/ChatBubbles.vue';
+import GlowingButton from '@/components/public/GlowingButton.vue';
 import { Button } from '@/components/ui/button';
 import { show as showLogin } from '@/routes/auth';
 import { dashboard } from '@/routes/teacher';
@@ -48,11 +50,7 @@ const featuresByRole = {
     <TabsRoot v-model="selectedRole" class="-mx-4 overflow-x-clip px-4 sm:-mx-6 sm:px-6">
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
             <section class="relative isolate grid items-center gap-12 lg:grid-cols-[3fr_2fr]">
-                <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-                    <div class="background-blob background-blob--purple" />
-                    <div class="background-blob background-blob--lilac" />
-                    <div class="background-blob background-blob--soft" />
-                </div>
+                <BackgroundBlobs />
 
                 <div class="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
                     <div
@@ -85,7 +83,7 @@ const featuresByRole = {
                     </Transition>
 
                     <Transition mode="out-in" name="tagline">
-                        <span :key="selectedRole" class="glowing-button">
+                        <GlowingButton :key="selectedRole">
                             <Button
                                 v-if="selectedRole === 'learn'"
                                 class="h-11 rounded-full px-7 text-base"
@@ -107,7 +105,7 @@ const featuresByRole = {
                                     <LogIn />
                                 </Link>
                             </Button>
-                        </span>
+                        </GlowingButton>
                     </Transition>
                 </div>
 
@@ -186,90 +184,6 @@ const featuresByRole = {
     transform: translateY(-0.5rem);
 }
 
-.glowing-button {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-}
-
-.glowing-button::before {
-    content: '';
-    position: absolute;
-    inset: -0.35rem;
-    z-index: -1;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #6a50b1, #c6baea, #8f78d6, #c6baea, #6a50b1);
-    background-size: 300% 100%;
-    filter: blur(14px);
-    opacity: 0.75;
-    animation:
-        glow-flow 12s linear infinite,
-        glow-breathe 6s ease-in-out infinite alternate;
-}
-
-.glowing-button > * {
-    transition: transform 0.25s ease;
-}
-
-.glowing-button:hover > * {
-    transform: translateY(-2px) scale(1.03);
-}
-
-.background-blob {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(64px);
-    animation: blob-drift 18s ease-in-out infinite alternate;
-}
-
-.background-blob--purple {
-    top: -4rem;
-    left: -6rem;
-    width: 22rem;
-    height: 22rem;
-    background: rgb(106 80 177 / 0.22);
-}
-
-.background-blob--lilac {
-    right: -4rem;
-    bottom: -6rem;
-    width: 26rem;
-    height: 26rem;
-    background: rgb(198 186 234 / 0.55);
-    animation-duration: 22s;
-    animation-delay: -6s;
-}
-
-.background-blob--soft {
-    top: 30%;
-    left: 40%;
-    width: 16rem;
-    height: 16rem;
-    background: rgb(198 186 234 / 0.35);
-    animation-duration: 26s;
-    animation-delay: -12s;
-}
-
-@keyframes glow-flow {
-    from {
-        background-position: 0% 50%;
-    }
-    to {
-        background-position: 300% 50%;
-    }
-}
-
-@keyframes glow-breathe {
-    from {
-        opacity: 0.55;
-        transform: scale(0.97);
-    }
-    to {
-        opacity: 0.9;
-        transform: scale(1.06);
-    }
-}
-
 @keyframes feature-rise {
     from {
         opacity: 0;
@@ -293,15 +207,6 @@ const featuresByRole = {
     }
 }
 
-@keyframes blob-drift {
-    from {
-        transform: translate(0, 0) scale(1);
-    }
-    to {
-        transform: translate(3rem, 2rem) scale(1.15);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .role-indicator,
     .tagline-enter-active,
@@ -309,14 +214,8 @@ const featuresByRole = {
         transition: none;
     }
 
-    .role-trigger[data-state='active'],
-    .background-blob,
-    .glowing-button::before {
+    .role-trigger[data-state='active'] {
         animation: none;
-    }
-
-    .glowing-button > * {
-        transition: none;
     }
 
     .feature-card {
