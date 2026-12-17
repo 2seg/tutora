@@ -12,6 +12,8 @@ use App\Repositories\GoogleAccount\EloquentGoogleAccountRepository;
 use App\Repositories\GoogleAccount\GoogleAccountRepository;
 use App\Repositories\Student\EloquentStudentRepository;
 use App\Repositories\Student\StudentRepository;
+use App\Repositories\User\EloquentUserRepository;
+use App\Repositories\User\UserRepository;
 use App\Services\Calendar\CalendarGateway;
 use App\Services\Calendar\GoogleCalendarGateway;
 use Google\Client as GoogleClient;
@@ -29,6 +31,7 @@ final class AppServiceProvider extends ServiceProvider
         EventRepository::class => EloquentEventRepository::class,
         AvailabilityRepository::class => EloquentAvailabilityRepository::class,
         GoogleAccountRepository::class => EloquentGoogleAccountRepository::class,
+        UserRepository::class => EloquentUserRepository::class,
         CalendarGateway::class => GoogleCalendarGateway::class,
     ];
 

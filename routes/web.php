@@ -11,6 +11,7 @@ use App\Http\Controllers\Google\DisconnectGoogleController;
 use App\Http\Controllers\Google\GoogleCallbackController;
 use App\Http\Controllers\ShowHomeController;
 use App\Http\Controllers\ShowPrivacyController;
+use App\Http\Controllers\ShowTeacherController;
 use App\Http\Controllers\Teacher\Calendar\Events\CancelEventController;
 use App\Http\Controllers\Teacher\Calendar\Events\CreateEventController;
 use App\Http\Controllers\Teacher\Calendar\Events\DeleteEventController;
@@ -29,6 +30,7 @@ use Illuminate\Routing\Router;
 
 $router->get('/', ShowHomeController::class)->name('home');
 $router->get('/privacy', ShowPrivacyController::class)->name('privacy');
+$router->get('/your-teacher/{user:slug}', ShowTeacherController::class)->name('teachers.show');
 
 $router->middleware('guest')->name('auth.')->group(function (Router $router) {
     $router->get('/login', ShowLoginController::class)->name('show');

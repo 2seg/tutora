@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property string $password
  * @property string $first_name
  * @property string $last_name
+ * @property string $slug
  * @property string $phone
  * @property string|null $avatar_img
  * @property string|null $bio

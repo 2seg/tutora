@@ -35,4 +35,26 @@ final class ShowHomeControllerTest extends FeatureTestCase
         $actual->assertOk();
         $actual->assertJsonPath('component', $expected);
     }
+
+    public function testItPassesTheMainTeacherSlug(): void
+    {
+        // Arrange
+        User::factory()->createOne(['first_name' => 'Jane', 'last_name' => 'Doe']);
+        User::factory()->createOne(['first_name' => 'John', 'last_name' => 'Smith']);
+
+        // Act
+        $actual = $this->getInertiaPage('/');
+
+        // Assert
+        $actual->assertJsonPath('props.teacherSlug', 'jane-doe');
+    }
+
+    public function testItPassesNoTeacherSlugWithoutTeacher(): void
+    {
+        // Act
+        $actual = $this->getInertiaPage('/');
+
+        // Assert
+        $actual->assertJsonPath('props.teacherSlug', null);
+    }
 }
