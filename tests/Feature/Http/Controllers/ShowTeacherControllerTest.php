@@ -16,7 +16,7 @@ final class ShowTeacherControllerTest extends FeatureTestCase
         $expected = 'public/Teacher';
 
         // Act
-        $actual = $this->getInertiaPage('/jane-doe');
+        $actual = $this->getInertiaPage('/your-teacher/jane-doe');
 
         // Assert
         $actual->assertOk();
@@ -42,7 +42,7 @@ final class ShowTeacherControllerTest extends FeatureTestCase
         ];
 
         // Act
-        $actual = $this->getInertiaPage('/jane-doe');
+        $actual = $this->getInertiaPage('/your-teacher/jane-doe');
 
         // Assert
         $actual->assertJsonPath('props.teacher', $expected);
@@ -51,7 +51,7 @@ final class ShowTeacherControllerTest extends FeatureTestCase
     public function testItReturnsNotFoundForAnUnknownTeacher(): void
     {
         // Act
-        $actual = $this->getInertiaPage('/unknown-teacher');
+        $actual = $this->getInertiaPage('/your-teacher/unknown-teacher');
 
         // Assert
         $actual->assertNotFound();

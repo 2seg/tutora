@@ -30,6 +30,7 @@ use Illuminate\Routing\Router;
 
 $router->get('/', ShowHomeController::class)->name('home');
 $router->get('/privacy', ShowPrivacyController::class)->name('privacy');
+$router->get('/your-teacher/{user:slug}', ShowTeacherController::class)->name('teachers.show');
 
 $router->middleware('guest')->name('auth.')->group(function (Router $router) {
     $router->get('/login', ShowLoginController::class)->name('show');
@@ -74,5 +75,3 @@ $router->middleware('auth')->group(function (Router $router) {
         });
     });
 });
-
-$router->get('/{user:slug}', ShowTeacherController::class)->name('teachers.show');
