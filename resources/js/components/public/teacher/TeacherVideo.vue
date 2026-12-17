@@ -2,19 +2,17 @@
 import { Play } from '@lucide/vue';
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue';
 
-const { videoUrl } = defineProps<{
-    videoUrl: string | null;
-}>();
-
+const introVideoUrl = '/media/naelle-furlan-intro.mp4';
 const comingSoonDisplayInMs = 1800;
 
 const video = useTemplateRef('video');
 const isPlaying = ref(false);
+const isVideoMissing = ref(false);
 const isComingSoonVisible = ref(false);
 let comingSoonTimeout: ReturnType<typeof setTimeout> | undefined;
 
 function play(): void {
-    if (!videoUrl) {
+    if (isVideoMissing.value) {
         showComingSoon();
 
         return;
@@ -38,13 +36,14 @@ onBeforeUnmount(() => clearTimeout(comingSoonTimeout));
         class="video-frame relative mx-auto grid aspect-video w-full max-w-4xl place-items-center overflow-hidden rounded-2xl"
     >
         <video
-            v-if="videoUrl"
+            v-if="!isVideoMissing"
             ref="video"
             :controls="isPlaying"
-            :src="videoUrl"
+            :src="introVideoUrl"
             class="absolute inset-0 size-full object-cover"
             playsinline
             preload="metadata"
+            @error="isVideoMissing = true"
         />
         <button
             v-if="!isPlaying"

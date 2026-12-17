@@ -14,7 +14,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('slug')->nullable()->after('last_name');
-            $table->string('intro_video')->nullable()->after('avatar_img');
         });
 
         DB::table('users')->orderBy('id')->each(function (object $user) {
@@ -32,7 +31,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropUnique(['slug']);
-            $table->dropColumn(['slug', 'intro_video']);
+            $table->dropColumn('slug');
         });
     }
 };

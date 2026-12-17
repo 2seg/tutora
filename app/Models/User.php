@@ -25,7 +25,6 @@ use Illuminate\Support\Carbon;
  * @property string $slug
  * @property string $phone
  * @property string|null $avatar_img
- * @property string|null $intro_video
  * @property string|null $bio
  * @property string|null $remember_token
  * @property string $timezone

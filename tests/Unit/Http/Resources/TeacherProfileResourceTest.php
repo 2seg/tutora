@@ -68,18 +68,6 @@ final class TeacherProfileResourceTest extends UnitTestCase
         $this->assertSame('/media/jane-doe.webp', $actual['photoUrl']);
     }
 
-    public function testItSerializesTeacherIntroVideoAsVideoUrl(): void
-    {
-        // Arrange
-        $this->user->intro_video = '/media/jane-doe-intro.mp4';
-
-        // Act
-        $actual = (new TeacherProfileResource($this->user))->resolve($this->request);
-
-        // Assert
-        $this->assertSame('/media/jane-doe-intro.mp4', $actual['videoUrl']);
-    }
-
     public function testItSerializesOnlySpecificFields(): void
     {
         // Arrange
@@ -88,7 +76,6 @@ final class TeacherProfileResourceTest extends UnitTestCase
             'lastName',
             'bio',
             'photoUrl',
-            'videoUrl',
         ];
 
         // Act

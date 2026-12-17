@@ -4,14 +4,7 @@ import { Heart, MessageSquare, Quote, Video } from '@lucide/vue';
 import ContactForm from '@/components/public/teacher/ContactForm.vue';
 import TeacherHero from '@/components/public/teacher/TeacherHero.vue';
 import TeacherVideo from '@/components/public/teacher/TeacherVideo.vue';
-
-interface TeacherProfile {
-    firstName: string;
-    lastName: string;
-    bio: string | null;
-    photoUrl: string | null;
-    videoUrl: string | null;
-}
+import type { TeacherProfile } from '@/types/Teacher';
 
 const { teacher } = defineProps<{
     teacher: TeacherProfile;
@@ -55,7 +48,7 @@ const { teacher } = defineProps<{
                     <h2 class="text-4xl sm:text-5xl">{{ $t('teacher.video.title') }}</h2>
                     <p class="max-w-xl text-muted-foreground">{{ $t('teacher.video.description') }}</p>
                 </div>
-                <TeacherVideo :video-url="teacher.videoUrl" />
+                <TeacherVideo />
             </section>
 
             <section id="contact" class="scroll-reveal grid scroll-mt-6 gap-10 lg:grid-cols-[2fr_3fr] lg:items-center">
