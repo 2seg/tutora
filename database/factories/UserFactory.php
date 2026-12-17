@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<User>
@@ -18,6 +19,7 @@ final class UserFactory extends Factory
             'password' => Hash::make($this->faker->password()),
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
+            'slug' => fn (array $attributes): string => Str::slug("{$attributes['first_name']} {$attributes['last_name']}"),
             'phone' => $this->faker->phoneNumber(),
             'avatar_img' => $this->faker->optional(0.3)->imageUrl(),
             'timezone' => $this->faker->timezone(),
