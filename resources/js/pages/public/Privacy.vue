@@ -3,7 +3,7 @@ import { Head, usePage } from '@inertiajs/vue3';
 
 const { teacherName, contactEmail } = usePage().props.tutora;
 
-const lastUpdatedDate = '2026-12-11';
+const lastUpdatedDate = '2026-12-21';
 const cnilUrl = 'https://www.cnil.fr';
 const googleUserDataPolicyUrl = 'https://developers.google.com/terms/api-services-user-data-policy';
 
