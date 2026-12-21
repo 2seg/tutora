@@ -22,7 +22,7 @@ return [
             ],
             'google_calendar' => [
                 'title' => 'Always in sync',
-                'description' => 'Lessons are added, moved and removed in your Google Calendar automatically.',
+                'description' => 'Lessons are added, updated and removed in your Google Calendar automatically.',
             ],
             'more' => [
                 'title' => 'And much more on the way',
@@ -39,11 +39,11 @@ return [
             ],
             'booking' => [
                 'title' => 'Booking in a few clicks',
-                'description' => 'Pick a free slot that suits you and your lesson is booked. No back-and-forth emails.',
+                'description' => 'Coming soon: pick a free slot that suits you and your lesson is booked. No back-and-forth emails.',
             ],
             'progress' => [
                 'title' => 'See how far you have come',
-                'description' => 'Keep track of the lessons you took and what comes next on your learning path.',
+                'description' => 'Coming soon: keep track of the lessons you took and what comes next on your learning path.',
             ],
             'more' => [
                 'title' => 'And much more on the way',
@@ -51,6 +51,7 @@ return [
             ],
         ],
     ],
+    'google_calendar' => 'Teachers can connect their Google Calendar: Tutora then adds, updates and removes their lessons in the calendar they choose.',
     'conversation' => [
         'label' => 'A conversation between a teacher and a student',
         'student_greeting' => 'Guess what? I passed my exam! 🎉',

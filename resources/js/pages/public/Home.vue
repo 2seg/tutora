@@ -145,6 +145,8 @@ const featuresByRole = {
                     </ul>
                 </TabsContent>
             </section>
+
+            <p class="text-center text-sm text-muted-foreground">{{ $t('home.google_calendar') }}</p>
         </div>
     </TabsRoot>
 </template>
