@@ -9,7 +9,7 @@ return [
 
     'controller' => [
         'title' => 'Who we are',
-        'body' => 'Tutora supports the teaching business of :name, an independent teacher registered in France as an auto-entrepreneur. Students use it to book their online lessons. :name is the data controller.',
+        'body' => 'Tutora supports the teaching business of :name, an independent teacher registered in France as an auto-entrepreneur. It is used to organise their online lessons. :name is the data controller.',
         'contact' => 'For any question about your data, write to:',
     ],
 
@@ -17,15 +17,15 @@ return [
         'title' => 'Data we collect',
         'intro' => 'We only collect what is needed to organise your lessons:',
         'items' => [
-            'identity' => 'your name and email address;',
-            'lessons' => 'the lessons you book.',
+            'identity' => 'your name, email address and phone number;',
+            'lessons' => 'your lessons.',
         ],
         'no_sharing' => 'Your data is never sold, never used for advertising and only shared when it is needed to run your lessons.',
     ],
 
     'google' => [
         'title' => 'Google Calendar',
-        'body' => 'When the teacher connects her Google Calendar, Tutora only uses it to add, update and remove lessons. This data is never shared, sold or used for advertising.',
+        'body' => 'When the teacher connects her Google Calendar, Tutora reads her list of calendars so she can choose one, then adds, updates and removes lesson events in it, including the student\'s name and contact details. Google data is only shared with our hosting provider, and is never sold or used for advertising. It is encrypted in transit, only accessible after login, and the access Google grants us is stored encrypted. The teacher can disconnect at any time in Settings, which revokes and deletes that access. Any remaining lesson data is deleted on request or when the account is closed.',
         'limited_use_before' => 'Tutora\'s use and transfer to any other app of information received from Google APIs will adhere to the',
         'limited_use_link' => 'Google API Services User Data Policy',
         'limited_use_after' => ', including the Limited Use requirements.',
@@ -33,7 +33,7 @@ return [
 
     'hosting' => [
         'title' => 'Hosting',
-        'body' => 'Your data is hosted in France.',
+        'body' => 'Your data is hosted in Canada, under the European Commission\'s adequacy decision for commercial organisations.',
     ],
 
     'retention' => [
